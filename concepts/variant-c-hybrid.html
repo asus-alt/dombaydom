@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вариант В (Гибрид): B2C Витрина + B2B Режим риэлтора — Домбайский вальс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+    :root { --navy:#1e2438; --cream:#f5efe4; --gold:#c8a46a; --surface:#fff; --line:rgba(30,36,56,.12); --green:#15803d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:var(--cream); color:var(--navy); }
+    h1,h2,.serif { font-family:'Cormorant Garamond',Georgia,serif; }
+    .container { max-width:1280px; margin:0 auto; padding:0 28px; }
+    .top-strip { background:#111521; color:var(--gold); font-size:11px; letter-spacing:.08em; text-transform:uppercase; padding:7px 28px; display:flex; justify-content:space-between; font-weight:600; }
+
+    /* HYBRID HERO = EUROPE EMOTION + FACTS STRIP */
+    .hero {
+      position:relative; min-height:760px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; overflow:hidden;
+    }
+    .hero img.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .hero .grad { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(18,22,34,.55) 0%,rgba(18,22,34,.25) 45%,rgba(18,22,34,.92) 100%), linear-gradient(90deg,rgba(18,22,34,.85) 0%,rgba(18,22,34,.15) 60%); }
+    .hdr { position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:22px 28px; max-width:1280px; width:100%; margin:0 auto; }
+    .hdr img { height:44px; }
+    .hdr-nav { display:flex; gap:24px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:500; }
+    .hdr-nav a { color:#fff; text-decoration:none; }
+    .hdr-nav a.hl { color:var(--gold); font-weight:700; }
+    .hdr-right { display:flex; align-items:center; gap:12px; }
+    .status-pill { background:var(--gold); color:var(--navy); font-size:11px; font-weight:700; padding:6px 14px; border-radius:999px; letter-spacing:.05em; }
+    .b2b-btn { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); color:#fff; padding:6px 12px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .hero-main { position:relative; z-index:3; max-width:1280px; width:100%; margin:auto auto 32px; padding:0 28px; display:flex; justify-content:space-between; align-items:flex-end; gap:32px; }
+    .hero-kicker { color:var(--gold); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+    .hero h1 { font-size:66px; line-height:1.02; margin-bottom:14px; }
+    .hero-p { font-size:18px; color:rgba(245,239,228,.9); max-width:500px; margin-bottom:24px; }
+    .hero-btns { display:flex; gap:12px; }
+    .btn-cream { background:#efe8da; color:var(--navy); padding:13px 26px; border-radius:999px; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.05em; text-decoration:none; }
+    .btn-line { border:1.5px solid rgba(255,255,255,.65); color:#fff; padding:13px 24px; border-radius:999px; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.05em; text-decoration:none; }
+    .inset-card { background:#fff; padding:5px; border-radius:8px; width:240px; box-shadow:0 16px 36px rgba(0,0,0,.35); }
+    .inset-card img { width:100%; height:150px; object-fit:cover; display:block; border-radius:5px; }
+    .inset-cap { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); font-weight:700; padding:6px 4px 2px; }
+
+    .facts-bar { position:relative; z-index:3; background:rgba(18,22,34,.88); border-top:1px solid rgba(255,255,255,.12); backdrop-filter:blur(8px); }
+    .facts-grid { max-width:1280px; margin:0 auto; padding:16px 28px; display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+    .fact-i strong { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold); display:block; line-height:1.1; }
+    .fact-i span { font-size:12px; color:rgba(255,255,255,.78); }
+
+    /* HYBRID CONVERSION CATALOG + B2B TOOLBAR */
+    /* --- Блок «О доме»: сюда переехало содержание /presentation --- */
+    .about-sec { background:var(--cream); padding:64px 0 56px; border-top:1px solid var(--line); }
+    .about-head { max-width:760px; margin-bottom:32px; }
+    .about-kicker { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#8a6a33; font-weight:700; margin-bottom:10px; }
+    .about-sec h2 { font-family:'Cormorant Garamond',Georgia,serif; font-size:42px; line-height:1.08; color:var(--navy); margin-bottom:12px; }
+    .about-lead { font-size:16px; color:#5c606b; }
+    .about-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:start; }
+    .about-facts { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:22px; }
+    .af-item { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+    .af-item strong { display:block; font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; color:var(--navy); line-height:1; margin-bottom:4px; }
+    .af-item span { font-size:13px; color:#5c606b; }
+    .about-list { display:flex; flex-direction:column; gap:9px; }
+    .al-row { display:flex; gap:10px; font-size:14px; color:var(--navy); align-items:flex-start; }
+    .al-row i { color:#c8a46a; font-style:normal; font-weight:700; }
+    .about-col-title { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#8a6a33; font-weight:700; margin:20px 0 10px; }
+    .about-photos { display:grid; gap:12px; }
+    .about-photos img { width:100%; display:block; border-radius:12px; object-fit:cover; }
+    .about-photos .big { height:300px; }
+    .about-photos .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .about-photos .row2 img { height:170px; }
+    .hyb-sec { padding:48px 0 64px; }
+    .b2b-panel {
+      background:var(--navy); color:#fff; border-radius:14px; padding:16px 20px; margin-bottom:24px;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+      border:1px solid rgba(200,164,106,.4);
+    }
+    .b2b-modes { display:flex; gap:8px; flex-wrap:wrap; }
+    .m-chip { padding:7px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font-size:12px; font-weight:600; cursor:pointer; }
+    .m-chip.active { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+
+    .hyb-split { display:grid; grid-template-columns:440px 1fr; gap:24px; align-items:start; }
+    .hyb-facade { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .hyb-facade img { width:100%; height:260px; object-fit:contain; display:block; border-radius:8px; background:#fff; margin:10px 0; }
+    .hyb-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .h-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .h-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .h-title { font-weight:700; font-size:16px; }
+    .h-badge { background:#dcfce7; color:var(--green); font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px; }
+    .h-meta { font-size:13px; color:#5d6473; margin-bottom:10px; }
+    .h-price { font-size:22px; font-weight:800; color:var(--navy); margin-bottom:6px; }
+    .h-comm { font-size:12px; font-weight:700; color:#1d4ed8; background:#eff6ff; padding:5px 8px; border-radius:6px; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <span>КОНЦЕПЦИЯ В (ГИБРИД — РЕКОМЕНДУЕМАЯ): Эмоциональный Hero Европы + Конверсионный каталог РФ + B2B-режим риэлтора</span>
+    <span>B2C + B2B2C</span>
+  </div>
+
+  <section class="hero">
+    <img src="../photos/hero/night-facade.jpg" class="bg" alt="Домбайский вальс">
+    <div class="grad"></div>
+    <div class="hdr">
+      <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
+      <nav class="hdr-nav">
+        <a href="#">Домбай (отдельная закладка)</a>
+        <a href="#about">О доме</a>
+        <a href="#hyb" class="hl">Квартиры</a>
+        <a href="#">Инвестору</a>
+        <a href="#">Контакты</a>
+      </nav>
+      <div class="hdr-right">
+        <button class="b2b-btn">Вход для брокеров</button>
+        <span class="status-pill">ДОМ СДАН · КЛЮЧИ ПОСЛЕ СДЕЛКИ</span>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div>
+        <div class="hero-kicker">Клубный дом · Домбай · 350 м до подъёмника</div>
+        <h1>Дом, который<br>уже стоит</h1>
+        <p class="hero-p">33 квартиры с видами на вершины. Отделка White Box готова — заезжайте на ремонт сразу после сделки.</p>
+        <div class="hero-btns">
+          <a href="#hyb" class="btn-cream">Выбрать квартиру</a>
+          <a href="#hyb" class="btn-line">Скачать презентацию</a>
+        </div>
+      </div>
+      <div class="inset-card">
+        <img src="../photos/views/6f-window.jpg" alt="Вид с 6 этажа">
+        <div class="inset-cap">Реальный вид из окна · 6 этаж</div>
+      </div>
+    </div>
+
+    <div class="facts-bar">
+      <div class="facts-grid">
+        <div class="fact-i"><strong>33</strong><span>квартиры (1К и 2К)</span></div>
+        <div class="fact-i"><strong>7 + цоколь</strong><span>камерная этажность</span></div>
+        <div class="fact-i"><strong>350 м</strong><span>до подъёмника</span></div>
+        <div class="fact-i"><strong>47 м²</strong><span>макс. терраса</span></div>
+        <div class="fact-i"><strong>8,0 – 60,0 млн</strong><span>прайс 11.12.2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-sec" id="about">
+    <div class="container">
+      <div class="about-head">
+        <div class="about-kicker">О доме · перенесено со старой страницы «Клубный дом»</div>
+        <h2>Всё продумано: от котельной до домофона</h2>
+        <p class="about-lead">Клубный дом в центральной части курорта: 33 квартиры, 7 наземных этажей и цоколь. Инженерия, отделка общих зон и безопасность уже готовы — дом сдан, ключи после сделки.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <div class="about-facts">
+            <div class="af-item"><strong>4,9 м</strong><span>потолки в квартирах 1 этажа, выше — 3 м</span></div>
+            <div class="af-item"><strong>350 м</strong><span>до горнолыжного подъёмника</span></div>
+            <div class="af-item"><strong>210 м</strong><span>до продуктового супермаркета и кафе</span></div>
+            <div class="af-item"><strong>White Box</strong><span>стяжка, штукатурка, электрика, радиаторы</span></div>
+          </div>
+          <div class="about-col-title">Инженерия и архитектура</div>
+          <div class="about-list">
+            <div class="al-row"><i>—</i><span>Собственная подстанция и автономная котельная BAXI</span></div>
+            <div class="al-row"><i>—</i><span>Пятикамерные энергосберегающие окна с выравниванием давления</span></div>
+            <div class="al-row"><i>—</i><span>Входные двери TOREX: тепло- и звукоизоляция</span></div>
+            <div class="al-row"><i>—</i><span>Итальянские осветительные приборы в общих зонах</span></div>
+            <div class="al-row"><i>—</i><span>Маркизы над террасами квартир 2 этажа</span></div>
+          </div>
+          <div class="about-col-title">Безопасность</div>
+          <div class="about-list">
+            <div class="al-row"><i>—</i><span>Круглосуточное видеонаблюдение по территории</span></div>
+            <div class="al-row"><i>—</i><span>Персональный видеодомофон с цветным экраном в каждой квартире</span></div>
+            <div class="al-row"><i>—</i><span>Системы оповещения и автоматического пожаротушения</span></div>
+          </div>
+        </div>
+        <div class="about-photos">
+          <img class="big" src="../photos/common/lobby.jpg" alt="Готовое лобби клубного дома">
+          <div class="row2">
+            <img src="../photos/common/corridor.jpg" alt="Коридор с артом">
+            <img src="../photos/hero/facade-mountain.jpg" alt="Фасад и вершина">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="hyb-sec" id="hyb">
+    <div class="container">
+      <div class="b2b-panel">
+        <div><strong>Рабочая панель B2B2C (Режим риэлтора):</strong> быстрая трансформация витрины для показа на планшете или шеринга</div>
+        <div class="b2b-modes">
+          <button class="m-chip active">Вид: Вознаграждение агента (из цены)</button>
+          <button class="m-chip">Режим «Без цены»</button>
+          <button class="m-chip">Собрать ссылку + PDF для клиента</button>
+        </div>
+      </div>
+
+      <div class="hyb-split">
+        <div class="hyb-facade">
+          <strong style="font-size:15px;">2 этаж · Интерактивный план и фасад</strong>
+          <img src="../plans/floor-2-plan.jpg" alt="План 2 этажа">
+          <div style="font-size:12px;color:#5d6473;display:flex;justify-content:space-between;">
+            <span>5 квартир на этаже · террасы 9–47 м²</span>
+            <strong>от 24,79 млн ₽</strong>
+          </div>
+        </div>
+        <div class="hyb-cards">
+          <div class="h-card">
+            <div class="h-top"><span class="h-title">Квартира №6 · 2К</span><span class="h-badge">Свободна</span></div>
+            <div class="h-meta">2 этаж · 76,5 м² + терраса 47,13 м² · White Box</div>
+            <div class="h-price">60 039 000 ₽</div>
+            <div class="h-comm">Вознаграждение агента 3% — из цены: 1 801 170 ₽</div>
+            <button style="width:100%;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-weight:600;">План + Вид из окна + PDF</button>
+          </div>
+          <div class="h-card">
+            <div class="h-top"><span class="h-title">Квартира №8 · 2К</span><span class="h-badge">Свободна</span></div>
+            <div class="h-meta">2 этаж · 77,4 м² + терраса 47,16 м² · White Box</div>
+            <div class="h-price">50 490 000 ₽</div>
+            <div class="h-comm">Вознаграждение агента 3% — из цены: 1 514 700 ₽</div>
+            <button style="width:100%;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-weight:600;">План + Вид из окна + PDF</button>
+          </div>
+          <div class="h-card">
+            <div class="h-top"><span class="h-title">Квартира №28 · 2К</span><span class="h-badge">Свободна</span></div>
+            <div class="h-meta">6 этаж · 74,5 м² · Панорама гор · White Box</div>
+            <div class="h-price">40 975 000 ₽</div>
+            <div class="h-comm">Вознаграждение агента 3% — из цены: 1 229 250 ₽</div>
+            <button style="width:100%;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-weight:600;">План + Вид из окна + PDF</button>
+          </div>
+          <div class="h-card">
+            <div class="h-top"><span class="h-title">Квартира №27 · 1К</span><span class="h-badge">Свободна</span></div>
+            <div class="h-meta">6 этаж · 32,3 м² · Оптимальный вход · White Box</div>
+            <div class="h-price">14 535 000 ₽</div>
+            <div class="h-comm">Вознаграждение агента 3% — из цены: 436 050 ₽</div>
+            <button style="width:100%;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-weight:600;">План + Вид из окна + PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

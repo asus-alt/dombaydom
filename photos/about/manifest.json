@@ -1,0 +1,92 @@
+[
+ {
+  "file": "door.jpg",
+  "source": "presentation #12",
+  "caption": "Дверь TOREX",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 245
+ },
+ {
+  "file": "corridor-1.jpg",
+  "source": "presentation #25",
+  "caption": "Коридор с артом",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 273
+ },
+ {
+  "file": "corridor-2.jpg",
+  "source": "presentation #26",
+  "caption": "Коридор",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 290
+ },
+ {
+  "file": "facade-autumn.jpg",
+  "source": "presentation #34",
+  "caption": "Фасад осенью",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 419
+ },
+ {
+  "file": "whitebox.jpg",
+  "source": "presentation #35",
+  "caption": "White Box",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 193
+ },
+ {
+  "file": "lamp.jpg",
+  "source": "presentation #39",
+  "caption": "Светильник на стене",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 234
+ },
+ {
+  "file": "stairs.jpg",
+  "source": "presentation #40",
+  "caption": "Лестница",
+  "size": [
+   1680,
+   1119
+  ],
+  "kb": 317
+ },
+ {
+  "file": "lobby.jpg",
+  "source": "presentation #45",
+  "caption": "Лобби",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 287
+ },
+ {
+  "file": "facade-dusk.jpg",
+  "source": "presentation #47",
+  "caption": "Фасад в сумерках",
+  "size": [
+   1680,
+   1120
+  ],
+  "kb": 276
+ }
+]

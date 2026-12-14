@@ -1,0 +1,29 @@
+﻿category,file,source_file,group,description,use,width,height,orientation,size_kb
+hero,photos/hero/night-facade.jpg,FS7A0742-1.jpg,Здание ночь,"Фасад вечером, тёплый свет, горы","Главный экран, ночная версия",1536,1024,landscape,290
+hero,photos/hero/night-facade-2.jpg,FS7A0709-1.jpg,Здание ночь,"Фасад в сумерках, огни","Главный экран, альтернатива",1536,1024,landscape,266
+hero,photos/hero/night-facade-3.jpg,FS7A0717-1.jpg,Здание ночь,"Фасад ночью, панорама","Главный экран, альтернатива",1536,1024,landscape,245
+hero,photos/hero/night-light-trails.jpg,FS7A0786-1.png,Здание ночь,"Фасад ночью, световые следы",Главный экран / атмосфера,1536,1024,landscape,242
+hero,photos/hero/day-drone.jpg,DJI_0288.jpg,Здание день,"Дрон, фасад днём, горы","Главный экран, дневная версия",2400,1599,landscape,686
+hero,photos/hero/day-drone-2.jpg,DJI_0301.jpg,Здание день,"Дрон, фасад днём, панорама",Главный экран / о доме,2400,1599,landscape,736
+hero,photos/hero/day-facade.jpg,FS7A0982.jpg,Здание день,Фасад с улицы днём,О доме / галерея,2400,1600,landscape,719
+hero,photos/hero/facade-mountain.jpg,FS7A0929.jpg,Здание день,Балконы и вершина,О доме / детали,2400,1600,landscape,526
+views,photos/views/6f-window.jpg,FS7A0188.jpg,6 эт / 1,Вид из окна 6 этажа: хребет и лес,Главный экран / виды,1800,1200,landscape,271
+views,photos/views/6f-window-2.jpg,FS7A0226.jpg,6 эт / 1,"Вид из окна 6 этажа, панорама",Виды / лоты 6 этажа,1800,1200,landscape,231
+views,photos/views/7f-mountain.jpg,FS7A9926.jpg,7 эт / 1 боковые,Вид на вершины с 7 этажа,Виды / лоты 7 этажа,1800,1200,landscape,463
+views,photos/views/7f-forest.jpg,FS7A9928.jpg,7 эт / 1 боковые,Вид на склон с 7 этажа,Виды / лоты 7 этажа,1800,882,landscape,359
+views,photos/views/7f-window.jpg,FS7A0086.jpg,7 эт / 1 боковые,Вид из мансардного окна,Виды / 7 этаж,1800,2700,portrait,1028
+views,photos/views/5f-balcony.jpg,FS7A0359.jpg,5 эт с балконами / 1,"Балкон 5 этажа, вид на хребет",Виды / лоты 5 этажа,1800,1200,landscape,336
+views,photos/views/5f-balcony-2.jpg,FS7A0340.jpg,5 эт с балконами / 1,"Балкон 5 этажа, облака над вершиной",Виды / 5 этаж,1800,2700,portrait,425
+views,photos/views/2f-terrace.jpg,FS7A0431.jpg,2 эт Терраса / 2 бок,"Терраса 2 этажа, вид на вершину",Виды / 2 этаж,1800,2700,portrait,733
+terraces,photos/terraces/awning.jpg,FS7A0880.jpg,2 эт Терраса,Терраса с маркизами вдоль фасада,Террасы / 2 этаж,1800,1200,landscape,339
+terraces,photos/terraces/awning-2.jpg,FS7A0913.jpg,2 эт Терраса,"Терраса, маркизы, вид на лес",Террасы / 2 этаж,1800,1200,landscape,472
+terraces,photos/terraces/forest.jpg,FS7A0420.jpg,2 эт Терраса / 1 центр,"Терраса, лес и склон",Террасы / 2 этаж,1800,2700,portrait,927
+common,photos/common/lobby.jpg,FS7A0818.jpg,Холл,Лобби с диваном и люстрой,О доме / общие зоны,1800,1200,landscape,287
+common,photos/common/lobby-2.jpg,FS7A0811.jpg,Холл,Лобби с люстрой и артом,О доме / общие зоны,1800,1200,landscape,297
+common,photos/common/corridor.jpg,FS7A0480.jpg,"Коридор, лестница",Коридор с артом и чёрным потолком,О доме / общие зоны,1800,1200,landscape,311
+common,photos/common/corridor-2.jpg,FS7A0672.jpg,"Коридор, лестница",Дверь и коридор,О доме / детали,1800,2700,portrait,639
+common,photos/common/stairs.jpg,FS7A0157.jpg,"Коридор, лестница",Лестница и лифт,О доме / общие зоны,1800,1200,landscape,320
+whitebox,photos/whitebox/2f.jpg,FS7A0416.jpg,2 эт Терраса / 1 центр,"White Box 2 этажа, три окна",Лоты / отделка,1600,1067,landscape,124
+whitebox,photos/whitebox/6f.jpg,FS7A0246.jpg,6 эт / 2,"White Box 6 этажа, три окна",Отделка / лоты,1600,1067,landscape,143
+whitebox,photos/whitebox/6f-2.jpg,FS7A0212.jpg,6 эт / 1,"White Box 6 этажа, окно",Отделка / лоты,1600,1067,landscape,115
+whitebox,photos/whitebox/7f.jpg,FS7A0040.jpg,7 эт / 2 центр,"White Box 7 этажа, мансарда",Отделка / 7 этаж,1600,1067,landscape,104

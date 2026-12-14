@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вариант А (Россия): Конверсионный PropTech-портал — Домбайский вальс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --navy: #1e2438;
+      --navy-soft: #2b334e;
+      --gold: #c8a46a;
+      --gold-dark: #a68246;
+      --ink: #171a23;
+      --muted: #5d6473;
+      --line: #e4dfd4;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      font-feature-settings: "tnum" 1;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+    .badge-concept {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.02em;
+    }
+    .badge-concept span.tag {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+    .logo img { height: 40px; display: block; }
+    nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--navy); }
+    nav a { text-decoration: none; color: inherit; transition: color .15s; }
+    nav a:hover, nav a.active { color: var(--gold-dark); font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .realtor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #faf8f4;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .realtor-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .phone-link { font-weight: 700; font-size: 14px; color: var(--navy); text-decoration: none; white-space: nowrap; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--navy-soft); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* HERO PROPTECH */
+    .hero {
+      padding: 28px 0 36px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .chip-meta {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #ece8df;
+      color: var(--navy);
+    }
+    h1 {
+      font-size: 38px;
+      line-height: 1.12;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 580px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; color: var(--navy); }
+    .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* AI + FILTER BAR */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid #d5cfc2;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(30, 36, 56, 0.06);
+    }
+    .ai-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ai-input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid #d0c9bb;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .ai-input:focus { border-color: var(--navy); }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .q-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f1ede4;
+      color: var(--navy);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .q-chip.active, .q-chip:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .f-select {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #faf8f4;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .hero-right {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 440px;
+      box-shadow: 0 18px 40px rgba(30,36,56,0.12);
+    }
+    .hero-right img.main-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .floating-lot-card {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid rgba(30,36,56,0.08);
+    }
+    .flc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .flc-meta { font-size: 12px; color: var(--muted); }
+    .flc-price { text-align: right; }
+    .flc-price strong { font-size: 18px; color: var(--navy); display: block; }
+    .flc-price span { font-size: 11px; color: var(--green); font-weight: 600; }
+
+    /* REALTOR BAR */
+    .realtor-bar {
+      display: none;
+      background: #1e2438;
+      color: #fff;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--gold);
+    }
+    .realtor-bar.show { display: block; }
+    .rb-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .rb-toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rb-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rb-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    /* SPLIT PANEL CATALOG */
+    .split-section { padding: 36px 0 56px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+    .sec-head h2 { font-size: 28px; font-weight: 800; color: var(--navy); }
+    .sec-head p { font-size: 14px; color: var(--muted); }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .split-left {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .floor-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .ftab {
+      flex: 1;
+      min-width: 44px;
+      padding: 7px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #faf8f4;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+    }
+    .ftab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .view-switch {
+      display: flex;
+      background: #f1ede4;
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+    .vsw-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .vsw-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .visual-box {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-bottom: 12px;
+    }
+    .visual-box img { width: 100%; height: 290px; object-fit: contain; display: block; background: #fff; }
+    .floor-summary {
+      background: #faf8f4;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* CARDS LIST */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .lot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .lot-card:hover {
+      border-color: var(--navy);
+      box-shadow: 0 10px 26px rgba(30,36,56,0.07);
+    }
+    .lc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .lc-num { font-size: 17px; font-weight: 800; color: var(--navy); }
+    .lc-floor { font-size: 12px; color: var(--muted); }
+    .lc-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .lc-status.booked { background: var(--amber-bg); color: var(--amber); }
+    .lc-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .lc-specs strong { display: block; font-size: 14px; color: var(--navy); }
+    .lc-specs span { color: var(--muted); font-size: 11px; }
+    .lc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lc-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #f3efe6;
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .lc-commission {
+      display: none;
+      background: #eef2ff;
+      color: #1e40af;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .show-commission .lc-commission { display: block; }
+    .lc-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .lc-price { font-size: 21px; font-weight: 800; color: var(--navy); }
+    .hide-price .lc-price, .hide-price .lc-mortgage { display: none; }
+    .hide-price .price-hidden-note { display: block; }
+    .price-hidden-note { display: none; font-size: 13px; font-weight: 600; color: var(--gold-dark); }
+    .lc-mortgage { font-size: 11px; color: var(--muted); }
+    .lc-actions { display: flex; gap: 8px; }
+    .lc-actions button {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--navy); }
+    .btn-outline.selected { background: #e8edf8; border-color: var(--navy); }
+
+    /* TRUST + WHITEBOX */
+    .trust-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .trust-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #faf8f4;
+    }
+    .trust-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .trust-body { padding: 16px; }
+    .trust-body h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .trust-body p { font-size: 13px; color: var(--muted); }
+
+    /* COMPARE BAR */
+    .compare-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+      display: none;
+      align-items: center;
+      gap: 18px;
+      z-index: 50;
+      font-size: 13px;
+    }
+    .compare-bar.show { display: flex; }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.78);
+      padding: 32px 0;
+      font-size: 13px;
+    }
+    .footer-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .split-grid, .cards-grid, .trust-grid { grid-template-columns: 1fr; }
+      .split-left { position: static; }
+      .filter-controls, .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="badge-concept">
+    <span>КОНЦЕПЦИЯ А (РОССИЯ): Конверсионный PropTech-портал — быстрый выбор, split-screen, AI-фильтры и режим риэлтора</span>
+    <span class="tag">ПРОТОТИП · РЕАЛЬНЫЙ ПРАЙС 11.12.2026</span>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo"><img src="../brand/logo-dark-horiz.png" alt="Домбайский вальс"></a>
+      <nav>
+        <a href="#catalog" class="active">Квартиры (33)</a>
+        <a href="#trust">О доме и White Box</a>
+        <a href="#location">Локация</a>
+        <a href="#mortgage">Ипотека и расчёт</a>
+      </nav>
+      <div class="header-actions">
+        <button class="realtor-pill" id="realtorToggle">Режим риэлтора: Выкл</button>
+        <a href="tel:+79094095868" class="phone-link">8 (909) 409-58-68</a>
+        <a href="#catalog" class="btn-primary">Подобрать лот</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="realtor-bar" id="realtorBar">
+    <div class="container rb-inner">
+      <div><strong>Режим риэлтора активен:</strong> переключите вид витрины для показа клиенту с экрана или подготовки подборки</div>
+      <div class="rb-toggles">
+        <button class="rb-btn" id="btnHidePrice">Скрыть цены</button>
+        <button class="rb-btn active" id="btnShowComm">Вознаграждение агента (из цены)</button>
+        <button class="rb-btn" onclick="alert('Сгенерирована персональная веб-ссылка: dombaydom.ru/s/realtor-demo и PDF A4 без контактов застройщика!')">Создать подборку + PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div>
+          <div class="status-row">
+            <span class="chip-status">● Дом сдан · ключи после сделки</span>
+            <span class="chip-meta">350 м до подъёмника</span>
+            <span class="chip-meta">Отделка White Box</span>
+          </div>
+          <h1>Квартиры в сданном клубном доме в Домбае — от 8,0 млн ₽</h1>
+          <p class="hero-sub">33 готовые квартиры с видами на вершины и террасами до 47 м². Прозрачный прайс за квадратный метр, реальные планы этажей и мгновенный расчёт условий покупки.</p>
+
+          <div class="kpi-strip">
+            <div class="kpi-box"><div class="kpi-val">33</div><div class="kpi-lbl">квартиры в доме</div></div>
+            <div class="kpi-box"><div class="kpi-val">32–88,7 м²</div><div class="kpi-lbl">площади лотов</div></div>
+            <div class="kpi-box"><div class="kpi-val">до 47,2 м²</div><div class="kpi-lbl">личные террасы</div></div>
+            <div class="kpi-box"><div class="kpi-val">7 эт. + 0</div><div class="kpi-lbl">камерный формат</div></div>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="ai-search-row">
+            <input type="text" id="aiQuery" class="ai-input" placeholder="Умный поиск: например «терраса 47 м²» или «до 18 млн» или «6 этаж»..." />
+            <button class="btn-gold" id="btnApplySearch">Найти лоты</button>
+          </div>
+          <div class="quick-chips">
+            <button class="q-chip active" data-preset="all">Все 33 квартиры</button>
+            <button class="q-chip" data-preset="terrace">С большой террасой</button>
+            <button class="q-chip" data-preset="under18">До 18 млн ₽</button>
+            <button class="q-chip" data-preset="high">Видовые 6–7 этаж</button>
+            <button class="q-chip" data-preset="2k">2-комнатные</button>
+          </div>
+          <div class="filter-controls">
+            <select id="fFloor" class="f-select">
+              <option value="all">Любой этаж (0–7)</option>
+              <option value="0">Цоколь</option>
+              <option value="1">1 этаж</option>
+              <option value="2">2 этаж (террасы)</option>
+              <option value="3">3 этаж</option>
+              <option value="4">4 этаж</option>
+              <option value="5">5 этаж</option>
+              <option value="6">6 этаж</option>
+              <option value="7">7 этаж (мансарда)</option>
+            </select>
+            <select id="fRooms" class="f-select">
+              <option value="all">Комнатность: 1К / 2К</option>
+              <option value="1">1-комнатные</option>
+              <option value="2">2-комнатные</option>
+            </select>
+            <select id="fBudget" class="f-select">
+              <option value="all">Любой бюджет</option>
+              <option value="18000000">До 18 млн ₽</option>
+              <option value="35000000">До 35 млн ₽</option>
+              <option value="65000000">До 61 млн ₽</option>
+            </select>
+            <select id="fSort" class="f-select">
+              <option value="num">По порядку</option>
+              <option value="priceAsc">Сначала дешевле</option>
+              <option value="priceDesc">Сначала дороже</option>
+              <option value="areaDesc">По площади</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="../photos/hero/day-drone.jpg" class="main-photo" alt="Клубный дом Домбайский вальс — вид с дрона">
+        <div class="floating-lot-card">
+          <div>
+            <div class="flc-title">Флагман 2 этажа · Квартира №6</div>
+            <div class="flc-meta">76,5 м² + терраса 47,13 м² · 2 комнаты · White Box</div>
+          </div>
+          <div class="flc-price">
+            <strong>60 039 000 ₽</strong>
+            <span>Свободна · показ сегодня</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-section" id="catalog">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Выбор квартиры по фасаду и параметрам</h2>
+          <p id="resultCount">Показаны лоты по актуальному прайсу от 11.12.2026</p>
+        </div>
+        <button class="btn-outline" style="padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;" onclick="resetFilters()">Сбросить фильтры</button>
+      </div>
+
+      <div class="split-grid">
+        <div class="split-left">
+          <div class="floor-tabs" id="floorTabs">
+            <button class="ftab" data-fl="0">0</button>
+            <button class="ftab" data-fl="1">1</button>
+            <button class="ftab active" data-fl="2">2 эт</button>
+            <button class="ftab" data-fl="3">3</button>
+            <button class="ftab" data-fl="4">4</button>
+            <button class="ftab" data-fl="5">5</button>
+            <button class="ftab" data-fl="6">6</button>
+            <button class="ftab" data-fl="7">7</button>
+          </div>
+          <div class="view-switch">
+            <button class="vsw-btn active" id="modePlan">План этажа (чертеж)</button>
+            <button class="vsw-btn" id="modeFacade">Подсветка на фасаде</button>
+          </div>
+          <div class="visual-box">
+            <img id="floorVisualImg" src="../plans/floor-2-plan.jpg" alt="План этажа">
+          </div>
+          <div class="floor-summary">
+            <span id="floorSummaryLeft"><strong>2 этаж:</strong> 5 квартир, террасы до 47,16 м²</span>
+            <span id="floorSummaryRight">от 24,79 млн ₽</span>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-section" id="trust">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2>Доказательства готовности дома</h2>
+          <p>Реальные фотографии сданного объекта — без рендерных обещаний</p>
+        </div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <img src="../photos/whitebox/6f.jpg" alt="Предчистовая отделка White Box">
+          <div class="trust-body">
+            <h3>Отделка White Box готова</h3>
+            <p>Стяжка пола, выровненные стены, радиаторы, разводка электрики и тёмные профильные окна с видом на склон.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <img src="../photos/common/lobby.jpg" alt="Готовое лобби">
+          <div class="trust-body">
+            <h3>Готовые общие зоны и лобби</h3>
+            <p>Каменный цоколь, дизайнерские люстры, фотоработы в холле, котельная BAXI и входные двери TOREX.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <img src="../photos/terraces/awning.jpg" alt="Террасы с маркизами">
+          <div class="trust-body">
+            <h3>Террасы 2 этажа с маркизами</h3>
+            <p>Частные террасы до 47,16 м² с выдвижными тентами — готовая лаунж-зона в 350 м от подъёмника.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="compare-bar" id="compareBar">
+    <span>Выбрано для сравнения / подборки: <strong id="cmpCount">0</strong> лот(а)</span>
+    <button class="btn-gold" style="padding:7px 14px;font-size:12px;" onclick="alert('Открыта таблица сравнения выбранных лотов с подсветкой лучшей цены за м²!')">Сравнить или отправить PDF</button>
+    <button class="rb-btn" onclick="clearCompare()">Очистить</button>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>Клубный дом «Домбайский вальс»</strong> · пос. Домбай, ул. Карачаевская, 17 · Дом сдан</div>
+      <div>Отдел продаж и партнёрам: 8 (909) 409-58-68 · Информация не является публичной офертой</div>
+    </div>
+  </footer>
+
+  <script>
+    const LOTS = [{"number":2,"floor":0,"floorLabel":"Цоколь","rooms":1,"area":32,"extra":0,"extraLabel":"","priceM2":250000,"total":8000000,"views":"Вид на посёлок и склон","tag":"Выгодный вход","status":"Свободна"},{"number":3,"floor":1,"floorLabel":"1 этаж","rooms":2,"area":88.7,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":300000,"total":27985000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":4,"floor":1,"floorLabel":"1 этаж","rooms":1,"area":50.2,"extra":2.55,"extraLabel":"балкон 2.55 м²","priceM2":300000,"total":15442000,"views":"Вид на посёлок и склон","tag":"Выгодный вход","status":"Свободна"},{"number":5,"floor":2,"floorLabel":"2 этаж","rooms":2,"area":76,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":350000,"total":28205000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":6,"floor":2,"floorLabel":"2 этаж","rooms":2,"area":76.5,"extra":47.13,"extraLabel":"терраса 47.13 м²","priceM2":600000,"total":60039000,"views":"Вид на вершину и своя терраса","tag":"Топ-терраса","status":"Свободна"},{"number":7,"floor":2,"floorLabel":"2 этаж","rooms":1,"area":38.1,"extra":22.97,"extraLabel":"терраса 22.97 м²","priceM2":500000,"total":24792000,"views":"Вид на вершину и своя терраса","tag":"Топ-терраса","status":"Свободна"},{"number":8,"floor":2,"floorLabel":"2 этаж","rooms":2,"area":77.4,"extra":47.16,"extraLabel":"терраса 47.16 м²","priceM2":500000,"total":50490000,"views":"Вид на вершину и своя терраса","tag":"Топ-терраса","status":"Свободна"},{"number":9,"floor":2,"floorLabel":"2 этаж","rooms":2,"area":76.4,"extra":9.2,"extraLabel":"балкон 9.2 м²","priceM2":350000,"total":28350000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":10,"floor":3,"floorLabel":"3 этаж","rooms":2,"area":75.7,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":400000,"total":32114000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":11,"floor":3,"floorLabel":"3 этаж","rooms":2,"area":76.4,"extra":7.64,"extraLabel":"балкон 7.64 м²","priceM2":400000,"total":32088000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Бронь до 18.12"},{"number":12,"floor":3,"floorLabel":"3 этаж","rooms":1,"area":37.9,"extra":2.4,"extraLabel":"балкон 2.4 м²","priceM2":400000,"total":15640000,"views":"Вид на посёлок и склон","tag":"Выгодный вход","status":"Свободна"},{"number":13,"floor":3,"floorLabel":"3 этаж","rooms":2,"area":75.9,"extra":7.66,"extraLabel":"балкон 7.66 м²","priceM2":400000,"total":31892000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":14,"floor":3,"floorLabel":"3 этаж","rooms":2,"area":76.1,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":400000,"total":32274000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":15,"floor":4,"floorLabel":"4 этаж","rooms":2,"area":75.7,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":450000,"total":36128000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":16,"floor":4,"floorLabel":"4 этаж","rooms":2,"area":76.4,"extra":7.64,"extraLabel":"балкон 7.64 м²","priceM2":450000,"total":36099000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":17,"floor":4,"floorLabel":"4 этаж","rooms":1,"area":37.1,"extra":2.4,"extraLabel":"балкон 2.4 м²","priceM2":450000,"total":17235000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":18,"floor":4,"floorLabel":"4 этаж","rooms":2,"area":75.4,"extra":7.66,"extraLabel":"балкон 7.66 м²","priceM2":450000,"total":35653000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":19,"floor":4,"floorLabel":"4 этаж","rooms":2,"area":75.8,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":450000,"total":36173000,"views":"Вид на посёлок и склон","tag":"Популярная планировка","status":"Свободна"},{"number":20,"floor":5,"floorLabel":"5 этаж","rooms":2,"area":75.5,"extra":9,"extraLabel":"балкон 9 м²","priceM2":450000,"total":36000000,"views":"Панорама гор и леса","tag":"Популярная планировка","status":"Свободна"},{"number":21,"floor":5,"floorLabel":"5 этаж","rooms":2,"area":75.8,"extra":7.64,"extraLabel":"балкон 7.64 м²","priceM2":450000,"total":35829000,"views":"Панорама гор и леса","tag":"Популярная планировка","status":"Свободна"},{"number":22,"floor":5,"floorLabel":"5 этаж","rooms":1,"area":36.9,"extra":2.4,"extraLabel":"балкон 2.4 м²","priceM2":450000,"total":17145000,"views":"Панорама гор и леса","tag":"Популярная планировка","status":"Свободна"},{"number":23,"floor":5,"floorLabel":"5 этаж","rooms":2,"area":75.8,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":450000,"total":36173000,"views":"Панорама гор и леса","tag":"Популярная планировка","status":"Бронь до 18.12"},{"number":24,"floor":5,"floorLabel":"5 этаж","rooms":2,"area":75.9,"extra":9.17,"extraLabel":"балкон 9.17 м²","priceM2":450000,"total":36218000,"views":"Панорама гор и леса","tag":"Популярная планировка","status":"Свободна"},{"number":25,"floor":6,"floorLabel":"6 этаж","rooms":2,"area":73.1,"extra":0,"extraLabel":"","priceM2":500000,"total":36550000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":26,"floor":6,"floorLabel":"6 этаж","rooms":2,"area":75.1,"extra":0,"extraLabel":"","priceM2":500000,"total":37550000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":27,"floor":6,"floorLabel":"6 этаж","rooms":1,"area":32.3,"extra":0,"extraLabel":"","priceM2":450000,"total":14535000,"views":"Панорама гор и леса","tag":"Выгодный вход","status":"Свободна"},{"number":28,"floor":6,"floorLabel":"6 этаж","rooms":2,"area":74.5,"extra":0,"extraLabel":"","priceM2":550000,"total":40975000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":29,"floor":6,"floorLabel":"6 этаж","rooms":2,"area":73.8,"extra":0,"extraLabel":"","priceM2":550000,"total":40590000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":30,"floor":7,"floorLabel":"7 этаж","rooms":1,"area":39.7,"extra":16.2,"extraLabel":"гардероб 16.2 м²","priceM2":350000,"total":16730000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":31,"floor":7,"floorLabel":"7 этаж","rooms":1,"area":41,"extra":15.8,"extraLabel":"гардероб 15.8 м²","priceM2":350000,"total":17115000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"},{"number":32,"floor":7,"floorLabel":"7 этаж","rooms":1,"area":35,"extra":0,"extraLabel":"","priceM2":300000,"total":10500000,"views":"Панорама гор и леса","tag":"Выгодный вход","status":"Свободна"},{"number":33,"floor":7,"floorLabel":"7 этаж","rooms":1,"area":39.1,"extra":16.2,"extraLabel":"гардероб 16.2 м²","priceM2":300000,"total":14160000,"views":"Панорама гор и леса","tag":"Выгодный вход","status":"Свободна"},{"number":34,"floor":7,"floorLabel":"7 этаж","rooms":1,"area":38.8,"extra":15.3,"extraLabel":"гардероб 15.3 м²","priceM2":400000,"total":18580000,"views":"Панорама гор и леса","tag":"Видовой лот","status":"Свободна"}];
+    let activeVisualFloor = 2;
+    let visualMode = 'plan';
+    let compareList = [];
+    let realtorMode = false;
+
+    const fmtPrice = (n) => n.toLocaleString('ru-RU') + ' ₽';
+    const fmtMln = (n) => (n / 1000000).toFixed(2).replace('.', ',') + ' млн ₽';
+
+    function updateFloorVisual(fl) {
+      activeVisualFloor = fl;
+      document.querySelectorAll('.ftab').forEach(b => b.classList.toggle('active', Number(b.dataset.fl) === fl));
+      const img = document.getElementById('floorVisualImg');
+      img.src = visualMode === 'plan' ? '../plans/floor-' + fl + '-plan.jpg' : '../plans/floor-' + fl + '-facade.jpg';
+      const flLots = LOTS.filter(l => l.floor === fl);
+      const minP = flLots.length ? Math.min(...flLots.map(l => l.total)) : 0;
+      document.getElementById('floorSummaryLeft').innerHTML = '<strong>' + (fl === 0 ? 'Цоколь' : fl + ' этаж') + ':</strong> ' + flLots.length + ' кв. в продаже';
+      document.getElementById('floorSummaryRight').textContent = flLots.length ? 'от ' + fmtMln(minP) : '';
+    }
+
+    function renderLots() {
+      const q = document.getElementById('aiQuery').value.trim().toLowerCase();
+      const fFloor = document.getElementById('fFloor').value;
+      const fRooms = document.getElementById('fRooms').value;
+      const fBudget = document.getElementById('fBudget').value;
+      const fSort = document.getElementById('fSort').value;
+
+      let list = LOTS.filter(l => {
+        if (fFloor !== 'all' && l.floor !== Number(fFloor)) return false;
+        if (fRooms !== 'all' && l.rooms !== Number(fRooms)) return false;
+        if (fBudget !== 'all' && l.total > Number(fBudget)) return false;
+        if (q) {
+          const hay = (l.floorLabel + ' ' + l.rooms + 'к ' + l.area + ' ' + l.extraLabel + ' ' + l.views + ' ' + l.tag + ' №' + l.number).toLowerCase();
+          if (q.includes('террас') && !l.extraLabel.includes('террас')) return false;
+          else if (q.includes('18') && l.total > 18000000) return false;
+          else if (!q.includes('террас') && !q.includes('18')) {
+            const tokens = q.split(/\s+/).filter(Boolean);
+            if (!tokens.every(t => hay.includes(t))) return false;
+          }
+        }
+        return true;
+      });
+
+      if (fSort === 'priceAsc') list.sort((a, b) => a.total - b.total);
+      if (fSort === 'priceDesc') list.sort((a, b) => b.total - a.total);
+      if (fSort === 'areaDesc') list.sort((a, b) => b.area - a.area);
+
+      const shown = list.slice(0, 8);
+      document.getElementById('resultCount').textContent = 'Найдено ' + list.length + ' из 33 квартир (показаны первые ' + shown.length + ')';
+
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = shown.map(l => {
+        const monthly = Math.round((l.total * 0.7) * 0.0115);
+        const comm = Math.round(l.total * 0.03);
+        const isSel = compareList.includes(l.number);
+        return `
+          <div class="lot-card" onmouseenter="updateFloorVisual(${l.floor})">
+            <div class="lc-top">
+              <div>
+                <div class="lc-num">Квартира №${l.number} · ${l.rooms}-комн.</div>
+                <div class="lc-floor">${l.floorLabel} · ${l.views}</div>
+              </div>
+              <span class="lc-status ${l.status !== 'Свободна' ? 'booked' : ''}">${l.status}</span>
+            </div>
+            <div class="lc-specs">
+              <div><strong>${l.area} м²</strong><span>жилая</span></div>
+              <div><strong>${l.extra > 0 ? '+' + l.extra + ' м²' : '—'}</strong><span>${l.extraLabel || 'без балкона'}</span></div>
+              <div><strong>${(l.priceM2 / 1000).toFixed(0)} тыс. ₽</strong><span>за м²</span></div>
+            </div>
+            <div class="lc-tags">
+              <span class="lc-tag">${l.tag}</span>
+              <span class="lc-tag">White Box</span>
+            </div>
+            <div class="lc-commission">Вознаграждение агента 3% — из цены: ${fmtPrice(comm)}</div>
+            <div class="lc-price-row">
+              <div>
+                <div class="lc-price">${fmtPrice(l.total)}</div>
+                <div class="price-hidden-note">Цена скрыта (режим презентации)</div>
+                <div class="lc-mortgage">В рассрочку / ипотеку от ~${monthly.toLocaleString('ru-RU')} ₽/мес</div>
+              </div>
+            </div>
+            <div class="lc-actions">
+              <button class="btn-outline ${isSel ? 'selected' : ''}" onclick="toggleCompare(${l.number})">${isSel ? '✓ В списке' : '+ Сравнить'}</button>
+              <button class="btn-primary" style="justify-content:center;" onclick="alert('Открыта карточка Квартиры №${l.number}: план с мебелью, вид с этажа и бронь на 48 ч')">План и бронь</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCompare(num) {
+      if (compareList.includes(num)) compareList = compareList.filter(x => x !== num);
+      else compareList.push(num);
+      document.getElementById('cmpCount').textContent = compareList.length;
+      document.getElementById('compareBar').classList.toggle('show', compareList.length > 0);
+      renderLots();
+    }
+    function clearCompare() {
+      compareList = [];
+      document.getElementById('compareBar').classList.remove('show');
+      renderLots();
+    }
+    function resetFilters() {
+      document.getElementById('aiQuery').value = '';
+      document.getElementById('fFloor').value = 'all';
+      document.getElementById('fRooms').value = 'all';
+      document.getElementById('fBudget').value = 'all';
+      document.querySelectorAll('.q-chip').forEach(c => c.classList.remove('active'));
+      document.querySelector('.q-chip[data-preset="all"]').classList.add('active');
+      renderLots();
+    }
+
+    document.querySelectorAll('.ftab').forEach(b => b.addEventListener('click', () => {
+      updateFloorVisual(Number(b.dataset.fl));
+    }));
+    document.getElementById('modePlan').addEventListener('click', () => {
+      visualMode = 'plan';
+      document.getElementById('modePlan').classList.add('active');
+      document.getElementById('modeFacade').classList.remove('active');
+      updateFloorVisual(activeVisualFloor);
+    });
+    document.getElementById('modeFacade').addEventListener('click', () => {
+      visualMode = 'facade';
+      document.getElementById('modeFacade').classList.add('active');
+      document.getElementById('modePlan').classList.remove('active');
+      updateFloorVisual(activeVisualFloor);
+    });
+    document.querySelectorAll('.q-chip').forEach(c => c.addEventListener('click', () => {
+      document.querySelectorAll('.q-chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      const p = c.dataset.preset;
+      document.getElementById('fFloor').value = 'all';
+      document.getElementById('fRooms').value = 'all';
+      document.getElementById('fBudget').value = 'all';
+      document.getElementById('aiQuery').value = '';
+      if (p === 'terrace') { document.getElementById('fFloor').value = '2'; document.getElementById('aiQuery').value = 'терраса'; updateFloorVisual(2); }
+      if (p === 'under18') { document.getElementById('fBudget').value = '18000000'; }
+      if (p === 'high') { document.getElementById('fFloor').value = '6'; updateFloorVisual(6); }
+      if (p === '2k') { document.getElementById('fRooms').value = '2'; }
+      renderLots();
+    }));
+
+    ['fFloor', 'fRooms', 'fBudget', 'fSort'].forEach(id => document.getElementById(id).addEventListener('change', renderLots));
+    document.getElementById('btnApplySearch').addEventListener('click', renderLots);
+    document.getElementById('aiQuery').addEventListener('keyup', (e) => { if (e.key === 'Enter') renderLots(); });
+
+    document.getElementById('realtorToggle').addEventListener('click', () => {
+      realtorMode = !realtorMode;
+      document.getElementById('realtorToggle').classList.toggle('active', realtorMode);
+      document.getElementById('realtorToggle').textContent = realtorMode ? 'Режим риэлтора: Вкл' : 'Режим риэлтора: Выкл';
+      document.getElementById('realtorBar').classList.toggle('show', realtorMode);
+      document.body.classList.toggle('show-commission', realtorMode);
+    });
+    document.getElementById('btnHidePrice').addEventListener('click', (e) => {
+      e.target.classList.toggle('active');
+      document.body.classList.toggle('hide-price');
+    });
+    document.getElementById('btnShowComm').addEventListener('click', (e) => {
+      e.target.classList.toggle('active');
+      document.body.classList.toggle('show-commission');
+    });
+
+    updateFloorVisual(2);
+    renderLots();
+  </script>
+</body>
+</html>
