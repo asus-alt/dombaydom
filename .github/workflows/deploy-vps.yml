@@ -1,0 +1,49 @@
+name: Deploy visual update to VPS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload visual update and extract on server
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/vps_key
+          chmod 600 ~/.ssh/vps_key
+          ssh-keyscan -H 45.129.2.192 >> ~/.ssh/known_hosts
+          tar -czf /tmp/dombay-visual-update.tgz \
+            concepts/main-showcase.html \
+            concepts/dombay-fullscreen.html \
+            brand/logo-dark-horiz-trim.png \
+            photos/showcase-light/hero-night-snow.jpg \
+            photos/showcase-light/hero-day-snow.jpg \
+            photos/dombay/plane-wing.jpg \
+            photos/dombay/powder-skier-blue.jpg \
+            photos/dombay/waterfall-sofrudzhinskie.jpg \
+            photos/dombay/waterfall-chuchkhur.jpg \
+            photos/dombay/scenes
+          scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes /tmp/dombay-visual-update.tgz root@45.129.2.192:/tmp/dombay-visual-update.tgz
+          ssh -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes root@45.129.2.192 '
+            set -e
+            mkdir -p /srv/dombay/photos/dombay/scenes
+            tar -xzf /tmp/dombay-visual-update.tgz -C /srv/dombay
+            test -f /srv/dombay/photos/dombay/scenes/lake.jpg
+            grep -q "hero-night-snow" /srv/dombay/concepts/main-showcase.html
+            echo VPS_UPDATED_OK
+            ls -la /srv/dombay/photos/dombay/scenes | head
+          '
+      - name: Verify from GitHub runner
+        run: |
+          set -e
+          sleep 2
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q hero-night-snow && echo LIVE_MAIN_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/dombay-fullscreen.html | grep -q waterfall-chuchkhur && echo LIVE_DOMB_OK
