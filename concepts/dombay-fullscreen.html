@@ -111,6 +111,28 @@
     .slide.pair .inner { padding-bottom: 96px; }
     .pair-dots button { width: 24px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(245,239,228,.34); cursor: pointer; transition: background .25s; }
     .pair-dots button.on { background: var(--sand); }
+
+    /* слайд 01 «Домбай круглый год»: зима/лето, листаются влево-вправо (как водопады) */
+    .slide.season { touch-action: pan-y; }
+    .season-track { position: absolute; inset: 0; z-index: 0; display: flex; width: 200%; height: 100%;
+      translate: var(--px, 0px) var(--py, 0px);
+      transform: translateX(var(--season-x, 0%));
+      transition: transform .9s cubic-bezier(.65,.05,.25,1), translate .35s cubic-bezier(.2,.7,.2,1);
+      will-change: transform; }
+    .slide.season[data-season="1"] .season-track { --season-x: -50%; }
+    .season-pane { position: relative; flex: 0 0 50%; width: 50%; height: 100%; overflow: hidden; }
+    /* параллакс двигает весь трек, поэтому фото внутри него не сдвигаем повторно */
+    .slide.season .season-pane img.bg { translate: none; }
+    /* стрелки сезонов используют тот же класс .pair-arrow, что и у водопадов: те же позиции и размеры */
+    .season-dots { position: absolute; right: 34px; bottom: 24px; z-index: 5; display: flex; gap: 7px; }
+    .season-dots button { width: 24px; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgba(245,239,228,.34); cursor: pointer; transition: background .25s; }
+    .season-dots button.on { background: var(--sand); }
+
+    /* водопады на широком экране (>1000px): кадр на всю ширину, без боковых полос;
+       фокус сверху — виден верх струи и кусочек неба */
+    @media (min-width: 1001px) {
+      .slide.pair .pair-pane img { object-fit: cover; object-position: center top; transform: none; }
+    }
     .slide .shade { position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(180deg, rgba(17,29,30,.42) 0%, rgba(17,29,30,.08) 18%, rgba(17,29,30,0) 36%, rgba(17,29,30,.8) 100%),
                  linear-gradient(90deg, rgba(17,29,30,.76) 0%, rgba(17,29,30,.26) 52%, rgba(17,29,30,0) 100%); }
@@ -282,12 +304,15 @@
       .final img { height: 300px; }
       .h-tel { display: none; }
       .pair-arrow { width: 44px; height: 44px; }
+      /* ниже 1000px стрелки уходят в верхние углы, чтобы не перекрывать заголовок и лид */
+      .pair-arrow { top: 86px; transform: none; }
       .pair-arrow.prev { left: 22px; }
       .pair-arrow.next { right: 22px; }
       .pair-arrow svg { width: 18px; height: 18px; }
       .pair-dots { bottom: 20px; right: 22px; }
       .pair-caption { left: 22px; bottom: 16px; font-size: clamp(18px, 5vw, 32px); }
       .slide.pair .inner { padding-bottom: 84px; }
+      .season-dots { right: 22px; bottom: 20px; }
     }
     @media (max-width: 700px) {
       header { padding: 8px 16px; gap: 10px; }
@@ -306,6 +331,7 @@
       .pair-arrow.prev { left: 16px; }
       .pair-arrow.next { right: 16px; }
       .pair-dots { display: none; }
+      .season-dots { display: flex; right: 22px; bottom: 14px; }
     }
     @media (hover: none) and (pointer: coarse) {
       html { scroll-snap-type: y mandatory; }
@@ -317,6 +343,7 @@
       .slide .bg { transform: scale(1.06); translate: 0 var(--sy, 0px); transition: none; }
       .slide.in .bg { transform: scale(1.06); }
       .pair-track { translate: 0 var(--sy, 0px); transition: transform .9s cubic-bezier(.65,.05,.25,1); }
+      .season-track { translate: 0 var(--sy, 0px); transition: transform .9s cubic-bezier(.65,.05,.25,1); }
     }
   </style>
 </head>
@@ -375,8 +402,11 @@
   </div>
 
   <!-- 01 -->
-  <section class="slide" data-i="0" data-px="12">
-    <img class="bg" src="../photos/dombay/valley-road.jpg" alt="Горная долина Домбая">
+  <section class="slide season" id="season" data-i="0" data-px="12" data-season="0">
+    <div class="season-track" id="seasonTrack">
+      <div class="season-pane"><img class="bg" src="../photos/dombay/valley-road-winter.jpg" alt="Зимняя долина Домбая" draggable="false"></div>
+      <div class="season-pane"><img class="bg" src="../photos/dombay/valley-road.jpg" alt="Летняя долина Домбая" draggable="false"></div>
+    </div>
     <div class="shade"></div>
     <div class="inner">
       <div>
@@ -394,6 +424,12 @@
           <li><b>3,5–4,5 ч</b> — от Минеральных Вод</li>
         </ul>
       </div>
+    </div>
+    <button class="pair-arrow prev" id="seasonPrev" type="button" aria-label="Предыдущий сезон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+    <button class="pair-arrow next" id="seasonNext" type="button" aria-label="Следующий сезон"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    <div class="season-dots" id="seasonDots" aria-label="Сезоны">
+      <button type="button" class="on" data-i="0" aria-label="Зима"></button>
+      <button type="button" data-i="1" aria-label="Лето"></button>
     </div>
   </section>
 
@@ -771,7 +807,32 @@
     dots.forEach(d => d.addEventListener('click', () => set(Number(d.dataset.i))));
     // листание протягиванием влево-вправо (мышью или пальцем)
     let sx = null, sy = null;
-    slide.addEventListener('pointerdown', e => { if (e.target.closest('button, a')) return; sx = e.clientX; sy = e.clientY; });
+    slide.addEventListener('pointerdown', e => { if (e.target.closest('button, a')) return; e.preventDefault(); sx = e.clientX; sy = e.clientY; });
+    slide.addEventListener('pointerup', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) set(idx + (dx < 0 ? 1 : -1));
+    });
+    slide.addEventListener('pointercancel', () => { sx = null; });
+  })();
+
+  // ---------- «Домбай круглый год»: зима/лето — две фотографии, стрелки, точки, свайп ----------
+  (function seasons() {
+    const slide = document.getElementById('season');
+    if (!slide) return;
+    const dots = [...slide.querySelectorAll('#seasonDots button')];
+    let idx = 0;
+    function set(i) {
+      idx = (i + 2) % 2;
+      slide.dataset.season = String(idx);
+      dots.forEach((d, k) => d.classList.toggle('on', k === idx));
+    }
+    slide.querySelector('#seasonPrev').addEventListener('click', () => set(idx - 1));
+    slide.querySelector('#seasonNext').addEventListener('click', () => set(idx + 1));
+    dots.forEach(d => d.addEventListener('click', () => set(Number(d.dataset.i))));
+    // листание протягиванием влево-вправо (мышью или пальцем)
+    let sx = null, sy = null;
+    slide.addEventListener('pointerdown', e => { if (e.target.closest('button, a')) return; e.preventDefault(); sx = e.clientX; sy = e.clientY; });
     slide.addEventListener('pointerup', e => {
       if (sx === null) return;
       const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
