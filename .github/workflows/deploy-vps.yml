@@ -82,9 +82,19 @@ jobs:
             grep -q "visual-19.jpg" /srv/dombay/concepts/apartments-test.html
             grep -q "4 визуализации" /srv/dombay/concepts/apartments-test.html
             grep -q "brokers.html" /srv/dombay/concepts/main-showcase.html
+            grep -q "dw-lead-js" /srv/dombay/concepts/main-showcase.html
+            grep -q "dw-leads-api" /srv/dombay/concepts/main-showcase.html
             echo VPS_UPDATED_OK
             ls -la /srv/dombay/photos/dombay/scenes | head
           '
+      - name: Install lead capture API (SQLite only; CRM and Telegram not connected)
+        run: |
+          set -euo pipefail
+          scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes server/lead_capture.py root@45.129.2.192:/tmp/dombay-lead_capture.py
+          scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes server/dombay-leads.service root@45.129.2.192:/tmp/dombay-leads.service
+          scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes server/dombay-leads.nginx.conf root@45.129.2.192:/tmp/dombay-leads.nginx.conf
+          scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes server/install_vps.sh root@45.129.2.192:/tmp/dombay-lead-install.sh
+          ssh -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes root@45.129.2.192 'bash /tmp/dombay-lead-install.sh'
       - name: Verify from GitHub runner
         run: |
           set -e
@@ -111,3 +121,5 @@ jobs:
           test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/media/rutube-winter-poster.jpg | wc -c)" -gt 50000 && echo LIVE_VIDEO_POSTER_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "brokers.html" && echo LIVE_MENU_BROKERS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "media.html" && echo LIVE_MENU_MEDIA_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "dw-lead-js" && echo LIVE_LEAD_UI_OK
+          curl -fsS https://rdevlp.ru/dombaydom/api/lead/health | grep -q dombay-leads && echo LIVE_LEAD_API_OK

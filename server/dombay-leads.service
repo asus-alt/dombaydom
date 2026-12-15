@@ -1,0 +1,32 @@
+[Unit]
+Description=Dombay Vals lead capture API (site-2026)
+Documentation=https://github.com/asus-alt/dombaydom
+After=network.target
+
+[Service]
+Type=simple
+User=dombay-leads
+Group=dombay-leads
+WorkingDirectory=/opt/dombay-leads
+ExecStart=/usr/bin/python3 -u /opt/dombay-leads/lead_capture.py --host 127.0.0.1 --port 8099 --db /var/lib/dombay-leads/leads.sqlite
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=DW_LEADS_ALLOWED_ORIGINS=https://rdevlp.ru,https://www.rdevlp.ru,https://asus-alt.github.io,http://45.129.2.192
+Environment=DW_LEADS_DRAFT_RETENTION_DAYS=90
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dombay-leads
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="dw-leads-api" content="https://rdevlp.ru/dombaydom/api/lead" />
   <title>Клубный дом «Домбайский вальс» — главная витрина</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -386,6 +387,70 @@
       .slide.hn .inner > div:first-child { transform: translateX(calc(-1 * clamp(0px, (100vw - 1320px) / 2, 100px))); }
     }
 
+
+    /* ---------- 16.12.2026: плашка «Оставить контакты» и мини-форма ---------- */
+    .dw-lead { position: fixed; top: 0; right: 0; bottom: 0; width: 0; z-index: 66; pointer-events: none; color: var(--ink); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; }
+    .dw-lead *, .dw-lead *::before, .dw-lead *::after { box-sizing: border-box; }
+    .dw-lead [hidden] { display: none !important; }
+    .dw-lead__tab { position: absolute; top: 50%; right: 0; width: 36px; min-height: 216px; padding: 20px 0; border: 0; border-radius: 16px 0 0 16px; background: var(--mahogany); color: var(--cream); box-shadow: -12px 14px 36px rgba(24,15,17,.30); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(110%, -50%); transition: transform .5s cubic-bezier(.22,.7,.2,1), opacity .35s, visibility 0s linear .35s, background .25s, width .25s; }
+    .dw-lead.is-visible .dw-lead__tab { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(0, -50%); transition: transform .5s cubic-bezier(.22,.7,.2,1), opacity .35s, visibility 0s linear 0s, background .25s, width .25s; }
+    .dw-lead.is-open .dw-lead__tab { opacity: 0; visibility: hidden; pointer-events: none; }
+    .dw-lead__tab:hover { width: 40px; background: #4E2C31; }
+    .dw-lead__tab:active { background: #44272B; }
+    .dw-lead__tab:focus-visible { outline: 2px solid var(--sand); outline-offset: -4px; }
+    .dw-lead__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sand); box-shadow: 0 0 0 4px rgba(231,211,175,.13); flex: none; }
+    .dw-lead__tab-text { display: block; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 10px/1 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
+    .dw-lead__icon { display: none; width: 24px; height: 24px; }
+    .dw-lead__card { position: absolute; top: 50%; right: 18px; width: min(392px, calc(100vw - 36px)); max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); margin: 0; padding: 34px 32px 28px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid rgba(96,55,61,.16); border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 28px 90px rgba(10,18,24,.36), 0 1px 0 rgba(255,255,255,.7) inset; opacity: 0; visibility: hidden; pointer-events: none; transform: translate3d(28px, -50%, 0) scale(.98); transition: opacity .25s ease, transform .42s cubic-bezier(.22,.7,.2,1), visibility .25s; }
+    .dw-lead.is-visible.is-open .dw-lead__card { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, -50%, 0) scale(1); }
+    .dw-lead__card:focus { outline: none; }
+    .dw-lead__close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+    .dw-lead__close:hover { background: var(--cream); border-color: rgba(30,36,56,.28); }
+    .dw-lead__close svg { width: 15px; height: 15px; display: block; }
+    .dw-lead__close:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .dw-lead__kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; color: var(--olive); font: 600 9px/1.3 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .21em; text-transform: uppercase; }
+    .dw-lead__kicker::before { content: ''; display: block; width: 24px; height: 1px; background: var(--mahogany); flex: none; }
+    .dw-lead__title { margin: 0 40px 12px 0; font: 500 clamp(36px, 2.8vw, 43px)/.96 'Cormorant Garamond', Georgia, serif; letter-spacing: -.015em; color: var(--ink); }
+    .dw-lead__title em { font-style: italic; color: var(--teal); }
+    .dw-lead__sub { max-width: 300px; margin: 0 0 22px; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+    .dw-lead__form { display: flex; flex-direction: column; gap: 13px; }
+    .dw-lead__field label { display: block; margin: 0 0 6px; color: var(--olive); font: 600 8.5px/1.2 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .dw-lead__field input { display: block; width: 100%; height: 49px; padding: 0 15px; border: 1px solid rgba(30,36,56,.18); border-radius: 11px; outline: none; background: #FFFDF8; color: var(--ink); font: 500 15px/1.2 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; transition: border-color .2s, box-shadow .2s; }
+    .dw-lead__field input::placeholder { color: rgba(74,78,87,.46); opacity: 1; }
+    .dw-lead__field input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(47,99,100,.12); }
+    .dw-lead__field input[aria-invalid="true"] { border-color: #9B3E3E; box-shadow: 0 0 0 3px rgba(155,62,62,.10); }
+    .dw-lead__hp { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0; pointer-events: none; }
+    .dw-lead__error { margin: 0; padding: 10px 12px; border: 1px solid rgba(155,62,62,.22); border-radius: 9px; background: rgba(155,62,62,.08); color: #7D2E2E; font-size: 12px; line-height: 1.45; }
+    .dw-lead__submit { width: 100%; height: 52px; margin-top: 2px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--mahogany); color: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font: 600 10.5px/1 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .17em; text-transform: uppercase; transition: background .25s, opacity .2s; }
+    .dw-lead__submit:hover { background: #4E2C31; }
+    .dw-lead__submit:disabled { opacity: .62; cursor: default; }
+    .dw-lead__submit:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .dw-lead__submit svg { width: 20px; height: 20px; flex: none; transition: transform .25s; }
+    .dw-lead__submit:hover svg { transform: translateX(3px); }
+    .dw-lead__fine { margin: 14px 0 0; color: rgba(74,78,87,.88); font-size: 10.5px; line-height: 1.55; }
+    .dw-lead__fine a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+    .dw-lead__success { padding: 8px 0 4px; text-align: center; }
+    .dw-lead__tick { width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%; background: rgba(47,99,100,.10); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .dw-lead__tick svg { width: 26px; height: 26px; display: block; }
+    .dw-lead__success-title { margin: 0 0 8px; font: 500 36px/1.05 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
+    .dw-lead__success-text { max-width: 270px; margin: 0 auto; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+    body.menu-open .dw-lead__tab, body.menu-open .dw-lead__card, body.menu-open .dw-lead__fine { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    @media (max-width: 700px) {
+      .dw-lead { left: 0; width: auto; }
+      .dw-lead__tab { top: auto; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; min-height: 0; padding: 0; gap: 0; border-radius: 50%; transform: translateY(24px) scale(.9); }
+      .dw-lead.is-visible .dw-lead__tab { transform: translateY(0) scale(1); }
+      .dw-lead__tab:hover { width: 50px; background: #4E2C31; }
+      .dw-lead__dot, .dw-lead__tab-text { display: none; }
+      .dw-lead__icon { display: block; }
+      .dw-lead__card { top: auto; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 28px 22px 22px; border-radius: 22px; transform: translateY(28px) scale(.985); }
+      .dw-lead.is-visible.is-open .dw-lead__card { transform: translateY(0) scale(1); }
+      .dw-lead__close { top: 12px; right: 12px; width: 40px; height: 40px; }
+      .dw-lead__title { font-size: 36px; margin-right: 34px; }
+      .dw-lead__sub { margin-bottom: 18px; font-size: 12.5px; }
+      .dw-lead__submit { height: 50px; }
+    }
+    @media (max-width: 360px) { .dw-lead__card { padding: 26px 18px 20px; } .dw-lead__title { font-size: 34px; } }
+    @media (prefers-reduced-motion: reduce) { .dw-lead__tab, .dw-lead__card { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
@@ -682,6 +747,48 @@
   </div>
 </footer>
 
+<!-- 16.12.2026: плашка «Оставить контакты» и форма. Появляется после первого экрана; данные сохраняются по мере ввода. -->
+<div class="dw-lead" id="dwLead">
+  <button class="dw-lead__tab" id="dwLeadTab" type="button" aria-label="Оставить контакты" aria-controls="dwLeadCard" aria-expanded="false" title="Оставить контакты">
+    <span class="dw-lead__dot" aria-hidden="true"></span>
+    <span class="dw-lead__tab-text">Оставить контакты</span>
+    <svg class="dw-lead__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4v-15z" stroke-linejoin="round"/><path d="M8 9.2h8M8 12.6h5.3" stroke-linecap="round"/></svg>
+  </button>
+  <section class="dw-lead__card" id="dwLeadCard" role="dialog" aria-labelledby="dwLeadTitle" aria-describedby="dwLeadSub" aria-hidden="true" inert>
+    <button class="dw-lead__close" id="dwLeadClose" type="button" aria-label="Закрыть форму">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.2 2.2 13.8 13.8M13.8 2.2 2.2 13.8"/></svg>
+    </button>
+    <div class="dw-lead__kicker">Домбайский вальс · Домбай</div>
+    <h2 class="dw-lead__title" id="dwLeadTitle">Оставить <em>контакты</em></h2>
+    <p class="dw-lead__sub" id="dwLeadSub">Оставьте имя и телефон для отдела продаж.</p>
+    <form class="dw-lead__form" id="dwLeadForm" novalidate>
+      <div class="dw-lead__field">
+        <label for="dwLeadName">Как к вам обращаться</label>
+        <input id="dwLeadName" name="name" type="text" placeholder="Имя" maxlength="80" autocomplete="name" autocapitalize="words">
+      </div>
+      <div class="dw-lead__field">
+        <label for="dwLeadPhone">Телефон</label>
+        <input id="dwLeadPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" maxlength="40" autocomplete="tel" inputmode="tel" required aria-required="true">
+      </div>
+      <div class="dw-lead__hp" aria-hidden="true">
+        <label for="dwLeadCompany">Ваш сайт</label>
+        <input id="dwLeadCompany" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="dw-lead__error" id="dwLeadError" role="alert" hidden></p>
+      <button class="dw-lead__submit" id="dwLeadSubmit" type="submit">
+        <span id="dwLeadSubmitText">Оставить контакты</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <div class="dw-lead__success" id="dwLeadSuccess" role="status" tabindex="-1" hidden>
+      <div class="dw-lead__tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5 10 17.5 19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3 class="dw-lead__success-title">Спасибо!</h3>
+      <p class="dw-lead__success-text">Контакт сохранён.</p>
+    </div>
+    <p class="dw-lead__fine">Введённые имя и телефон сохраняются по мере заполнения, чтобы отдел продаж мог связаться с вами. <a href="https://dombaydom.ru/politicainfo" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
+  </section>
+</div>
+
 <script>
   // ---------- курсор ----------
   const cur = document.getElementById('cursor');
@@ -945,6 +1052,280 @@
       showIntro();
     });
   })();
+</script>
+
+<script id="dw-lead-js">
+(function () {
+  "use strict";
+  const root = document.getElementById("dwLead");
+  if (!root) return;
+  const params = new URLSearchParams(location.search);
+  if (params.has("part")) { root.hidden = true; return; }
+  const meta = document.querySelector('meta[name="dw-leads-api"]');
+  const API = ((meta && meta.getAttribute("content")) || "").replace(/\/+$/, "");
+  if (!API) { root.hidden = true; return; }
+
+  const tab = document.getElementById("dwLeadTab");
+  const card = document.getElementById("dwLeadCard");
+  const closeBtn = document.getElementById("dwLeadClose");
+  const form = document.getElementById("dwLeadForm");
+  const nameInput = document.getElementById("dwLeadName");
+  const phoneInput = document.getElementById("dwLeadPhone");
+  const honey = document.getElementById("dwLeadCompany");
+  const errorEl = document.getElementById("dwLeadError");
+  const submitBtn = document.getElementById("dwLeadSubmit");
+  const submitText = document.getElementById("dwLeadSubmitText");
+  const successEl = document.getElementById("dwLeadSuccess");
+  const firstSlide = document.querySelector('.slide[data-i="0"]');
+  const footer = document.getElementById("footer");
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const KEY_SID = "dw-lead-sid", KEY_DRAFT = "dw-lead-draft-v1", KEY_SENT = "dw-lead-submitted", KEY_UTM = "dw-lead-utm";
+  const DEBOUNCE = 800;
+
+  function storeGet(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+  function storeSet(key, value) { try { if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value); } catch (e) {} }
+
+  function newSessionId() {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    let tail = "";
+    try {
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      for (let i = 0; i < bytes.length; i++) tail += bytes[i].toString(16).padStart(2, "0");
+    } catch (e) { tail = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
+    return "lead-" + Date.now().toString(36) + "-" + tail;
+  }
+  let sid = storeGet(KEY_SID);
+  if (!sid || !/^[A-Za-z0-9][A-Za-z0-9_-]{15,63}$/.test(sid)) { sid = newSessionId(); storeSet(KEY_SID, sid); }
+
+  let utm = {};
+  try { const saved = JSON.parse(storeGet(KEY_UTM) || "{}"); if (saved && typeof saved === "object") utm = saved; } catch (e) { utm = {}; }
+  const freshUtm = {};
+  let hasFreshUtm = false;
+  UTM_KEYS.forEach(function (key) {
+    const value = (params.get(key) || "").trim().slice(0, 160);
+    if (value) { freshUtm[key] = value; hasFreshUtm = true; }
+  });
+  if (hasFreshUtm) { utm = freshUtm; storeSet(KEY_UTM, JSON.stringify(utm)); }
+  if (!utm || typeof utm !== "object") utm = {};
+
+  let submitted = storeGet(KEY_SENT) === sid;
+  let isOpen = false;
+  let startedAt = 0;
+  let debounceTimer = 0;
+  let lastSentKey = "";
+  let sending = false;
+  let queued = false;
+  let submitting = false;
+
+  function trimmed() { return { name: nameInput.value.trim(), phone: phoneInput.value.trim() }; }
+  function hasValue() { const v = trimmed(); return !!(v.name || v.phone); }
+  function valueKey() { const v = trimmed(); return v.name + "\u001f" + v.phone; }
+
+  function phoneNormalized(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length === 11 && digits.charAt(0) === "8") digits = "7" + digits.slice(1);
+    else if (digits.length === 10) digits = "7" + digits;
+    return /^7\d{10}$/.test(digits) ? "+" + digits : "";
+  }
+
+  function saveDraft() {
+    if (!hasValue()) { storeSet(KEY_DRAFT, null); return; }
+    storeSet(KEY_DRAFT, JSON.stringify({ name: nameInput.value.slice(0, 80), phone: phoneInput.value.slice(0, 40) }));
+  }
+  try {
+    const d = JSON.parse(storeGet(KEY_DRAFT) || "null");
+    if (d && typeof d === "object") {
+      if (typeof d.name === "string" && !nameInput.value) nameInput.value = d.name.slice(0, 80);
+      if (typeof d.phone === "string" && !phoneInput.value) phoneInput.value = d.phone.slice(0, 40);
+    }
+  } catch (e) {}
+
+  function payload(reason) {
+    const v = trimmed();
+    const body = {
+      session_id: sid,
+      name: v.name.slice(0, 80),
+      phone: v.phone.slice(0, 40),
+      page: location.pathname,
+      referrer: (document.referrer || "").slice(0, 500),
+      elapsed_ms: startedAt ? Math.max(0, Date.now() - startedAt) : 0,
+      viewport: innerWidth + "x" + innerHeight,
+      reason: reason || "input",
+      source: "main-lead-tab",
+      notice_shown: true
+    };
+    UTM_KEYS.forEach(function (key) { body[key] = String(utm[key] || "").slice(0, 160); });
+    return body;
+  }
+
+  function setError(message) {
+    if (message) { errorEl.textContent = message; errorEl.hidden = false; }
+    else { errorEl.hidden = true; errorEl.textContent = ""; }
+  }
+
+  function addSnapshotResponse(res, key) { if (res && res.ok && !submitted) lastSentKey = key; }
+
+  async function sendSnapshot(reason) {
+    if (submitted || submitting || !hasValue()) return;
+    const key = valueKey();
+    if (key === lastSentKey) return;
+    if (sending) { queued = true; return; }
+    sending = true;
+    const body = JSON.stringify(payload(reason));
+    try {
+      const res = await fetch(API + "/snapshot", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+      addSnapshotResponse(res, key);
+    } catch (e) {}
+    finally {
+      sending = false;
+      if (queued) { queued = false; sendSnapshot("queued"); }
+    }
+  }
+
+  function scheduleSnapshot(reason) {
+    if (submitted || submitting) return;
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function () { debounceTimer = 0; sendSnapshot(reason); }, DEBOUNCE);
+  }
+
+  function flushBeacon(reason) {
+    if (submitted || submitting) return;
+    clearTimeout(debounceTimer); debounceTimer = 0;
+    if (!hasValue()) return;
+    const key = valueKey();
+    if (key === lastSentKey) return;
+    const body = JSON.stringify(payload(reason));
+    let accepted = false;
+    try {
+      if (navigator.sendBeacon) accepted = navigator.sendBeacon(API + "/snapshot", new Blob([body], { type: "text/plain;charset=utf-8" }));
+    } catch (e) { accepted = false; }
+    if (accepted) { lastSentKey = key; return; }
+    try {
+      fetch(API + "/snapshot", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true })
+        .then(function (res) { addSnapshotResponse(res, key); }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function showSubmitted() {
+    submitted = true;
+    form.hidden = true;
+    successEl.hidden = false;
+    root.classList.add("is-sent");
+    setError("");
+    phoneInput.removeAttribute("aria-invalid");
+  }
+  if (submitted) showSubmitted();
+
+  function openLead() {
+    if (isOpen) return;
+    isOpen = true;
+    if (!startedAt) startedAt = Date.now();
+    root.classList.add("is-open");
+    tab.setAttribute("aria-expanded", "true");
+    card.setAttribute("aria-hidden", "false");
+    card.inert = false;
+    setTimeout(function () {
+      if (!isOpen) return;
+      if (submitted) successEl.focus({ preventScroll: true });
+      else nameInput.focus({ preventScroll: true });
+    }, 60);
+    if (!submitted && hasValue() && valueKey() !== lastSentKey) sendSnapshot("open");
+  }
+
+  function closeLead(returnFocus) {
+    if (!isOpen) return;
+    isOpen = false;
+    root.classList.remove("is-open");
+    tab.setAttribute("aria-expanded", "false");
+    card.setAttribute("aria-hidden", "true");
+    card.inert = true;
+    if (returnFocus) tab.focus({ preventScroll: true });
+  }
+
+  tab.addEventListener("click", openLead);
+  closeBtn.addEventListener("click", function () { closeLead(true); });
+  document.addEventListener("pointerdown", function (e) { if (isOpen && !root.contains(e.target)) closeLead(false); }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) closeLead(true); });
+
+  [nameInput, phoneInput].forEach(function (input) {
+    input.addEventListener("input", function () {
+      if (!startedAt) startedAt = Date.now();
+      if (input === phoneInput) phoneInput.removeAttribute("aria-invalid");
+      setError("");
+      saveDraft();
+      scheduleSnapshot("input");
+    });
+    input.addEventListener("blur", function () {
+      saveDraft();
+      clearTimeout(debounceTimer); debounceTimer = 0;
+      if (!submitting) sendSnapshot("blur");
+    });
+  });
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitting || submitted) return;
+    setError("");
+    phoneInput.removeAttribute("aria-invalid");
+    // Скрытое поле-приманка: обычный человек его не заполняет.
+    if (honey.value.trim()) { showSubmitted(); return; }
+    if (!phoneNormalized(phoneInput.value)) {
+      phoneInput.setAttribute("aria-invalid", "true");
+      setError("Введите телефон полностью: +7 и 10 цифр. Например, +7 909 409-58-68.");
+      phoneInput.focus({ preventScroll: true });
+      return;
+    }
+    submitting = true;
+    submitBtn.disabled = true;
+    submitText.textContent = "Сохраняем…";
+    clearTimeout(debounceTimer); debounceTimer = 0;
+    if (!startedAt) startedAt = Date.now();
+    try {
+      const body = JSON.stringify(Object.assign(payload("submit"), { consent: true }));
+      const res = await fetch(API + "/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
+      let data = null;
+      try { data = await res.json(); } catch (err) {}
+      if (!res.ok) throw new Error((data && data.message) || ("HTTP " + res.status));
+      const key = valueKey();
+      lastSentKey = key;
+      storeSet(KEY_DRAFT, null);
+      storeSet(KEY_SENT, sid);
+      showSubmitted();
+      successEl.focus({ preventScroll: true });
+    } catch (err) {
+      setError("Не удалось сохранить контакты. Проверьте соединение и попробуйте ещё раз или позвоните: 8 (909) 409-58-68.");
+    } finally {
+      submitting = false;
+      submitBtn.disabled = false;
+      submitText.textContent = "Оставить контакты";
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushBeacon("hidden"); });
+  window.addEventListener("pagehide", function () { flushBeacon("pagehide"); });
+
+  // ---------- показ плашки только после первого экрана и не в футере / меню ----------
+  let ticking = false;
+  function updateVisibility() {
+    if (!firstSlide || !footer) return;
+    const firstRect = firstSlide.getBoundingClientRect();
+    const footerRect = footer.getBoundingClientRect();
+    const pastFirst = firstRect.bottom <= innerHeight * 0.32;
+    const footerVisible = footerRect.top < innerHeight && footerRect.bottom > 0;
+    const blocked = document.body.classList.contains("menu-open") || document.documentElement.classList.contains("intro-lock");
+    const show = pastFirst && !footerVisible && !blocked;
+    root.classList.toggle("is-visible", show);
+    if (!show && isOpen) closeLead(false);
+  }
+  function requestUpdate() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; updateVisibility(); }); }
+  addEventListener("scroll", requestUpdate, { passive: true });
+  addEventListener("resize", requestUpdate, { passive: true });
+  new MutationObserver(function () { if (document.body.classList.contains("menu-open") && isOpen) closeLead(false); requestUpdate(); })
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(requestUpdate).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  updateVisibility();
+})();
 </script>
 </body>
 </html>
