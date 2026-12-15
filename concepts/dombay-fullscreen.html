@@ -30,7 +30,7 @@
       padding: 5px 34px; gap: 20px; transition: background .35s, color .35s, box-shadow .35s; color: var(--ink);
       background: rgba(245,239,228,.95); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
     .menu-btn { display: inline-flex; align-items: center; gap: 11px; background: none; border: none; color: inherit; font: inherit;
-      font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
+      font-size: 16.8px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
     .menu-btn .bars { width: 22px; height: 10px; position: relative; display: inline-block; }
     .menu-btn .bars i { position: absolute; left: 0; height: 1.5px; background: currentColor; transition: all .3s; }
     .menu-btn .bars i:first-child { top: 0; width: 22px; }
@@ -48,7 +48,7 @@
       display: flex; align-items: center; gap: 15px; white-space: nowrap; padding-left: 20px;
       opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, transform .25s ease, visibility .25s; }
     .nav-hover:hover .hover-menu, .nav-hover:focus-within .hover-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0); }
-    .hover-menu a { font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--ink); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .hover-menu a { font-size: 17.28px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--ink); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
     .hover-menu a:hover, .hover-menu a.on { color: var(--teal); border-color: var(--teal); }
     .h-right { display: flex; align-items: center; gap: 16px; }
     .h-tel { font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -70,9 +70,9 @@
     body.menu-open .menu .panel { transform: translateX(0); }
     .menu .panel .cap { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin-bottom: 26px; }
     .menu nav { display: flex; flex-direction: column; }
-    .menu nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 42px; line-height: 1.14; padding: 9px 0;
+    .menu nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 50px; line-height: 1.14; padding: 9px 0;
       display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-bottom: 1px solid rgba(30,36,56,.1); transition: color .2s, padding-left .25s; }
-    .menu nav a span { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
+    .menu nav a span { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
     .menu nav a:hover, .menu nav a.on { color: var(--teal); padding-left: 10px; }
     .menu .foot { margin-top: auto; font-size: 12px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
     .menu .foot a { font-weight: 600; color: var(--ink); font-size: 14px; }
@@ -288,16 +288,19 @@
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
     @media (max-width: 1400px) { .hover-menu { display: none; } }
-    /* На десктопах 1401–1600 px восемь пунктов не помещаются в одну строку —
+    /* На десктопах 1401–1819 px восемь увеличенных пунктов не помещаются в одну строку —
        раскладываем выпадающее меню в 4 колонки, чтобы оно не наезжало на телефон. */
-    @media (min-width: 1401px) and (max-width: 1600px) {
-      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; padding-left: 16px; }
+    @media (min-width: 1401px) and (max-width: 1819px) {
+      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; row-gap: 6px; padding-left: 16px; }
       .hover-menu a { padding: 4px 0; }
     }
     @media (max-width: 1000px) {
       .menu .preview { display: none !important; }
-      .menu .panel { width: min(86vw, 440px); padding: 96px 30px 34px; }
-      .menu nav a { font-size: 34px; padding: 8px 0; }
+      .menu .panel { width: min(92vw, 440px); padding: 96px 20px 34px; }
+      .menu nav a { font-size: clamp(34px, 10.6vw, 41px); gap: 8px; padding: 8px 0;
+      }
+      .menu nav a span { font-size: 13px; }
+      .menu nav a { padding: 8px 0; }
       .menu .panel .cap { margin-bottom: 18px; }
       .slide .shade { background: linear-gradient(180deg, rgba(17,29,30,.34) 0%, rgba(17,29,30,.04) 14%, rgba(17,29,30,.30) 36%, rgba(17,29,30,.68) 58%, rgba(17,29,30,.92) 80%, rgba(17,29,30,.96) 100%); }
       .slide .inner { grid-template-columns: 1fr; padding: 0 22px 46px; }
@@ -325,7 +328,7 @@
       .h-left { gap: 12px; }
       .h-right .btn { display: none; }
       .logo img { height: 46px; }
-      .menu-btn { font-size: 12px; letter-spacing: .16em; gap: 7px; }
+      .menu-btn { font-size: 14.4px; letter-spacing: .16em; gap: 7px; }
       .slide h1, .slide h2 { font-size: 30px; line-height: 1.06; }
       .slide h1 em, .slide h2 em { display: block; }
       .slide .lead { font-size: 14px; }
@@ -365,7 +368,7 @@
       <nav class="hover-menu" id="hoverMenu" aria-label="Разделы">
         <a href="main-showcase.html">О доме</a>
         <a href="#hero" class="on">Курорт Домбай</a>
-        <a href="main-showcase.html#final">Квартиры</a>
+        <a href="apartments-test.html">Квартиры</a>
         <a href="main-showcase.html#final">Коммерция</a>
         <a href="main-showcase.html#final">Инвестору</a>
         <a href="brokers.html">Брокерам</a>
@@ -376,7 +379,7 @@
   </div>
   <div class="h-right">
     <a class="h-tel" href="tel:+79094095868">8 (909) 409-58-68</a>
-    <a class="btn btn-mah" href="main-showcase.html#final">Выбрать квартиру</a>
+    <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
   </div>
 </header>
 
@@ -387,7 +390,7 @@
     <nav>
       <a href="main-showcase.html" data-img="../photos/showcase/lobby.jpg" data-cap="О доме" data-sub="Инженерия, безопасность, Open Space">О доме</a>
       <a href="#hero" class="on" data-img="../photos/dombay/valley-road.jpg" data-cap="Курорт Домбай" data-sub="Горы, подъёмники, сезоны">Курорт Домбай <span>365</span></a>
-      <a href="main-showcase.html#final" data-img="../photos/showcase/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
+      <a href="apartments-test.html" data-img="../photos/showcase/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
       <a href="main-showcase.html#final" data-img="../photos/showcase/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
       <a href="main-showcase.html#final" data-img="../photos/showcase/hero-winter.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
       <a href="brokers.html" data-img="../photos/showcase-light/hero-day-snow.jpg" data-cap="Брокерам" data-sub="Рекламные материалы, сделки, брокер-туры">Брокерам</a>
@@ -423,7 +426,7 @@
         <div class="kicker">01 — Курорт</div>
         <h1>Домбай <em>круглый год</em></h1>
         <p class="lead">Посёлок в ущелье, куда едут за снегом с ноября и за водопадами в июле. Всё, ради чего сюда приезжают, находится в нескольких минутах от дома.</p>
-        <div class="acts"><a class="btn btn-mah" href="main-showcase.html#final">Квартиры в Домбае</a><a class="btn btn-line-light" href="#gallery">Все фото курорта</a></div>
+        <div class="acts"><a class="btn btn-mah" href="apartments-test.html">Квартиры в Домбае</a><a class="btn btn-line-light" href="#gallery">Все фото курорта</a></div>
       </div>
       <div class="glass">
         <div class="cap">Коротко</div>
@@ -653,7 +656,7 @@
       <h2>Жить там, <em>куда едут отдыхать</em></h2>
       <p>Клубный дом «Домбайский вальс» — 33 квартиры в 350 метрах от подъёмника. Дом сдан, террасы до 47 м², отделка Open Space.</p>
       <div class="acts">
-        <a class="btn btn-mah" href="main-showcase.html#final">Выбрать квартиру</a>
+        <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
         <a class="btn btn-line" href="tel:+79094095868">Записаться на показ</a>
       </div>
     </div>
@@ -666,7 +669,7 @@
     <div class="f-top">
       <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
       <div class="f-nav">
-        <a href="main-showcase.html#hero">О доме</a><a href="#hero">Курорт Домбай</a><a href="main-showcase.html#final">Квартиры</a><a href="main-showcase.html#final">Коммерция</a><a href="main-showcase.html#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="main-showcase.html#contacts">Контакты</a>
+        <a href="main-showcase.html#hero">О доме</a><a href="#hero">Курорт Домбай</a><a href="apartments-test.html">Квартиры</a><a href="main-showcase.html#final">Коммерция</a><a href="main-showcase.html#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="main-showcase.html#contacts">Контакты</a>
       </div>
     </div>
     <div class="f-bottom">

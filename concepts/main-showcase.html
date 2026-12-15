@@ -50,7 +50,7 @@
       padding: 5px 34px; gap: 20px; transition: background .35s, color .35s, box-shadow .35s;
       color: var(--ink); background: rgba(245,239,228,.95); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
     .menu-btn { display: inline-flex; align-items: center; gap: 11px; background: none; border: none; color: inherit;
-      font: inherit; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
+      font: inherit; font-size: 16.8px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
     .menu-btn .bars { width: 22px; height: 10px; position: relative; display: inline-block; }
     .menu-btn .bars i { position: absolute; left: 0; height: 1.5px; background: currentColor; transition: all .3s; }
     .menu-btn .bars i:first-child { top: 0; width: 22px; }
@@ -74,7 +74,7 @@
       opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0);
     }
     .hover-menu a {
-      font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
+      font-size: 17.28px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
       color: var(--ink); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
     }
     .hover-menu a:hover { color: var(--teal); border-color: var(--teal); }
@@ -102,10 +102,10 @@
     body.menu-open .menu .panel { transform: translateX(0); }
     .menu .panel .cap { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin-bottom: 26px; }
     .menu nav { display: flex; flex-direction: column; }
-    .menu nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 42px; line-height: 1.14;
+    .menu nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 50px; line-height: 1.14;
       padding: 9px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
       border-bottom: 1px solid rgba(30,36,56,.1); transition: color .2s, padding-left .25s; }
-    .menu nav a span { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
+    .menu nav a span { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
     .menu nav a:hover, .menu nav a.on { color: var(--teal); padding-left: 10px; }
     .menu .foot { margin-top: auto; font-size: 12px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
     .menu .foot a { font-weight: 600; color: var(--ink); font-size: 14px; }
@@ -210,16 +210,17 @@
     @media (max-width: 1400px) {
       .hover-menu { display: none; }
     }
-    /* На десктопах 1401–1600 px восемь пунктов не помещаются в одну строку —
+    /* На десктопах 1401–1819 px восемь увеличенных пунктов не помещаются в одну строку —
        раскладываем выпадающее меню в 4 колонки, чтобы оно не наезжало на телефон. */
-    @media (min-width: 1401px) and (max-width: 1600px) {
-      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; padding-left: 16px; }
+    @media (min-width: 1401px) and (max-width: 1819px) {
+      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; row-gap: 6px; padding-left: 16px; }
       .hover-menu a { padding: 4px 0; }
     }
     @media (max-width: 1000px) {
       .menu .preview { display: none !important; }
-      .menu .panel { width: min(86vw, 440px); padding: 96px 30px 34px; }
-      .menu nav a { font-size: 34px; padding: 8px 0; }
+      .menu .panel { width: min(92vw, 440px); padding: 96px 20px 34px; }
+      .menu nav a { font-size: clamp(34px, 10.6vw, 41px); gap: 8px; padding: 8px 0; }
+      .menu nav a span { font-size: 13px; }
       .menu .panel .cap { margin-bottom: 18px; }
       .slide .shade { background: linear-gradient(180deg, rgba(17,29,30,.42) 0%, rgba(17,29,30,.06) 16%, rgba(17,29,30,.52) 38%, rgba(17,29,30,.88) 62%, rgba(17,29,30,.96) 100%); }
       .contact-grid { grid-template-columns: 1fr 1fr; }
@@ -241,7 +242,7 @@
       .contact-grid { grid-template-columns: 1fr; }
       .contacts .sec-head h2 { font-size: 36px; }
       .contact-card strong { font-size: 23px; }
-      .menu-btn { font-size: 12px; letter-spacing: .16em; gap: 7px; }
+      .menu-btn { font-size: 14.4px; letter-spacing: .16em; gap: 7px; }
       .slide h1, .slide h2 { font-size: 30px; line-height: 1.06; }
       .slide h1 em, .slide h2 em { display: block; }
       .slide .lead { font-size: 14px; }
@@ -374,13 +375,15 @@
       .hn-prev { left: 10px; }
       .hn-next { right: 10px; }
     }
+
+
   </style>
 </head>
 <body>
 
 <!-- новогодняя заставка -->
 <noscript><style>#intro{display:none}</style></noscript>
-<div id="intro" role="dialog" aria-label="Новогоднее поздравление">
+<div id="intro" class="hide" aria-hidden="true" role="dialog" aria-label="Новогоднее поздравление">
   <video id="introVideo" muted playsinline preload="auto" poster="media/ny-intro-poster.jpg" aria-hidden="true"></video>
   <div class="veil"></div>
   <div class="top">
@@ -407,7 +410,7 @@
       <nav class="hover-menu" id="hoverMenu" aria-label="Разделы">
         <a href="#hero">О доме</a>
         <a href="dombay-fullscreen.html">Курорт Домбай</a>
-        <a href="#final">Квартиры</a>
+        <a href="apartments-test.html">Квартиры</a>
         <a href="#final">Коммерция</a>
         <a href="#final">Инвестору</a>
         <a href="brokers.html">Брокерам</a>
@@ -418,7 +421,7 @@
   </div>
   <div class="h-right">
     <a class="h-tel" href="tel:+79094095868">8 (909) 409-58-68</a>
-    <a class="btn btn-mah" href="#final">Выбрать квартиру</a>
+    <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
   </div>
 </header>
 
@@ -429,7 +432,7 @@
     <nav>
       <a href="#hero" data-img="../photos/showcase-light/lobby.jpg" data-cap="О доме" data-sub="Инженерия, безопасность, Open Space">О доме</a>
       <a href="dombay-fullscreen.html" data-img="../photos/dombay/valley-road.jpg" data-cap="Курорт Домбай" data-sub="Горы, подъёмники, сезоны">Курорт Домбай <span>365</span></a>
-      <a href="#final" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
+      <a href="apartments-test.html" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
       <a href="#final" data-img="../photos/showcase-light/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
       <a href="#final" data-img="../photos/showcase-light/hero-night-snow.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
       <a href="brokers.html" data-img="../photos/showcase-light/hero-day-snow.jpg" data-cap="Брокерам" data-sub="Рекламные материалы, сделки, брокер-туры">Брокерам</a>
@@ -475,7 +478,7 @@
         <h1>Ваша квартира <em>в сердце Домбая</em></h1>
         <p class="lead">Собственная квартира на одном из лучших горнолыжных курортов России — это возможность жить в заповедной природе круглый год: летом — походы и пикники, зимой — горнолыжный отдых.</p>
         <div class="acts">
-          <a class="btn btn-mah" href="#final">Выбрать квартиру</a>
+          <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
           <a class="btn btn-line-light" href="dombay-fullscreen.html">Курорт Домбай</a>
         </div>
       </div>
@@ -604,7 +607,7 @@
       <h2>Дом, который <em>уже стал домом</em></h2>
       <p>33 квартиры с видами на вершины, террасы до 47 м² и предчистовая отделка Open Space. Дом сдан — можно приехать и посмотреть.</p>
       <div class="acts">
-        <a class="btn btn-mah" href="#">Выбрать квартиру</a>
+        <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
         <a class="btn btn-line" href="tel:+79094095868">Записаться на показ</a>
       </div>
     </div>
@@ -660,7 +663,7 @@
     <div class="f-top">
       <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
       <div class="f-nav">
-        <a href="#hero">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="#final">Квартиры</a><a href="#final">Коммерция</a><a href="#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="#contacts">Контакты</a>
+        <a href="#hero">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="apartments-test.html">Квартиры</a><a href="#final">Коммерция</a><a href="#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="#contacts">Контакты</a>
       </div>
     </div>
     <div class="f-bottom">
@@ -874,32 +877,64 @@
     if (!el) return;
     const q = location.search;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || q.includes('intro=0') || q.includes('part=')) { el.remove(); return; }
+    if (reduce || q.includes('intro=0') || q.includes('part=')) { el.classList.add('hide'); return; }
     const v = document.getElementById('introVideo');
     const bar = document.getElementById('introProg');
-    // вертикальный ролик для телефонов, облегчённый — для небольших экранов
-    const w = innerWidth, h = innerHeight;
-    const portrait = w <= 900 && h > w;
-    v.poster = portrait ? 'media/ny-intro-poster-portrait.jpg' : 'media/ny-intro-poster.jpg';
-    v.src = portrait ? 'media/ny-intro-720-portrait.mp4' : (w <= 900 ? 'media/ny-intro-720.mp4' : 'media/ny-intro-1152.mp4');
-    document.documentElement.classList.add('intro-lock');
-    let closed = false;
+    let isOpen = false, guard = 0, videoPrepared = false;
+    function prepareVideo() {
+      if (videoPrepared) return;
+      // вертикальный ролик для телефонов, облегчённый — для небольших экранов
+      const w = innerWidth, h = innerHeight;
+      const portrait = w <= 900 && h > w;
+      v.poster = portrait ? 'media/ny-intro-poster-portrait.jpg' : 'media/ny-intro-poster.jpg';
+      v.src = portrait ? 'media/ny-intro-720-portrait.mp4' : (w <= 900 ? 'media/ny-intro-720.mp4' : 'media/ny-intro-1152.mp4');
+      videoPrepared = true;
+    }
     function closeIntro() {
-      if (closed) return; closed = true;
+      if (!isOpen) return;
+      isOpen = false;
       el.classList.add('hide');
+      el.setAttribute('aria-hidden', 'true');
       document.documentElement.classList.remove('intro-lock');
+      clearTimeout(guard);
       try { v.pause(); } catch (e) {}
-      setTimeout(() => el.remove(), 800);
+    }
+    function showIntro() {
+      if (isOpen) return;
+      isOpen = true;
+      prepareVideo();
+      clearTimeout(guard);
+      el.classList.remove('hide');
+      el.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('intro-lock');
+      bar.style.width = '0%';
+      try { v.currentTime = 0; } catch (e) {}
+      guard = setTimeout(() => { if (isOpen && v.readyState < 2) closeIntro(); }, 4000);
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => { if (isOpen) { clearTimeout(guard); closeIntro(); } });
     }
     v.addEventListener('ended', closeIntro);
     v.addEventListener('error', closeIntro);
+    v.addEventListener('playing', () => clearTimeout(guard));
     document.getElementById('introSkip').addEventListener('click', closeIntro);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') closeIntro(); });
     v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100).toFixed(1) + '%'; });
-    const guard = setTimeout(() => { if (v.readyState < 2) closeIntro(); }, 4000);
-    v.addEventListener('playing', () => clearTimeout(guard), { once: true });
-    const pr = v.play();
-    if (pr && pr.catch) pr.catch(() => { clearTimeout(guard); closeIntro(); });
+    // Первый вход за сеанс вкладки — показываем. Возврат из раздела или перезагрузка — нет.
+    let seen = false;
+    try { seen = sessionStorage.getItem('dw-intro-seen') === '1'; } catch (e) {}
+    if (!seen) {
+      try { sessionStorage.setItem('dw-intro-seen', '1'); } catch (e) {}
+      showIntro();
+    }
+    // Клик по логотипу на главной — повторяем заставку без перезагрузки страницы.
+    const logo = document.querySelector('header .logo');
+    if (logo) logo.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      toggleMenu(false);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      showIntro();
+    });
   })();
 </script>
 </body>
