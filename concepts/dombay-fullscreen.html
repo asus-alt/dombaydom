@@ -66,7 +66,7 @@
     body.menu-open .menu .veil { opacity: 1; }
     .menu .panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(520px, 78vw); background: rgba(245,239,228,.86);
       backdrop-filter: blur(22px) saturate(1.5); transform: translateX(-102%); transition: transform .55s cubic-bezier(.22,.7,.2,1);
-      padding: 110px 44px 40px; display: flex; flex-direction: column; color: var(--ink); border-right: 1px solid rgba(30,36,56,.1); }
+      padding: 110px 44px 40px; display: flex; flex-direction: column; color: var(--ink); border-right: 1px solid rgba(30,36,56,.1); overflow-y: auto; overscroll-behavior: contain; }
     body.menu-open .menu .panel { transform: translateX(0); }
     .menu .panel .cap { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin-bottom: 26px; }
     .menu nav { display: flex; flex-direction: column; }
@@ -288,6 +288,12 @@
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
     @media (max-width: 1400px) { .hover-menu { display: none; } }
+    /* На десктопах 1401–1600 px восемь пунктов не помещаются в одну строку —
+       раскладываем выпадающее меню в 4 колонки, чтобы оно не наезжало на телефон. */
+    @media (min-width: 1401px) and (max-width: 1600px) {
+      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; padding-left: 16px; }
+      .hover-menu a { padding: 4px 0; }
+    }
     @media (max-width: 1000px) {
       .menu .preview { display: none !important; }
       .menu .panel { width: min(86vw, 440px); padding: 96px 30px 34px; }
@@ -362,6 +368,8 @@
         <a href="main-showcase.html#final">Квартиры</a>
         <a href="main-showcase.html#final">Коммерция</a>
         <a href="main-showcase.html#final">Инвестору</a>
+        <a href="brokers.html">Брокерам</a>
+        <a href="media.html">СМИ о нас</a>
         <a href="main-showcase.html#contacts">Контакты</a>
       </nav>
     </div>
@@ -382,6 +390,8 @@
       <a href="main-showcase.html#final" data-img="../photos/showcase/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
       <a href="main-showcase.html#final" data-img="../photos/showcase/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
       <a href="main-showcase.html#final" data-img="../photos/showcase/hero-winter.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
+      <a href="brokers.html" data-img="../photos/showcase-light/hero-day-snow.jpg" data-cap="Брокерам" data-sub="Рекламные материалы, сделки, брокер-туры">Брокерам</a>
+      <a href="media.html" data-img="../photos/showcase-light/corridor.jpg" data-cap="СМИ о нас" data-sub="Публикации о проекте">СМИ о нас</a>
       <a href="main-showcase.html#contacts" data-img="../photos/showcase/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
     </nav>
     <div class="foot">
@@ -656,7 +666,7 @@
     <div class="f-top">
       <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
       <div class="f-nav">
-        <a href="main-showcase.html">Квартиры</a><a href="main-showcase.html">Коммерция</a><a href="#">Домбай</a><a href="main-showcase.html">О доме</a><a href="main-showcase.html#final">Контакты</a>
+        <a href="main-showcase.html#hero">О доме</a><a href="#hero">Курорт Домбай</a><a href="main-showcase.html#final">Квартиры</a><a href="main-showcase.html#final">Коммерция</a><a href="main-showcase.html#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="main-showcase.html#contacts">Контакты</a>
       </div>
     </div>
     <div class="f-bottom">
@@ -686,6 +696,7 @@
   function toggleMenu(force) {
     open = force !== undefined ? force : !open;
     document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Закрыть' : 'Меню';
     if (open) {
       const a = menu.querySelector('nav a[data-img]');

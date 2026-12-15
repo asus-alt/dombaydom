@@ -98,7 +98,7 @@
       background: rgba(245,239,228,.86); backdrop-filter: blur(22px) saturate(1.5);
       transform: translateX(-102%); transition: transform .55s cubic-bezier(.22,.7,.2,1);
       padding: 110px 44px 40px; display: flex; flex-direction: column; color: var(--ink);
-      border-right: 1px solid rgba(30,36,56,.1); }
+      border-right: 1px solid rgba(30,36,56,.1); overflow-y: auto; overscroll-behavior: contain; }
     body.menu-open .menu .panel { transform: translateX(0); }
     .menu .panel .cap { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin-bottom: 26px; }
     .menu nav { display: flex; flex-direction: column; }
@@ -209,6 +209,12 @@
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
     @media (max-width: 1400px) {
       .hover-menu { display: none; }
+    }
+    /* На десктопах 1401–1600 px восемь пунктов не помещаются в одну строку —
+       раскладываем выпадающее меню в 4 колонки, чтобы оно не наезжало на телефон. */
+    @media (min-width: 1401px) and (max-width: 1600px) {
+      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; padding-left: 16px; }
+      .hover-menu a { padding: 4px 0; }
     }
     @media (max-width: 1000px) {
       .menu .preview { display: none !important; }
@@ -404,6 +410,8 @@
         <a href="#final">Квартиры</a>
         <a href="#final">Коммерция</a>
         <a href="#final">Инвестору</a>
+        <a href="brokers.html">Брокерам</a>
+        <a href="media.html">СМИ о нас</a>
         <a href="#contacts">Контакты</a>
       </nav>
     </div>
@@ -424,6 +432,8 @@
       <a href="#final" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
       <a href="#final" data-img="../photos/showcase-light/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
       <a href="#final" data-img="../photos/showcase-light/hero-night-snow.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
+      <a href="brokers.html" data-img="../photos/showcase-light/hero-day-snow.jpg" data-cap="Брокерам" data-sub="Рекламные материалы, сделки, брокер-туры">Брокерам</a>
+      <a href="media.html" data-img="../photos/showcase-light/corridor.jpg" data-cap="СМИ о нас" data-sub="Публикации о проекте">СМИ о нас</a>
       <a href="#contacts" data-img="../photos/showcase-light/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
     </nav>
     <div class="foot">
@@ -451,10 +461,7 @@
           <img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью" draggable="false">
         </div>
         <div class="hn-pane">
-          <picture>
-            <source media="(max-width: 700px)" srcset="../photos/showcase-light/terrace.jpg">
-            <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="Клубный дом «Домбайский вальс» летом — терраса и горный вид" draggable="false" aria-hidden="true">
-          </picture>
+          <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="Клубный дом «Домбайский вальс» днём — фасад и горы" draggable="false" aria-hidden="true">
         </div>
       </div>
       <button class="hn-arrow hn-prev" id="hnPrev" type="button" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
@@ -653,7 +660,7 @@
     <div class="f-top">
       <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
       <div class="f-nav">
-        <a href="#hero">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="#final">Квартиры</a><a href="#final">Коммерция</a><a href="#final">Инвестору</a><a href="#contacts">Контакты</a>
+        <a href="#hero">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="#final">Квартиры</a><a href="#final">Коммерция</a><a href="#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="#contacts">Контакты</a>
       </div>
     </div>
     <div class="f-bottom">
@@ -685,6 +692,7 @@
   function toggleMenu(force) {
     open = force !== undefined ? force : !open;
     document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Закрыть' : 'Меню';
     if (open) {
       const first = menu.querySelector('nav a');
