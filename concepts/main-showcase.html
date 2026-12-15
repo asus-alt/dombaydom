@@ -47,10 +47,10 @@
     /* шапка */
     header { position: fixed; top: 0; left: 0; right: 0; z-index: 60;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 18px 34px; gap: 20px; transition: background .35s, color .35s, box-shadow .35s;
+      padding: 5px 34px; gap: 20px; transition: background .35s, color .35s, box-shadow .35s;
       color: var(--ink); background: rgba(245,239,228,.95); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
-    .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: none; border: none; color: inherit;
-      font: inherit; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
+    .menu-btn { display: inline-flex; align-items: center; gap: 11px; background: none; border: none; color: inherit;
+      font: inherit; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
     .menu-btn .bars { width: 22px; height: 10px; position: relative; display: inline-block; }
     .menu-btn .bars i { position: absolute; left: 0; height: 1.5px; background: currentColor; transition: all .3s; }
     .menu-btn .bars i:first-child { top: 0; width: 22px; }
@@ -62,19 +62,19 @@
     body.menu-open header .logo { opacity: 1; }
     body.menu-open .hover-menu { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
     .h-left { display: flex; align-items: center; gap: 18px; }
-    .logo img { height: 50px; transition: filter .3s; }
+    .logo img { height: 76px; width: auto; transition: filter .3s; }
     .nav-hover { position: relative; display: flex; align-items: center; }
     .hover-menu {
       position: absolute; left: 100%; top: 50%; transform: translateY(-50%) translateX(-6px);
-      display: flex; align-items: center; gap: 26px; white-space: nowrap;
-      padding-left: 22px; opacity: 0; visibility: hidden; pointer-events: none;
+      display: flex; align-items: center; gap: 15px; white-space: nowrap;
+      padding-left: 20px; opacity: 0; visibility: hidden; pointer-events: none;
       transition: opacity .25s ease, transform .25s ease, visibility .25s;
     }
     .nav-hover:hover .hover-menu, .nav-hover:focus-within .hover-menu {
       opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0);
     }
     .hover-menu a {
-      font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; font-weight: 500;
+      font-size: 14.4px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
       color: var(--ink); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
     }
     .hover-menu a:hover { color: var(--teal); border-color: var(--teal); }
@@ -200,14 +200,14 @@
     .contact-card small { font-size: 12px; color: var(--ink-soft); }
     .contact-card.static { background: transparent; border-style: dashed; }
     footer { background: var(--teal-deep); color: rgba(245,239,228,.66); padding: 44px 0 36px; font-size: 13px; }
-    .f-top { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid rgba(245,239,228,.12); }
-    .f-top img { height: 42px; }
-    .f-nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-    .f-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; font-size: 12px; }
+    .f-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid rgba(245,239,228,.12); }
+    .f-top img { height: 63px; }
+    .f-nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+    .f-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; font-size: 13px; }
     .container { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
 
     body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
-    @media (max-width: 1320px) {
+    @media (max-width: 1400px) {
       .hover-menu { display: none; }
     }
     @media (max-width: 1000px) {
@@ -228,14 +228,14 @@
       .h-tel { display: none; }
     }
     @media (max-width: 700px) {
-      header { padding: 12px 16px; gap: 10px; }
+      header { padding: 8px 16px; gap: 10px; }
       .h-left { gap: 12px; }
       .h-right .btn { display: none; }
-      .logo img { height: 38px; }
+      .logo img { height: 46px; }
       .contact-grid { grid-template-columns: 1fr; }
       .contacts .sec-head h2 { font-size: 36px; }
       .contact-card strong { font-size: 23px; }
-      .menu-btn { font-size: 10px; letter-spacing: .16em; gap: 7px; }
+      .menu-btn { font-size: 12px; letter-spacing: .16em; gap: 7px; }
       .slide h1, .slide h2 { font-size: 30px; line-height: 1.06; }
       .slide h1 em, .slide h2 em { display: block; }
       .slide .lead { font-size: 14px; }
@@ -333,6 +333,15 @@
       .slide .glass .big { color: var(--teal); }
       .slide .scroll-hint { display: none; }
     }
+
+    /* --- день / ночь на первом экране: ведёшь мышью вправо — проявляется дневное фото --- */
+    .slide .bg-day { opacity: var(--day, 0); pointer-events: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .18s linear; }
+    .dn-switch { position: absolute; right: 34px; bottom: 24px; z-index: 4; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10,20,24,.42); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); }
+    .dn-switch span { padding: 0 9px 0 10px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(245,239,228,.62); }
+    .dn-switch button { border: 0; background: none; color: rgba(245,239,228,.74); font: 600 9.5px/1 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .17em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+    .dn-switch button:hover { color: #fff; }
+    .dn-switch button.on { background: var(--sand); color: #1c282a; }
+    @media (max-width: 700px) { .slide .bg-day, .dn-switch { display: none !important; } }
   </style>
 </head>
 <body>
@@ -357,7 +366,7 @@
 
 <header id="hdr">
   <div class="h-left">
-    <a href="main-showcase.html" class="logo" aria-label="На главную"><img src="../brand/logo-dark-horiz.png" alt="Домбайский вальс"></a>
+    <a href="main-showcase.html" class="logo" aria-label="На главную"><img src="../brand/logo-dark-horiz-trim.png" alt="Домбайский вальс"></a>
     <div class="nav-hover" id="navHover">
       <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false">
         <span class="bars"><i></i><i></i></span>
@@ -388,7 +397,7 @@
       <a href="dombay-fullscreen.html" data-img="../photos/dombay/valley-road.jpg" data-cap="Курорт Домбай" data-sub="Горы, подъёмники, сезоны">Курорт Домбай <span>365</span></a>
       <a href="#final" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
       <a href="#final" data-img="../photos/showcase-light/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
-      <a href="#final" data-img="../photos/showcase-light/hero-winter.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
+      <a href="#final" data-img="../photos/showcase-light/hero-night-snow.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
       <a href="#contacts" data-img="../photos/showcase-light/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
     </nav>
     <div class="foot">
@@ -409,8 +418,9 @@
   </div>
 
   <!-- 01 -->
-  <section class="slide" data-i="0" data-px="10">
-    <img class="bg" src="../photos/showcase-light/hero-winter.jpg" alt="Клубный дом «Домбайский вальс» зимой">
+  <section class="slide hn" data-i="0" data-px="10">
+    <img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью">
+    <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="" aria-hidden="true">
     <div class="shade"></div>
     <div class="inner">
       <div>
@@ -432,6 +442,11 @@
           <li>Террасы до 47 м², отделка Open Space</li>
         </ul>
       </div>
+    </div>
+    <div class="dn-switch" id="dnSwitch" role="group" aria-label="День или ночь — двигайте мышью влево и вправо">
+      <span>Время суток</span>
+      <button type="button" data-day="0" class="on" aria-pressed="true">Ночь</button>
+      <button type="button" data-day="1" aria-pressed="false">День</button>
     </div>
   </section>
 
@@ -713,9 +728,43 @@
       const el = slides[s];
       if (el && el.dataset.px) {
         const k = Number(el.dataset.px);
-        el.style.setProperty('--px', (xm * k * 2).toFixed(2) + 'px');
-        el.style.setProperty('--py', (ym * k * 1.4).toFixed(2) + 'px');
+        el.style.setProperty('--px', (xm * k * 2.8).toFixed(2) + 'px');
+        el.style.setProperty('--py', (ym * k * 1.9).toFixed(2) + 'px');
       }
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  // ---------- день / ночь на первом экране ----------
+  (function dayNight() {
+    const first = slides[0];
+    const sw = document.getElementById('dnSwitch');
+    if (!first || !sw) return;
+    const btns = [...sw.querySelectorAll('button')];
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let target = 0, cur = 0, pinned = false, pinX = 0;
+    function mark() {
+      const on = target >= .5;
+      btns.forEach(b => { const a = (b.dataset.day === '1') === on; b.classList.toggle('on', a); b.setAttribute('aria-pressed', String(a)); });
+    }
+    btns.forEach(b => b.addEventListener('click', (e) => {
+      target = Number(b.dataset.day); pinned = true;
+      pinX = e.detail === 0 ? -1e9 : e.clientX;   // клик с клавиатуры не «перебивается» мышью
+      mark();
+    }));
+    if (fine) addEventListener('mousemove', (e) => {
+      if (pinned) {                                // выбор кнопкой держится, пока мышь не ушла дальше 50 px
+        if (Math.abs(e.clientX - pinX) < 50) return;
+        pinned = false;
+      }
+      target = Math.max(0, Math.min(1, (e.clientX / innerWidth - .3) / .4));
+      mark();
+    });
+    addEventListener('mouseleave', () => { if (pinned) return; target = 0; mark(); });
+    (function loop() {
+      cur += (target - cur) * (calm ? 1 : .08);
+      first.style.setProperty('--day', cur.toFixed(3));
       requestAnimationFrame(loop);
     })();
   })();
