@@ -376,6 +376,15 @@
       .hn-next { right: 10px; }
     }
 
+    /* --- 16.12.2026: дом целиком, без размытых подложек ---
+       Широкий кадр 2996×1664: сам исходник 2496×1664 не тронут, слева — продолжение того же
+       леса/гор зеркальным фрагментом собственного края фото (только фон, без дома и без blur).
+       object-fit:cover заполняет экран; при 2505×1224 срезается лишь немного неба и дороги.
+       Левый текстовый блок сдвинут ещё левее и чуть заходит на фасад. --- */
+    @media (min-width: 1001px) {
+      .slide.hn .bg { object-fit: cover; object-position: right 53%; transform: none !important; }
+      .slide.hn .inner > div:first-child { transform: translateX(calc(-1 * clamp(0px, (100vw - 1320px) / 2, 100px))); }
+    }
 
   </style>
 </head>
@@ -457,14 +466,14 @@
   </div>
 
   <!-- 01 -->
-  <section class="slide hn" data-i="0" data-px="10">
+  <section class="slide hn" data-i="0">
     <div class="hn-media" id="hnMedia" role="group" aria-roledescription="карусель" aria-label="Дом зимой и летом">
       <div class="hn-track">
         <div class="hn-pane">
-          <img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью" draggable="false">
+          <picture><source media="(min-width: 1001px)" srcset="../photos/showcase-light/hero-night-snow-wide.jpg"><img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью" draggable="false"></picture>
         </div>
         <div class="hn-pane">
-          <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="Клубный дом «Домбайский вальс» днём — фасад и горы" draggable="false" aria-hidden="true">
+          <picture><source media="(min-width: 1001px)" srcset="../photos/showcase-light/hero-day-snow-wide.jpg"><img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="Клубный дом «Домбайский вальс» днём — фасад и горы" draggable="false" aria-hidden="true"></picture>
         </div>
       </div>
       <button class="hn-arrow hn-prev" id="hnPrev" type="button" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
