@@ -384,21 +384,25 @@
     .page { padding-top: 86px; }
     .page .wrap { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
     .page a:focus-visible, .page button:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
-    .broker-hero { position: relative; overflow: hidden; padding: 92px 0 70px; background: radial-gradient(ellipse 70% 90% at 50% 0%, rgba(231,211,175,.55), rgba(245,239,228,0) 70%); }
+    .broker-hero { position: relative; overflow: hidden; padding: 76px 0 64px; background: radial-gradient(ellipse 70% 90% at 50% 0%, rgba(231,211,175,.5), rgba(245,239,228,0) 70%); }
     .broker-hero .wrap { position: relative; max-width: 1120px; text-align: center; }
-    .partners-mark { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 8px 16px 7px; border: 1px solid rgba(30,36,56,.22); border-radius: 999px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .2em; line-height: 1.4; text-transform: uppercase; }
+    .partners-mark { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 16px 7px; border: 1px solid rgba(30,36,56,.22); border-radius: 999px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .2em; line-height: 1.4; text-transform: uppercase; }
     .partners-mark i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--mahogany); }
-    .broker-hero h1 { margin-bottom: 28px; font-size: clamp(50px, 7.6vw, 102px); line-height: .96; letter-spacing: -.02em; text-wrap: balance; }
+    .broker-hero h1 { margin-bottom: 30px; font-size: clamp(38px, 4.9vw, 68px); line-height: .98; letter-spacing: -.018em; text-wrap: balance; }
     .broker-hero h1 em { color: var(--mahogany); font-style: italic; }
-    .broker-hero .lead { max-width: 860px; margin: 0 auto; color: var(--ink-soft); font-size: 18px; font-weight: 300; line-height: 1.68; }
-    .partner-facts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 880px; margin: 42px auto 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .partner-facts a { display: block; padding: 20px 18px 18px; border-right: 1px solid var(--line); color: inherit; transition: background .25s; }
-    .partner-facts a:last-child { border-right: 0; }
-    .partner-facts a:hover, .partner-facts a:focus-visible { background: rgba(231,211,175,.26); }
-    .partner-facts a:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; }
-    .partner-facts b { display: block; margin-bottom: 5px; color: var(--mahogany); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 500; line-height: 1; transition: color .2s; }
+    .broker-intro { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 42px; align-items: start; max-width: 1020px; margin: 0 auto; text-align: left; }
+    .broker-invite { margin: 0; color: var(--ink); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(26px, 2.55vw, 35px); font-weight: 500; line-height: 1.26; letter-spacing: -.005em; text-wrap: balance; }
+    .broker-invite::before { content: ''; display: block; width: 42px; height: 2px; margin-bottom: 16px; background: var(--mahogany); }
+    .broker-audience { padding: 2px 0 0 28px; border-left: 1px solid var(--line); }
+    .broker-audience__label { display: block; margin-bottom: 9px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; }
+    .broker-audience p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+    .partner-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1020px; margin: 36px auto 0; border: 0; }
+    .partner-facts a { display: block; padding: 18px 20px 17px; border: 1px solid var(--line); border-radius: 16px; background: rgba(251,248,240,.68); color: inherit; text-align: left; transition: background .25s, border-color .25s, transform .25s; }
+    .partner-facts a:hover, .partner-facts a:focus-visible { background: var(--paper); border-color: rgba(47,99,100,.42); transform: translateY(-2px); }
+    .partner-facts a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .partner-facts b { display: block; margin-bottom: 5px; color: var(--mahogany); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 42px; font-weight: 500; line-height: 1; transition: color .2s; }
     .partner-facts a:hover b { color: var(--teal); }
-    .partner-facts span { display: block; color: var(--olive); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; line-height: 1.45; text-transform: uppercase; }
+    .partner-facts span { display: block; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .11em; line-height: 1.45; text-transform: uppercase; }
     .advantages { padding: 62px 0 74px; background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .advantages .kicker { margin-bottom: 16px; }
     .advantages h2 { max-width: 800px; margin-bottom: 36px; font-size: clamp(36px, 4.3vw, 58px); line-height: 1.04; }
@@ -461,12 +465,16 @@
       .page .wrap { padding: 0 20px; }
       .broker-hero { padding: 52px 0 44px; }
       .partners-mark { margin-bottom: 23px; padding: 7px 12px 6px; font-size: 8.5px; letter-spacing: .16em; }
-      .broker-hero h1 { margin-bottom: 22px; font-size: clamp(47px, 13.3vw, 64px); }
-      .broker-hero .lead { font-size: 15.5px; line-height: 1.62; }
-      .partner-facts { margin-top: 30px; }
-      .partner-facts a { padding: 15px 6px 14px; }
-      .partner-facts b { font-size: 33px; }
-      .partner-facts span { font-size: 8.5px; letter-spacing: .09em; line-height: 1.4; }
+      .broker-hero h1 { margin-bottom: 20px; font-size: clamp(36px, 9.8vw, 48px); }
+      .broker-intro { grid-template-columns: 1fr; gap: 18px; }
+      .broker-invite { font-size: 25px; line-height: 1.3; }
+      .broker-invite::before { width: 34px; margin-bottom: 12px; }
+      .broker-audience { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .broker-audience p { font-size: 14px; line-height: 1.6; }
+      .partner-facts { margin-top: 24px; gap: 6px; }
+      .partner-facts a { padding: 12px 8px 12px; border-radius: 12px; }
+      .partner-facts b { font-size: 30px; }
+      .partner-facts span { font-size: 8px; letter-spacing: .07em; line-height: 1.35; }
       .advantages .kicker { margin-bottom: 12px; }
       .advantages h2 { margin-bottom: 24px; font-size: 35px; }
       .adv-card { padding: 21px 0 22px; }
@@ -551,7 +559,13 @@
   <div class="wrap">
     <div class="partners-mark"><i></i>Агентствам и частным брокерам</div>
     <h1 id="brokerTitle">Уважаемые <em>брокеры!</em></h1>
-    <p class="lead">Приглашаем вас к сотрудничеству по продаже квартир в данном клубном доме «Домбайский вальс».<br>Мы всегда рады новым партнёрам — агентствам по недвижимости и частным брокерам.</p>
+    <div class="broker-intro">
+      <p class="broker-invite">Приглашаем вас к сотрудничеству по продаже квартир в клубном доме «Домбайский вальс».</p>
+      <div class="broker-audience">
+        <span class="broker-audience__label">Новым партнёрам</span>
+        <p>Мы всегда рады агентствам по недвижимости и частным брокерам.</p>
+      </div>
+    </div>
     <div class="partner-facts" aria-label="Коротко о доме">
       <a href="main-showcase.html#final" aria-label="33 квартиры — перейти в раздел квартир"><b>33</b><span>квартиры в сданном доме</span></a>
       <a href="main-showcase.html#final" aria-label="12 коммерческих помещений — перейти в раздел квартир"><b>12</b><span>коммерческих помещений<br>от 15,7 до 179,4 м²</span></a>
@@ -589,7 +603,7 @@
     <div class="tech-head">
       <div>
         <div class="kicker">Техническая информация о доме</div>
-        <h2 id="techTitle">Продуманные детали <em>и планы рядом</em></h2>
+        <h2 id="techTitle">Продуманные <em>детали</em></h2>
       </div>
       <p>Главное о конструкции, инженерии, безопасности и развитии курорта — коротко для партнёров и клиентов.</p>
     </div>
@@ -609,7 +623,7 @@
         <h3>Тепло и надёжность <em>каждый день</em></h3>
         <ul>
           <li>энергосберегающие пятикамерные окна с функцией выравнивания давления;</li>
-          <li>автономная котельная BAXI;</li>
+          <li>автономная котельная;</li>
           <li>собственная подстанция и дизельный генератор;</li>
           <li>лифт и работающая управляющая компания.</li>
         </ul>

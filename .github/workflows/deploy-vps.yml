@@ -25,6 +25,7 @@ jobs:
             concepts/dombay-fullscreen.html \
             concepts/brokers.html \
             concepts/media.html \
+            concepts/apartments-test.html \
             brand/logo-dark-horiz-trim.png \
             photos/showcase-light/hero-night-snow.jpg \
             photos/showcase-light/hero-day-snow.jpg \
@@ -38,11 +39,14 @@ jobs:
             photos/dombay/powder-skier-blue.jpg \
             photos/dombay/waterfall-sofrudzhinskie.jpg \
             photos/dombay/waterfall-chuchkhur.jpg \
+            photos/apartments \
+            photos/media \
+            plans \
             photos/dombay/scenes
           scp -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes /tmp/dombay-visual-update.tgz root@45.129.2.192:/tmp/dombay-visual-update.tgz
           ssh -i ~/.ssh/vps_key -o BatchMode=yes -o IdentitiesOnly=yes root@45.129.2.192 '
             set -e
-            mkdir -p /srv/dombay/photos/dombay/scenes
+            mkdir -p /srv/dombay/photos/dombay/scenes /srv/dombay/photos/apartments /srv/dombay/photos/media
             tar -xzf /tmp/dombay-visual-update.tgz -C /srv/dombay
             test -f /srv/dombay/photos/dombay/scenes/lake.jpg
             grep -q "hero-night-snow" /srv/dombay/concepts/main-showcase.html
@@ -51,11 +55,26 @@ jobs:
             test -f /srv/dombay/photos/dombay/valley-road-winter.jpg
             test -f /srv/dombay/concepts/brokers.html
             test -f /srv/dombay/concepts/media.html
+            test -f /srv/dombay/concepts/apartments-test.html
+            test -f /srv/dombay/photos/apartments/3d-plan-demo.jpg
+            test -f /srv/dombay/photos/apartments/open-space-19.jpg
+            test -f /srv/dombay/photos/apartments/visual-19.jpg
+            test -f /srv/dombay/photos/media/rutube-summer-poster.jpg
+            test -f /srv/dombay/photos/media/rutube-winter-poster.jpg
             grep -q "broker-hero" /srv/dombay/concepts/brokers.html
+            grep -q "broker-invite" /srv/dombay/concepts/brokers.html
             grep -q "techTitle" /srv/dombay/concepts/brokers.html
             grep -q "pressPanel" /srv/dombay/concepts/media.html
             grep -q "tabDzen" /srv/dombay/concepts/media.html
             grep -q "videoTitle" /srv/dombay/concepts/media.html
+            grep -q "rutube-summer-poster.jpg" /srv/dombay/concepts/media.html
+            grep -q "rutube-winter-poster.jpg" /srv/dombay/concepts/media.html
+            grep -q "1f85a70280d1ae5eaab9fbd1ab247b73" /srv/dombay/concepts/media.html
+            grep -q "a5b6ea3e9fbec4fd57ef14d0de50f14e" /srv/dombay/concepts/media.html
+            ! grep -q "Видеоэкскурсии по дому" /srv/dombay/concepts/media.html
+            grep -q "open-space-19.jpg" /srv/dombay/concepts/apartments-test.html
+            grep -q "visual-19.jpg" /srv/dombay/concepts/apartments-test.html
+            grep -q "4 визуализации" /srv/dombay/concepts/apartments-test.html
             grep -q "brokers.html" /srv/dombay/concepts/main-showcase.html
             echo VPS_UPDATED_OK
             ls -la /srv/dombay/photos/dombay/scenes | head
@@ -69,9 +88,17 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/dombay-fullscreen.html | grep -q seasonNext && echo LIVE_DOMB_SEASON_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/dombay-fullscreen.html | grep -q waterfall-chuchkhur && echo LIVE_DOMB_FALLS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q broker-hero && echo LIVE_BROKERS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q broker-invite && echo LIVE_BROKERS_V2_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q techTitle && echo LIVE_BROKERS_TECH_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q pressPanel && echo LIVE_MEDIA_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q tabDzen && echo LIVE_DZEN_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q videoTitle && echo LIVE_VIDEO_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q rutube-summer-poster.jpg && echo LIVE_VIDEO_CARDS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q 1f85a70280d1ae5eaab9fbd1ab247b73 && echo LIVE_VIDEO_SUMMER_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q a5b6ea3e9fbec4fd57ef14d0de50f14e && echo LIVE_VIDEO_WINTER_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q open-space-19.jpg && echo LIVE_APARTMENTS_19_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q "4 визуализации" && echo LIVE_APARTMENTS_COUNT_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/apartments/visual-19.jpg | wc -c)" -gt 50000 && echo LIVE_APARTMENTS_ASSET_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/media/rutube-winter-poster.jpg | wc -c)" -gt 50000 && echo LIVE_VIDEO_POSTER_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "brokers.html" && echo LIVE_MENU_BROKERS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "media.html" && echo LIVE_MENU_MEDIA_OK

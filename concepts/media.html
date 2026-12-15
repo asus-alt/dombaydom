@@ -426,12 +426,25 @@
     .video-head h2 { font-size: clamp(38px, 4.6vw, 62px); line-height: 1.02; }
     .video-head h2 em { color: var(--teal); font-style: italic; }
     .video-head p { justify-self: end; max-width: 470px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
-    .video-stage { position: relative; display: flex; align-items: flex-end; min-height: 350px; overflow: hidden; border: 1px solid rgba(30,36,56,.14); border-radius: 20px; background: linear-gradient(0deg, rgba(17,29,30,.94) 0%, rgba(17,29,30,.68) 43%, rgba(17,29,30,.2) 100%), url('../photos/showcase-light/corridor.jpg') center/cover no-repeat; color: #fff; }
-    .video-copy { max-width: 660px; padding: 56px 48px 42px; }
-    .video-badge { display: inline-block; padding: 6px 12px 5px; border: 1px solid rgba(255,255,255,.44); border-radius: 999px; color: var(--sand); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-    .video-copy h3 { margin: 14px 0 11px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(34px, 4vw, 54px); font-weight: 500; line-height: 1; letter-spacing: -.01em; }
-    .video-copy h3 em { color: var(--sand); font-style: italic; }
-    .video-copy p { max-width: 470px; margin-bottom: 22px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.6; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    .video-card { min-width: 0; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(30,36,56,.14); border-radius: 18px; background: var(--teal-deep); box-shadow: 0 18px 44px rgba(17,29,30,.1); }
+    .video-frame iframe, .video-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .video-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; overflow: hidden; background: transparent; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+    .video-play::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,14,16,.55) 0%, rgba(8,14,16,.05) 54%, rgba(8,14,16,.14) 100%); }
+    .video-play img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .video-play:hover img { transform: scale(1.035); }
+    .video-play-icon { position: absolute; left: 50%; top: 50%; z-index: 1; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(245,239,228,.94); color: var(--mahogany); box-shadow: 0 12px 28px rgba(0,0,0,.28); transition: transform .25s, background .25s; }
+    .video-play:hover .video-play-icon { transform: scale(1.06); background: var(--cream); }
+    .video-play-icon svg { width: 24px; height: 24px; margin-left: 4px; }
+    .video-duration { position: absolute; right: 16px; bottom: 14px; z-index: 1; padding: 4px 9px; border-radius: 999px; background: rgba(10,15,18,.72); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .video-play-label { position: absolute; left: 18px; bottom: 17px; z-index: 1; color: #fff; font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .video-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 17px 4px 0; }
+    .video-info h3 { margin: 0 0 5px; font-size: clamp(32px, 3vw, 42px); font-weight: 500; line-height: 1; }
+    .video-info h3 em { color: var(--teal); font-style: italic; }
+    .video-info p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+    .video-info a { flex: none; color: var(--teal); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; transition: color .2s; }
+    .video-info a:hover { color: var(--mahogany); }
     .press-subscribe { padding: 0 0 90px; }
     .sub-box { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 42px 46px 44px; border: 1px solid rgba(96,55,61,.24); border-radius: 18px; background: var(--cream-2); }
     .sub-box .kicker { margin-bottom: 15px; }
@@ -454,6 +467,9 @@
       .video-section { padding-bottom: 56px; }
       .video-head { grid-template-columns: 1fr; gap: 14px; }
       .video-head p { justify-self: start; max-width: 560px; }
+      .video-grid { gap: 18px; }
+      .video-info { gap: 14px; }
+      .video-info h3 { font-size: 36px; }
       .sub-box { grid-template-columns: 1fr; gap: 28px; padding: 32px 28px 34px; }
     }
     @media (max-width: 700px) {
@@ -477,10 +493,13 @@
       .video-head { margin-bottom: 22px; }
       .video-head h2 { font-size: 38px; }
       .video-head p { font-size: 14px; }
-      .video-stage { min-height: 320px; border-radius: 14px; }
-      .video-copy { padding: 40px 22px 28px; }
-      .video-copy h3 { font-size: 37px; }
-      .video-copy p { font-size: 14px; }
+      .video-grid { grid-template-columns: 1fr; gap: 28px; }
+      .video-frame { border-radius: 14px; }
+      .video-play-icon { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+      .video-play-icon svg { width: 21px; height: 21px; }
+      .video-info { flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 13px; }
+      .video-info h3 { font-size: 34px; }
+      .video-info a { margin-left: auto; }
       .press-subscribe { padding-bottom: 56px; }
       .sub-box { padding: 28px 20px 30px; border-radius: 14px; }
       .sub-box h2 { font-size: 34px; }
@@ -604,15 +623,37 @@
         <div class="kicker">Видео</div>
         <h2 id="videoTitle">Видео о клубном доме <em>«DW»</em></h2>
       </div>
-      <p>Видеоэкскурсии по дому и квартирам уже готовятся. Совсем скоро здесь появятся ролики — а пока следите за новостями проекта.</p>
+      <p>Два ролика о Домбае — летом и зимой. Нажмите на обложку, чтобы включить видео прямо на странице.</p>
     </div>
-    <div class="video-stage">
-      <div class="video-copy">
-        <span class="video-badge">Скоро</span>
-        <h3>Домбайский вальс <em>в движении</em></h3>
-        <p>Покажем дом снаружи и внутри: лобби, коридоры, квартиры в отделке Open Space и виды из окон.</p>
-        <a class="btn btn-mah" href="#subscribeTitle">Следить за новостями</a>
-      </div>
+    <div class="video-grid">
+      <article class="video-card" data-season="summer">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-embed="https://rutube.ru/play/embed/1f85a70280d1ae5eaab9fbd1ab247b73" data-title="Видео «Домбай летом»" aria-label="Смотреть видео «Домбай летом»">
+            <img src="../photos/media/rutube-summer-poster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="video-play-label" aria-hidden="true">Смотреть</span>
+            <span class="video-duration" aria-hidden="true">0:47</span>
+          </button>
+        </div>
+        <div class="video-info">
+          <div><h3>Домбай <em>летом</em></h3><p>47 секунд · Rutube</p></div>
+          <a href="https://rutube.ru/video/1f85a70280d1ae5eaab9fbd1ab247b73/" target="_blank" rel="noopener">Смотреть на Rutube ↗</a>
+        </div>
+      </article>
+      <article class="video-card" data-season="winter">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-embed="https://rutube.ru/play/embed/a5b6ea3e9fbec4fd57ef14d0de50f14e" data-title="Видео «Домбай зимой»" aria-label="Смотреть видео «Домбай зимой»">
+            <img src="../photos/media/rutube-winter-poster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="video-play-label" aria-hidden="true">Смотреть</span>
+            <span class="video-duration" aria-hidden="true">0:39</span>
+          </button>
+        </div>
+        <div class="video-info">
+          <div><h3>Домбай <em>зимой</em></h3><p>39 секунд · Rutube</p></div>
+          <a href="https://rutube.ru/video/a5b6ea3e9fbec4fd57ef14d0de50f14e/" target="_blank" rel="noopener">Смотреть на Rutube ↗</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -698,6 +739,23 @@
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
   if (location.search.includes('part=menu')) setTimeout(() => toggleMenu(true), 80);
+
+  // ---------- видео Rutube: обложка → встроенный плеер ----------
+  (function rutubePlayers() {
+    document.querySelectorAll('.video-play').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const frame = btn.closest('.video-frame');
+        if (!frame) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = btn.dataset.embed + '?autoplay=1';
+        iframe.title = btn.dataset.title;
+        iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        cur.classList.remove('is-link');
+      });
+    });
+  })();
 
 
   // ---------- фильтр публикаций по годам ----------
