@@ -52,7 +52,10 @@ jobs:
             test -f /srv/dombay/concepts/brokers.html
             test -f /srv/dombay/concepts/media.html
             grep -q "broker-hero" /srv/dombay/concepts/brokers.html
+            grep -q "techTitle" /srv/dombay/concepts/brokers.html
             grep -q "pressPanel" /srv/dombay/concepts/media.html
+            grep -q "tabDzen" /srv/dombay/concepts/media.html
+            grep -q "videoTitle" /srv/dombay/concepts/media.html
             grep -q "brokers.html" /srv/dombay/concepts/main-showcase.html
             echo VPS_UPDATED_OK
             ls -la /srv/dombay/photos/dombay/scenes | head
@@ -66,6 +69,9 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/dombay-fullscreen.html | grep -q seasonNext && echo LIVE_DOMB_SEASON_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/dombay-fullscreen.html | grep -q waterfall-chuchkhur && echo LIVE_DOMB_FALLS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q broker-hero && echo LIVE_BROKERS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q techTitle && echo LIVE_BROKERS_TECH_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q pressPanel && echo LIVE_MEDIA_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q tabDzen && echo LIVE_DZEN_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q videoTitle && echo LIVE_VIDEO_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "brokers.html" && echo LIVE_MENU_BROKERS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "media.html" && echo LIVE_MENU_MEDIA_OK

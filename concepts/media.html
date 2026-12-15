@@ -402,6 +402,10 @@
     .press-tab:hover { color: var(--ink); }
     .press-tab.active { color: var(--ink); }
     .press-tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--mahogany); }
+    .press-tab--link { display: inline-flex; align-items: center; gap: 7px; }
+    .press-tab--link span { font-size: 17px; letter-spacing: 0; line-height: 1; transition: transform .2s; }
+    .press-tab--link:hover span { transform: translate(2px, -2px); }
+    .press-tab:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
     .year-row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 27px 0 2px; }
     .year-filter { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px 16px; }
     .year-btn { position: relative; padding: 6px 0 4px; border: 0; border-bottom: 1px solid transparent; background: none; color: #A9A193; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: .02em; cursor: pointer; transition: color .2s, border-color .2s; }
@@ -416,6 +420,18 @@
     .entry-source span { text-decoration: underline; text-decoration-color: rgba(74,78,87,.45); text-underline-offset: 3px; }
     .press-empty { max-width: 720px; margin: 0; padding: 58px 0 20px; color: var(--ink-soft); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.2; }
     .press-note { max-width: 800px; margin: -4px 0 0; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+    .video-section { padding: 0 0 74px; }
+    .video-head { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: end; margin-bottom: 30px; }
+    .video-head .kicker { margin-bottom: 14px; }
+    .video-head h2 { font-size: clamp(38px, 4.6vw, 62px); line-height: 1.02; }
+    .video-head h2 em { color: var(--teal); font-style: italic; }
+    .video-head p { justify-self: end; max-width: 470px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+    .video-stage { position: relative; display: flex; align-items: flex-end; min-height: 350px; overflow: hidden; border: 1px solid rgba(30,36,56,.14); border-radius: 20px; background: linear-gradient(0deg, rgba(17,29,30,.94) 0%, rgba(17,29,30,.68) 43%, rgba(17,29,30,.2) 100%), url('../photos/showcase-light/corridor.jpg') center/cover no-repeat; color: #fff; }
+    .video-copy { max-width: 660px; padding: 56px 48px 42px; }
+    .video-badge { display: inline-block; padding: 6px 12px 5px; border: 1px solid rgba(255,255,255,.44); border-radius: 999px; color: var(--sand); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .video-copy h3 { margin: 14px 0 11px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(34px, 4vw, 54px); font-weight: 500; line-height: 1; letter-spacing: -.01em; }
+    .video-copy h3 em { color: var(--sand); font-style: italic; }
+    .video-copy p { max-width: 470px; margin-bottom: 22px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.6; }
     .press-subscribe { padding: 0 0 90px; }
     .sub-box { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 42px 46px 44px; border: 1px solid rgba(96,55,61,.24); border-radius: 18px; background: var(--cream-2); }
     .sub-box .kicker { margin-bottom: 15px; }
@@ -435,6 +451,9 @@
       .press-hero .wrap { grid-template-columns: 1fr; gap: 27px; }
       .press-aside { max-width: 540px; padding: 15px 0 0; border-left: 0; border-top: 1px solid rgba(30,36,56,.24); }
       .press-section { padding-bottom: 56px; }
+      .video-section { padding-bottom: 56px; }
+      .video-head { grid-template-columns: 1fr; gap: 14px; }
+      .video-head p { justify-self: start; max-width: 560px; }
       .sub-box { grid-template-columns: 1fr; gap: 28px; padding: 32px 28px 34px; }
     }
     @media (max-width: 700px) {
@@ -454,6 +473,14 @@
       .entry-title { font-size: clamp(27px, 8vw, 34px); line-height: 1.14; }
       .entry-date { font-size: 9px; }
       .press-empty { padding-top: 38px; font-size: 29px; }
+      .video-section { padding-bottom: 46px; }
+      .video-head { margin-bottom: 22px; }
+      .video-head h2 { font-size: 38px; }
+      .video-head p { font-size: 14px; }
+      .video-stage { min-height: 320px; border-radius: 14px; }
+      .video-copy { padding: 40px 22px 28px; }
+      .video-copy h3 { font-size: 37px; }
+      .video-copy p { font-size: 14px; }
       .press-subscribe { padding-bottom: 56px; }
       .sub-box { padding: 28px 20px 30px; border-radius: 14px; }
       .sub-box h2 { font-size: 34px; }
@@ -537,18 +564,14 @@
 
 <section class="press-section" aria-label="Архив публикаций">
   <div class="wrap">
-    <div class="press-tabs" role="tablist" aria-label="Разделы прессы">
-      <button class="press-tab" id="tabNews" type="button" role="tab" aria-selected="false" aria-controls="pressPanel" tabindex="-1" data-tab="news">Новости проекта</button>
-      <button class="press-tab active" id="tabPress" type="button" role="tab" aria-selected="true" aria-controls="pressPanel" data-tab="press">СМИ о нас</button>
+    <div class="press-tabs" aria-label="Разделы прессы">
+      <a class="press-tab press-tab--link" id="tabDzen" href="https://dzen.ru/dombayvals" target="_blank" rel="noopener">Мы в DZEN <span aria-hidden="true">↗</span></a>
+      <button class="press-tab active" id="tabPress" type="button" role="tab" aria-selected="true" aria-controls="pressPanel" tabindex="0" data-tab="press">СМИ о нас</button>
     </div>
     <div class="year-row">
       <div class="year-filter" id="yearFilter" role="group" aria-label="Год публикаций">
+        <button class="year-btn" type="button" data-year="2027" aria-pressed="false">2027</button>
         <button class="year-btn active" type="button" data-year="2026" aria-pressed="true">2026</button>
-        <button class="year-btn" type="button" data-year="2025" aria-pressed="false">2025</button>
-        <button class="year-btn" type="button" data-year="2024" aria-pressed="false">2024</button>
-        <button class="year-btn" type="button" data-year="2023" aria-pressed="false">2023</button>
-        <button class="year-btn" type="button" data-year="2022" aria-pressed="false">2022</button>
-        <button class="year-btn" type="button" data-year="2021" aria-pressed="false">2021</button>
       </div>
       <div class="year-count" id="pressCount" aria-live="polite">3 публикации</div>
     </div>
@@ -571,6 +594,26 @@
         <p class="entry-source">Источник: <span>www.theartnewspaper.ru</span></p>
       </article>
       <p class="press-empty" id="pressEmpty" hidden>За выбранный год публикаций пока нет.</p>
+    </div>
+  </div>
+</section>
+
+<section class="video-section" aria-labelledby="videoTitle">
+  <div class="wrap">
+    <div class="video-head">
+      <div>
+        <div class="kicker">Видео</div>
+        <h2 id="videoTitle">Видео о клубном доме <em>«DW»</em></h2>
+      </div>
+      <p>Видеоэкскурсии по дому и квартирам уже готовятся. Совсем скоро здесь появятся ролики — а пока следите за новостями проекта.</p>
+    </div>
+    <div class="video-stage">
+      <div class="video-copy">
+        <span class="video-badge">Скоро</span>
+        <h3>Домбайский вальс <em>в движении</em></h3>
+        <p>Покажем дом снаружи и внутри: лобби, коридоры, квартиры в отделке Open Space и виды из окон.</p>
+        <a class="btn btn-mah" href="#subscribeTitle">Следить за новостями</a>
+      </div>
     </div>
   </div>
 </section>
@@ -658,23 +701,16 @@
   if (location.search.includes('part=menu')) setTimeout(() => toggleMenu(true), 80);
 
 
-  // ---------- вкладки и фильтр по годам ----------
+  // ---------- фильтр публикаций по годам ----------
   (function pressFilter() {
-    const tabs = [...document.querySelectorAll('.press-tab')];
     const years = [...document.querySelectorAll('.year-btn')];
     const entries = [...document.querySelectorAll('.entry')];
     const panel = document.getElementById('pressPanel');
     const count = document.getElementById('pressCount');
     const empty = document.getElementById('pressEmpty');
-    const state = { tab: 'press', year: '2026' };
+    const state = { year: '2026' };
     function plural(n) { return n === 1 ? 'публикация' : (n >= 2 && n <= 4) ? 'публикации' : 'публикаций'; }
     function apply() {
-      tabs.forEach(t => {
-        const on = t.dataset.tab === state.tab;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-      });
       years.forEach(b => {
         const on = b.dataset.year === state.year;
         b.classList.toggle('active', on);
@@ -682,33 +718,16 @@
       });
       let shown = 0;
       entries.forEach(e => {
-        const show = state.tab === 'press' && e.dataset.year === state.year;
+        const show = e.dataset.year === state.year;
         e.hidden = !show;
         if (show) shown++;
       });
       count.hidden = shown === 0;
       count.textContent = shown + ' ' + plural(shown);
       empty.hidden = shown > 0;
-      empty.textContent = state.tab === 'news'
-        ? 'Новости проекта уже готовятся. Загляните сюда чуть позже.'
-        : 'За ' + state.year + ' год публикаций пока нет.';
-      panel.setAttribute('aria-labelledby', state.tab === 'press' ? 'tabPress' : 'tabNews');
+      empty.textContent = 'За ' + state.year + ' год публикаций пока нет.';
+      panel.setAttribute('aria-labelledby', 'tabPress');
     }
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => { state.tab = t.dataset.tab; apply(); });
-      t.addEventListener('keydown', e => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
-        e.preventDefault();
-        let next = i;
-        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') next = 0;
-        if (e.key === 'End') next = tabs.length - 1;
-        state.tab = tabs[next].dataset.tab;
-        apply();
-        tabs[next].focus();
-      });
-    });
     years.forEach(b => b.addEventListener('click', () => { state.year = b.dataset.year; apply(); }));
     apply();
   })();
