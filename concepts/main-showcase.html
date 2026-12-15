@@ -284,6 +284,56 @@
       #intro .nyline .sub { font-size: 8.5px; letter-spacing: .16em; }
     }
   </style>
+
+  <style id="light-variant">
+    /* ===================================================================
+       СВЕТЛЫЙ ВАРИАНТ (15.12.2026) — только этот файл, сайт не тронут.
+       Десктоп/планшет: те же слайды, но светлее фон-градиент и фото.
+       Телефон (≤700px): другая подача — фото-карточка сверху на кремовом
+       фоне, текст тёмный под фото. Тяжёлого затемнения нет.
+       =================================================================== */
+
+    /* --- монитор и планшет: меньше затемнения, картинки свои (светлее/резче) --- */
+    .slide .shade {
+      background: radial-gradient(ellipse 78% 62% at 16% 82%, rgba(8,23,25,.93) 0%, rgba(8,23,25,.68) 45%, rgba(8,23,25,0) 80%),
+                 linear-gradient(180deg, rgba(10,27,29,.20) 0%, rgba(10,27,29,0) 22%, rgba(10,27,29,0) 50%, rgba(10,27,29,.26) 100%),
+                 linear-gradient(90deg, rgba(10,27,29,.24) 0%, rgba(10,27,29,0) 50%);
+    }
+    .slide.dim .bg { filter: brightness(.97) saturate(1) contrast(1.02); }
+    .slide .lead { text-shadow: 0 1px 14px rgba(0,8,10,.62); }
+    .glass { background: rgba(10,20,24,.36); }
+
+    /* --- телефон: светлая редакционная подача --- */
+    @media (max-width: 700px) {
+      /* мобильная подача длиннее экрана — обычная прокрутка вместо жёсткого snap */
+      html { scroll-snap-type: none !important; }
+      .slide { scroll-snap-align: none !important; scroll-snap-stop: normal !important; }
+      .slide { display: block; height: auto; min-height: 100svh; padding-top: 62px; overflow: visible;
+        background: var(--cream); color: var(--ink); }
+      .slide .bg { position: relative; inset: auto; display: block; width: calc(100% - 32px);
+        height: 40svh; min-height: 290px; max-height: 390px; margin: 0 16px; border-radius: 18px;
+        object-fit: cover; transform: none !important; transition: none;
+        box-shadow: 0 18px 40px rgba(22,34,42,.16); }
+      .slide .shade { display: none; }
+      .slide .inner { display: block; padding: 22px 20px 42px; transform: none; }
+      .slide .kicker { color: var(--olive); text-shadow: none; }
+      .slide h1, .slide h2 { color: var(--ink); text-shadow: none; }
+      .slide h1 em, .slide h2 em { color: var(--teal); }
+      .slide .lead { color: var(--ink-soft); text-shadow: none; font-size: 15px; }
+      .slide .btn-line-light { border-color: rgba(30,36,56,.35); color: var(--ink); }
+      .slide .facts { border-top-color: var(--line); }
+      .slide .facts div { color: var(--ink-soft); }
+      .slide .facts b { color: var(--ink); }
+      .slide .facts div::before { background: var(--olive); }
+      .slide .glass { background: var(--paper); border-color: var(--line); backdrop-filter: none;
+        color: var(--ink); margin-top: 22px; padding: 18px 20px; max-width: 100%; }
+      .slide .glass .cap { color: var(--olive); }
+      .slide .glass li { color: var(--ink-soft); }
+      .slide .glass li::before { background: var(--olive); }
+      .slide .glass .big { color: var(--teal); }
+      .slide .scroll-hint { display: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -334,12 +384,12 @@
   <div class="panel">
     <div class="cap">Клубный дом «Домбайский вальс»</div>
     <nav>
-      <a href="#hero" data-img="../photos/showcase/lobby.jpg" data-cap="О доме" data-sub="Инженерия, безопасность, Open Space">О доме</a>
+      <a href="#hero" data-img="../photos/showcase-light/lobby.jpg" data-cap="О доме" data-sub="Инженерия, безопасность, Open Space">О доме</a>
       <a href="dombay-fullscreen.html" data-img="../photos/dombay/valley-road.jpg" data-cap="Курорт Домбай" data-sub="Горы, подъёмники, сезоны">Курорт Домбай <span>365</span></a>
-      <a href="#final" data-img="../photos/showcase/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
-      <a href="#final" data-img="../photos/showcase/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
-      <a href="#final" data-img="../photos/showcase/hero-winter.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
-      <a href="#contacts" data-img="../photos/showcase/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
+      <a href="#final" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
+      <a href="#final" data-img="../photos/showcase-light/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
+      <a href="#final" data-img="../photos/showcase-light/hero-winter.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
+      <a href="#contacts" data-img="../photos/showcase-light/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
     </nav>
     <div class="foot">
       <a href="tel:+79094095868">8 (909) 409-58-68</a>
@@ -348,7 +398,7 @@
     </div>
   </div>
   <div class="preview" id="preview">
-    <img src="../photos/showcase/lobby.jpg" alt="">
+    <img src="../photos/showcase-light/lobby.jpg" alt="">
     <div class="cap2" id="pvCap">О доме<small id="pvSub">Инженерия, безопасность, Open Space</small></div>
   </div>
 </div>
@@ -360,7 +410,7 @@
 
   <!-- 01 -->
   <section class="slide" data-i="0" data-px="10">
-    <img class="bg" src="../photos/showcase/hero-winter.jpg" alt="Клубный дом «Домбайский вальс» зимой">
+    <img class="bg" src="../photos/showcase-light/hero-winter.jpg" alt="Клубный дом «Домбайский вальс» зимой">
     <div class="shade"></div>
     <div class="inner">
       <div>
@@ -387,7 +437,7 @@
 
   <!-- 02 -->
   <section class="slide dim" data-i="1" data-px="20">
-    <img class="bg" src="../photos/showcase/terrace.jpg" alt="Фасад и террасы дома">
+    <img class="bg" src="../photos/showcase-light/terrace.jpg" alt="Фасад и террасы дома">
     <div class="shade"></div>
     <div class="inner">
       <div class="txt">
@@ -406,7 +456,7 @@
 
   <!-- 03 -->
   <section class="slide" data-i="2" data-px="16">
-    <img class="bg" src="../photos/showcase/night-entrance.jpg" alt="Входная группа дома вечером">
+    <img class="bg" src="../photos/showcase-light/night-entrance.jpg" alt="Входная группа дома вечером">
     <div class="shade"></div>
     <div class="inner">
       <div>
@@ -431,7 +481,7 @@
 
   <!-- 04 -->
   <section class="slide" data-i="3" data-px="22">
-    <img class="bg" src="../photos/showcase/corridor.jpg" alt="Коридор с фотографиями">
+    <img class="bg" src="../photos/showcase-light/corridor.jpg" alt="Коридор с фотографиями">
     <div class="shade"></div>
     <div class="inner">
       <div class="txt">
@@ -450,7 +500,7 @@
 
   <!-- 05 -->
   <section class="slide" data-i="4" data-px="14">
-    <img class="bg" src="../photos/showcase/open-space.jpg" alt="Квартира в предчистовой отделке Open Space">
+    <img class="bg" src="../photos/showcase-light/open-space.jpg" alt="Квартира в предчистовой отделке Open Space">
     <div class="shade"></div>
     <div class="inner">
       <div class="txt">
@@ -466,7 +516,7 @@
 
   <!-- 06 -->
   <section class="slide" data-i="5" data-px="14">
-    <img class="bg" src="../photos/showcase/lobby.jpg" alt="Лобби клубного дома">
+    <img class="bg" src="../photos/showcase-light/lobby.jpg" alt="Лобби клубного дома">
     <div class="shade"></div>
     <div class="inner">
       <div class="txt">
@@ -497,7 +547,7 @@
         <a class="btn btn-line" href="tel:+79094095868">Записаться на показ</a>
       </div>
     </div>
-    <img src="../photos/showcase/terrace.jpg" alt="Фасад дома осенью">
+    <img src="../photos/showcase-light/terrace.jpg" alt="Фасад дома осенью">
   </div>
 </section>
 
