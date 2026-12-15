@@ -341,7 +341,33 @@
     .dn-switch button { border: 0; background: none; color: rgba(245,239,228,.74); font: 600 9.5px/1 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: .17em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
     .dn-switch button:hover { color: #fff; }
     .dn-switch button.on { background: var(--sand); color: #1c282a; }
-    @media (max-width: 700px) { .slide .bg-day, .dn-switch { display: none !important; } }
+
+    /* --- телефон: у первого слайда своя карусель «зима ↔ лето» (свайп и стрелки);
+           на десктопе остаётся прежний день/ночь от движения мыши --- */
+    .hn-media, .hn-track, .hn-pane, .hn-pane picture { display: contents; }
+    .hn-arrow { display: none; }
+    @media (max-width: 700px) {
+      .dn-switch { display: none !important; }
+      .hn-media { display: block; position: relative; z-index: 0; width: calc(100% - 32px); margin: 0 16px;
+        height: 40svh; min-height: 290px; max-height: 390px; overflow: hidden; border-radius: 18px;
+        background: var(--cream-2); box-shadow: 0 18px 40px rgba(22,34,42,.16);
+        touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+      .hn-track { display: flex; width: 200%; height: 100%; transform: translateX(var(--hn-x, 0%));
+        transition: transform .55s cubic-bezier(.65,.05,.25,1); will-change: transform; }
+      .hn-media[data-view="1"] .hn-track { --hn-x: -50%; }
+      .hn-pane { display: block; position: relative; flex: 0 0 50%; width: 50%; height: 100%; overflow: hidden; }
+      .hn-media .bg { position: relative; inset: auto; display: block; width: 100%; height: 100%;
+        min-height: 0; max-height: none; max-width: none; margin: 0; border-radius: 0; box-shadow: none;
+        object-fit: cover; object-position: center; transform: none !important; transition: none; pointer-events: none; }
+      .hn-media .bg-day { opacity: 1 !important; filter: none !important; }
+      .hn-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; display: flex;
+        align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.5); background: rgba(10,20,24,.38); color: #fff;
+        backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); cursor: pointer; }
+      .hn-arrow svg { width: 18px; height: 18px; display: block; }
+      .hn-prev { left: 10px; }
+      .hn-next { right: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -419,8 +445,21 @@
 
   <!-- 01 -->
   <section class="slide hn" data-i="0" data-px="10">
-    <img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью">
-    <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="" aria-hidden="true">
+    <div class="hn-media" id="hnMedia" role="group" aria-roledescription="карусель" aria-label="Дом зимой и летом">
+      <div class="hn-track">
+        <div class="hn-pane">
+          <img class="bg bg-night" src="../photos/showcase-light/hero-night-snow.jpg" alt="Клубный дом «Домбайский вальс» снежной ночью" draggable="false">
+        </div>
+        <div class="hn-pane">
+          <picture>
+            <source media="(max-width: 700px)" srcset="../photos/showcase-light/terrace.jpg">
+            <img class="bg bg-day" src="../photos/showcase-light/hero-day-snow.jpg" alt="Клубный дом «Домбайский вальс» летом — терраса и горный вид" draggable="false" aria-hidden="true">
+          </picture>
+        </div>
+      </div>
+      <button class="hn-arrow hn-prev" id="hnPrev" type="button" aria-label="Предыдущий вид"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg></button>
+      <button class="hn-arrow hn-next" id="hnNext" type="button" aria-label="Следующий вид"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg></button>
+    </div>
     <div class="shade"></div>
     <div class="inner">
       <div>
@@ -767,6 +806,46 @@
       first.style.setProperty('--day', cur.toFixed(3));
       requestAnimationFrame(loop);
     })();
+  })();
+
+  // ---------- телефон: зима / лето на первом экране — стрелки и свайп ----------
+  (function phoneSeasons() {
+    const media = document.getElementById('hnMedia');
+    if (!media) return;
+    const night = media.querySelector('.bg-night');
+    const summer = media.querySelector('.bg-day');
+    const prev = document.getElementById('hnPrev');
+    const next = document.getElementById('hnNext');
+    const phone = matchMedia('(max-width: 700px)');
+    let idx = 0, pointerId = null, sx = 0, sy = 0;
+    function sync() {
+      media.dataset.view = String(idx);
+      if (phone.matches) {
+        night.setAttribute('aria-hidden', String(idx !== 0));
+        summer.setAttribute('aria-hidden', String(idx !== 1));
+      } else {
+        night.removeAttribute('aria-hidden');
+        summer.setAttribute('aria-hidden', 'true');
+      }
+    }
+    function set(i) { idx = (i + 2) % 2; sync(); }
+    prev.addEventListener('click', () => set(idx - 1));
+    next.addEventListener('click', () => set(idx + 1));
+    media.addEventListener('pointerdown', e => {
+      if (!phone.matches || e.target.closest('button, a')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointerId = e.pointerId; sx = e.clientX; sy = e.clientY;
+      try { media.setPointerCapture(pointerId); } catch (err) {}
+    });
+    media.addEventListener('pointerup', e => {
+      if (e.pointerId !== pointerId) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      pointerId = null;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) set(idx + (dx < 0 ? 1 : -1));
+    });
+    media.addEventListener('pointercancel', e => { if (e.pointerId === pointerId) pointerId = null; });
+    if (phone.addEventListener) phone.addEventListener('change', sync); else phone.addListener(sync);
+    sync();
   })();
 
   // ---------- режимы для скриншотов ----------
