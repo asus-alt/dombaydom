@@ -140,6 +140,7 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "osSwitch" && echo LIVE_OPEN_SPACE_SWITCH_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-after.jpg" && echo LIVE_OPEN_SPACE_PHOTO_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Что уже есть" && echo LIVE_OPEN_SPACE_INFO_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Коммерческие помещения" && echo LIVE_HERO_COMMERCIAL_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "renoCheck" && echo LIVE_APT17_RENO_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "Квартира №17" && echo LIVE_APT17_PAGE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/16/ | grep -q "ba-range" && echo LIVE_APT16_VISUAL_OK
