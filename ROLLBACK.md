@@ -224,3 +224,10 @@ git push --force origin main
 - **Публикация.** GitHub `a471d54` (тег `privacy-consent-top-2026-12-17`; откат — тег и ветка `pre-privacy-consent-top-2026-12-17` / `backup/pre-privacy-consent-top-2026-12-17`, коммит `069605d`). VPS workflow run [`49915381227`](https://github.com/asus-alt/dombaydom/actions/runs/49915381227) — success; GitHub Pages build `a471d54` — built. Живьём rdevlp.ru и GitHub Pages отдают новые страницы и ассеты.
 - **Откат:** `git revert a471d54` или вернуться на `pre-privacy-consent-top-2026-12-17` (`069605d`), затем снова запустить `deploy-vps.yml`. Старые фото удалять не обязательно — они остались в папке. Локальный сборщик страниц квартир и тестовые скрипты в git-экспорт не входят.
 - **Не сделано:** номера трёх квартир с готовым ремонтом всё ещё не сообщены; SEO-тексты и снятие `noindex` — на этап переноса на домен.
+
+## Правка 17.12.2026: убран вводный текст в блоке «Безопасность»
+
+- **Текст.** На главной (`concepts/main-showcase.html`, блок 04 «Безопасность») удалена фраза «Системы, которые начинают работать раньше, чем вы о них подумаете.». Заголовок «Спокойствие по умолчанию» и четыре пункта под ним сохранены. Старые концепты и архивы не менялись.
+- **Проверка.** В `tools/_sitewide_update_check.mjs` добавлена проверка блока: вводного абзаца нет, заголовок и 4 факта на месте. Локально, на rdevlp.ru и GitHub Pages — по 84 проверки, 0 ошибок. Скриншот живого блока: `concepts/shots/sitewide-2026-12-17/vps-security-main-security-1440.png`.
+- **Публикация.** GitHub `20c1d9e`, тег `security-lead-2026-12-17`; состояние до правки — тег `pre-security-lead-2026-12-17` (`9080c78`). Workflow run [`49919395519`](https://github.com/asus-alt/dombaydom/actions/runs/49919395519) — success; GitHub Pages build `20c1d9e` — built. В workflow добавлен контроль отсутствия фразы на VPS и живьём.
+- **Откат.** `git revert 20c1d9e` и снова запустить `deploy-vps.yml`; либо вернуться на тег `pre-security-lead-2026-12-17` (`9080c78`).
