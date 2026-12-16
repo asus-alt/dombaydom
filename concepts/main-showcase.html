@@ -35,14 +35,12 @@
     .kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; color: var(--olive); }
     section[id], footer[id] { scroll-margin-top: 86px; }
 
-    /* курсор */
+    /* курсор: системный прячем только после запуска скрипта; кружок идёт прямо за мышью */
     .cursor { position: fixed; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,.9); pointer-events: none; z-index: 9999;
-      mix-blend-mode: difference; transform: translate(-50%,-50%); transition: width .2s, height .2s, border-width .2s; display: none; }
-    @media (hover: hover) and (pointer: fine) {
-      body, a, button, .panel-slide { cursor: none; }
-      .cursor { display: block; }
-    }
+      mix-blend-mode: difference; transform: translate(-50%,-50%); transition: width .2s, height .2s, border-width .2s; display: none; will-change: transform; }
+    html.cursor-ready, html.cursor-ready body, html.cursor-ready body * { cursor: none !important; }
+    html.cursor-ready .cursor { display: block; }
     .cursor.is-link { width: 22px; height: 22px; border-width: 4px; }
 
     /* шапка */
@@ -790,16 +788,21 @@
 </div>
 
 <script>
-  // ---------- курсор ----------
+  // ---------- курсор: без сглаживания, сразу в точке указателя ----------
   const cur = document.getElementById('cursor');
-  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-  (function loop() { cx += (tx - cx) * .18; cy += (ty - cy) * .18;
-    cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)'; requestAnimationFrame(loop); })();
-  document.querySelectorAll('a, button, .glass, .menu nav a').forEach(el => {
-    el.addEventListener('mouseenter', () => cur.classList.add('is-link'));
-    el.addEventListener('mouseleave', () => cur.classList.remove('is-link'));
-  });
+  if (cur && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('cursor-ready');
+    const placeCursor = e => {
+      if (e.pointerType === 'touch') return;
+      cur.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)';
+    };
+    cur.style.transform = 'translate3d(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px,0) translate(-50%,-50%)';
+    addEventListener('pointermove', placeCursor, { passive: true });
+    document.querySelectorAll('a, button, .glass, .menu nav a').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('is-link'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('is-link'));
+    });
+  }
 
   // ---------- меню ----------
   const menu = document.getElementById('menu');
