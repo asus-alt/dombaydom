@@ -949,6 +949,28 @@ body.modal-open { overflow: hidden; }
   .bti-canvas { transition: none; }
 }
 
+
+/* Индекс всех квартир (статичные ссылки на отдельные страницы) */
+.apt-index { padding: 64px 0 76px; background: var(--cream); border-top: 1px solid var(--line); }
+.apt-index .apt-section-head { margin-bottom: 26px; }
+.apt-index-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.apt-index-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; column-gap: 11px; min-width: 0; padding: 11px 13px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(251,248,240,.58); color: var(--ink); transition: background .2s, border-color .2s, transform .2s; }
+.apt-index-card:hover, .apt-index-card:focus-visible { border-color: var(--teal); background: var(--paper); transform: translateY(-1px); }
+.apt-index-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.apt-index-n { grid-row: 1 / 3; color: var(--mahogany); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.apt-index-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.apt-index-meta { color: var(--ink-soft); font-size: 10.5px; line-height: 1.35; }
+.apt-index-price { font-size: 11.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+@media (max-width: 1000px) { .apt-index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .apt-index { padding: 40px 0 44px; }
+  .apt-index .apt-section-head { margin-bottom: 20px; }
+  .apt-index-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .apt-index-card { grid-template-columns: 31px minmax(0, 1fr); column-gap: 5px; padding: 9px 7px 8px; border-radius: 10px; }
+  .apt-index-n { font-size: 21px; }
+  .apt-index-meta { font-size: 8.5px; }
+  .apt-index-price { font-size: 10px; white-space: normal; }
+}
   </style>
 </head>
 <body class="subpage apt-page">
@@ -1087,7 +1109,7 @@ body.modal-open { overflow: hidden; }
           <div class="selected-price" id="selPrice">36 099 000 ₽</div>
           <div class="selected-specs" id="selSpecs"></div>
           <div class="selected-actions">
-            <button class="btn btn-mah" id="selOpen" type="button">Открыть карточку квартиры</button>
+            <a class="btn btn-mah" id="selOpen" href="../kvartira/16/">Открыть карточку квартиры</a>
             <a class="btn btn-line" id="selCall" href="tel:+79094095868">Позвонить</a>
           </div>
           <p class="selected-note">Цена из прайса от 14.12.2026. Не является публичной офертой.</p>
@@ -1116,6 +1138,55 @@ body.modal-open { overflow: hidden; }
   </div>
 </section>
 
+
+<!-- APT_INDEX_START -->
+<section class="apt-index" id="all-apartments" aria-labelledby="aptIndexTitle">
+  <div class="wrap">
+    <div class="apt-section-head">
+      <div>
+        <div class="kicker">03 · Все квартиры</div>
+        <h2 id="aptIndexTitle">Все квартиры <em>по номерам</em></h2>
+      </div>
+      <p>У каждой квартиры теперь своя страница: планировка, 3D-план, план БТИ, состав отделки и расчёт стоимости с ремонтом.</p>
+    </div>
+    <nav class="apt-index-grid" aria-label="Все квартиры дома">
+      <a class="apt-index-card" href="../kvartira/2/"><span class="apt-index-n">№2</span><span class="apt-index-body"><span class="apt-index-meta">32 м² · цокольный этаж</span><span class="apt-index-price">8 000 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/3/"><span class="apt-index-n">№3</span><span class="apt-index-body"><span class="apt-index-meta">88,7 м² · 1 этаж</span><span class="apt-index-price">27 985 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/4/"><span class="apt-index-n">№4</span><span class="apt-index-body"><span class="apt-index-meta">50,2 м² · 1 этаж</span><span class="apt-index-price">15 442 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/5/"><span class="apt-index-n">№5</span><span class="apt-index-body"><span class="apt-index-meta">76 м² · 2 этаж</span><span class="apt-index-price">28 205 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/6/"><span class="apt-index-n">№6</span><span class="apt-index-body"><span class="apt-index-meta">76,5 м² · 2 этаж</span><span class="apt-index-price">60 039 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/7/"><span class="apt-index-n">№7</span><span class="apt-index-body"><span class="apt-index-meta">38,1 м² · 2 этаж</span><span class="apt-index-price">24 792 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/8/"><span class="apt-index-n">№8</span><span class="apt-index-body"><span class="apt-index-meta">77,4 м² · 2 этаж</span><span class="apt-index-price">50 490 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/9/"><span class="apt-index-n">№9</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 2 этаж</span><span class="apt-index-price">28 350 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/10/"><span class="apt-index-n">№10</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 3 этаж</span><span class="apt-index-price">32 114 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/11/"><span class="apt-index-n">№11</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 3 этаж</span><span class="apt-index-price">32 088 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/12/"><span class="apt-index-n">№12</span><span class="apt-index-body"><span class="apt-index-meta">37,9 м² · 3 этаж</span><span class="apt-index-price">15 640 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/13/"><span class="apt-index-n">№13</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 3 этаж</span><span class="apt-index-price">31 892 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/14/"><span class="apt-index-n">№14</span><span class="apt-index-body"><span class="apt-index-meta">76,1 м² · 3 этаж</span><span class="apt-index-price">32 274 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/15/"><span class="apt-index-n">№15</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 4 этаж</span><span class="apt-index-price">36 128 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/16/"><span class="apt-index-n">№16</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 4 этаж</span><span class="apt-index-price">36 099 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/17/"><span class="apt-index-n">№17</span><span class="apt-index-body"><span class="apt-index-meta">37,1 м² · 4 этаж</span><span class="apt-index-price">17 235 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/18/"><span class="apt-index-n">№18</span><span class="apt-index-body"><span class="apt-index-meta">75,4 м² · 4 этаж</span><span class="apt-index-price">35 653 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/19/"><span class="apt-index-n">№19</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 4 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/20/"><span class="apt-index-n">№20</span><span class="apt-index-body"><span class="apt-index-meta">75,5 м² · 5 этаж</span><span class="apt-index-price">36 000 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/21/"><span class="apt-index-n">№21</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">35 829 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/22/"><span class="apt-index-n">№22</span><span class="apt-index-body"><span class="apt-index-meta">36,9 м² · 5 этаж</span><span class="apt-index-price">17 145 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/23/"><span class="apt-index-n">№23</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/24/"><span class="apt-index-n">№24</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 5 этаж</span><span class="apt-index-price">36 218 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/25/"><span class="apt-index-n">№25</span><span class="apt-index-body"><span class="apt-index-meta">73,1 м² · 6 этаж</span><span class="apt-index-price">36 550 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/26/"><span class="apt-index-n">№26</span><span class="apt-index-body"><span class="apt-index-meta">75,1 м² · 6 этаж</span><span class="apt-index-price">37 550 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/27/"><span class="apt-index-n">№27</span><span class="apt-index-body"><span class="apt-index-meta">32,3 м² · 6 этаж</span><span class="apt-index-price">14 535 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/28/"><span class="apt-index-n">№28</span><span class="apt-index-body"><span class="apt-index-meta">74,5 м² · 6 этаж</span><span class="apt-index-price">40 975 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/29/"><span class="apt-index-n">№29</span><span class="apt-index-body"><span class="apt-index-meta">73,8 м² · 6 этаж</span><span class="apt-index-price">40 590 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/30/"><span class="apt-index-n">№30</span><span class="apt-index-body"><span class="apt-index-meta">39,7 м² · 7 этаж</span><span class="apt-index-price">16 730 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/31/"><span class="apt-index-n">№31</span><span class="apt-index-body"><span class="apt-index-meta">41 м² · 7 этаж</span><span class="apt-index-price">17 115 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/32/"><span class="apt-index-n">№32</span><span class="apt-index-body"><span class="apt-index-meta">35 м² · 7 этаж</span><span class="apt-index-price">10 500 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/33/"><span class="apt-index-n">№33</span><span class="apt-index-body"><span class="apt-index-meta">39,1 м² · 7 этаж</span><span class="apt-index-price">14 160 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/34/"><span class="apt-index-n">№34</span><span class="apt-index-body"><span class="apt-index-meta">38,8 м² · 7 этаж</span><span class="apt-index-price">18 580 000 ₽</span></span></a>
+    </nav>
+  </div>
+</section>
+<!-- APT_INDEX_END -->
 </main>
 
 <dialog class="apt-dialog" id="aptDialog" aria-labelledby="dlgTitle">
@@ -1278,6 +1349,7 @@ window.APT_VISUALS = {
   const money = function (n) { return fmt.format(n) + ' ₽'; };
   const num = function (v) { return Number(v).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); };
   const byN = function (n) { return APT.find(function (a) { return a.n === n; }); };
+  const aptHref = function (n) { return '../kvartira/' + n + '/'; };
   const floorApts = function (f) { return APT.filter(function (a) { return a.floor === f; }); };
   const statusOf = function (a) { return a.status || 'free'; };
   const statusMeta = function (a) { return STATUS[statusOf(a)] || STATUS.free; };
@@ -1415,11 +1487,11 @@ window.APT_VISUALS = {
 
     $('#floorList').innerHTML = apts.map(function (a) {
       var st = statusMeta(a);
-      return '<button class="lot-row" type="button" data-n="' + a.n + '" aria-pressed="false" aria-label="Квартира №' + a.n + ', ' + num(a.area) + ' м², ' + money(a.total) + ', статус: ' + st.label + '">' +
+      return '<a class="lot-row" data-n="' + a.n + '" href="' + aptHref(a.n) + '" aria-label="Квартира №' + a.n + ', ' + num(a.area) + ' м², ' + money(a.total) + ', статус: ' + st.label + ' — открыть страницу">' +
         '<span class="lot-row__n">' + a.n + '</span>' +
         '<span class="lot-row__main"><b>' + num(a.area) + ' м²' + (VIS[a.n] ? '<span class="lot-flag">визуализация</span>' : '') + (statusOf(a) !== 'free' ? '<span class="lot-status lot-status--' + statusOf(a) + '">' + st.short + '</span>' : '') + '</b><small>' + (a.extra ? 'терраса / балкон ' + num(a.extra) + ' м²' : 'без террасы и балкона') + ' · БТИ №' + a.bti + '</small></span>' +
         '<span class="lot-row__price">' + money(a.total) + '</span>' +
-      '</button>';
+      '</a>';
     }).join('');
 
     renderStatusFilters(all);
@@ -1432,10 +1504,11 @@ window.APT_VISUALS = {
     var a = byN(selected);
     if (!a) return;
     $$('#planHotspots .pin').forEach(function (p) { var on = Number(p.dataset.n) === selected; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
-    $$('#floorList .lot-row').forEach(function (r) { var on = Number(r.dataset.n) === selected; r.classList.toggle('is-active', on); r.setAttribute('aria-pressed', String(on)); });
+    $$('#floorList .lot-row').forEach(function (r) { var on = Number(r.dataset.n) === selected; r.classList.toggle('is-active', on); if (r.tagName === 'A') { if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); } else r.setAttribute('aria-pressed', String(on)); });
     $('#selNumber').textContent = '№' + a.n;
     $('#selFloor').textContent = FLOOR_LABEL[a.floor];
     $('#selPrice').textContent = money(a.total);
+    $('#selOpen').setAttribute('href', aptHref(a.n));
     $('#selSpecs').innerHTML = '<div><small>Площадь</small><b>' + num(a.area) + ' м²</b></div><div><small>Терраса / балкон</small><b>' + extraSpec(a) + '</b></div><div><small>Номер БТИ</small><b>№' + a.bti + '</b></div>';
     $('#selVisualBadge').style.display = VIS[a.n] ? 'inline-block' : 'none';
     var st = statusMeta(a);
@@ -1543,7 +1616,7 @@ window.APT_VISUALS = {
           '<div class="vis-top"><span class="vis-floor">' + FLOOR_LABEL[a.floor] + '</span><span class="vis-price">' + money(a.total) + '</span></div>' +
           '<h3>Квартира №' + a.n + '</h3>' +
           '<p class="vis-spec">' + num(a.area) + ' м²' + (a.extra ? ' · терраса / балкон ' + num(a.extra) + ' м²' : '') + ' · отделка Open Space</p>' +
-          '<button class="vis-open" type="button" data-open="' + a.n + '">Открыть квартиру →</button>' +
+          '<a class="vis-open" href="' + aptHref(a.n) + '">Открыть квартиру →</a>' +
         '</div>' +
       '</article>';
     }).join('');
@@ -1633,31 +1706,12 @@ window.APT_VISUALS = {
     }
   }
 
-  function openApartment(n, view) {
+  // Вариант 3: вместо модального окна каждая квартира открывается на своей странице.
+  function openApartment(n) {
     var a = byN(n);
     if (!a) return;
     hidePreview();
-    dialogApt = a;
-    $('#dlgTitle').textContent = 'Квартира №' + a.n;
-    $('#dlgKicker').textContent = FLOOR_LABEL[a.floor] + ' · ' + (VIS[a.n] ? 'есть визуализация' : 'визуализация готовится');
-    $('#dlgPrice').textContent = money(a.total);
-    $('#dlgLead').textContent = leadFor(a);
-    $('#dlgSpecs').innerHTML =
-      '<div><span>Площадь</span><strong>' + num(a.area) + ' м²</strong></div>' +
-      '<div><span>Терраса / балкон</span><strong>' + extraSpec(a) + '</strong></div>' +
-      '<div><span>Этаж</span><strong>' + (a.floor === 0 ? 'Цоколь' : a.floor) + '</strong></div>' +
-      '<div><span>Номер по БТИ</span><strong>№' + a.bti + '</strong></div>';
-    var has = !!VIS[a.n];
-    $('#dlgVisBadge').textContent = has ? 'Есть визуализация' : 'Визуализация готовится';
-    $('#dlgVisBadge').classList.toggle('dlg-badge--muted', !has);
-    $('#dlgWa').href = 'https://wa.me/79094095868?text=' + encodeURIComponent('Здравствуйте! Интересует квартира №' + a.n + ' в клубном доме «Домбайский вальс». Подскажите, пожалуйста, подробности.');
-    resetYield();
-    setDialogView(view || (has ? 'visual' : '3d'));
-    document.body.classList.add('modal-open');
-    $('#aptDialog').showModal();
-    // Нативный <dialog> рисуется в top layer выше любого z-index — переносим кружок внутрь него.
-    $('#aptDialog').appendChild(document.getElementById('cursor'));
-    $('#dlgClose').focus();
+    window.location.href = aptHref(a.n);
   }
 
   // ---------- печать в PDF ----------
