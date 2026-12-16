@@ -26,16 +26,19 @@ jobs:
             concepts/brokers.html \
             concepts/media.html \
             concepts/apartments-test.html \
+            concepts/privacy.html \
+            concepts/sitewide.css \
+            concepts/sitewide.js \
             kvartira \
             brand/logo-dark-horiz-trim.png \
             photos/showcase-light/hero-night-snow.jpg \
             photos/showcase-light/hero-day-snow.jpg \
             photos/showcase-light/hero-night-snow-wide.jpg \
             photos/showcase-light/hero-day-snow-wide.jpg \
-            photos/showcase-light/open-space-before.jpg \
-            photos/showcase-light/open-space-before-1000.jpg \
-            photos/showcase-light/open-space-after.jpg \
-            photos/showcase-light/open-space-after-1000.jpg \
+            photos/showcase-light/open-space-before-v2.jpg \
+            photos/showcase-light/open-space-before-v2-1000.jpg \
+            photos/showcase-light/open-space-after-v2.jpg \
+            photos/showcase-light/open-space-after-v2-1000.jpg \
             photos/showcase-light/terrace.jpg \
             photos/showcase-light/corridor.jpg \
             photos/showcase-light/lobby.jpg \
@@ -70,10 +73,26 @@ jobs:
             test -f /srv/dombay/kvartira/17/index.html
             test -f /srv/dombay/kvartira/apartment.css
             test -f /srv/dombay/kvartira/apartment.js
-            test -f /srv/dombay/photos/showcase-light/open-space-before.jpg
-            test -f /srv/dombay/photos/showcase-light/open-space-after.jpg
+            test -f /srv/dombay/photos/showcase-light/open-space-before-v2.jpg
+            test -f /srv/dombay/photos/showcase-light/open-space-after-v2.jpg
+            test -f /srv/dombay/photos/showcase-light/open-space-before-v2-1000.jpg
+            test -f /srv/dombay/photos/showcase-light/open-space-after-v2-1000.jpg
+            test -f /srv/dombay/concepts/privacy.html
+            test -f /srv/dombay/concepts/sitewide.css
+            test -f /srv/dombay/concepts/sitewide.js
             grep -q "osSwitch" /srv/dombay/concepts/main-showcase.html
-            grep -q "open-space-after.jpg" /srv/dombay/concepts/main-showcase.html
+            grep -q "open-space-before-v2.jpg" /srv/dombay/concepts/main-showcase.html
+            grep -q "open-space-after-v2.jpg" /srv/dombay/concepts/main-showcase.html
+            ! grep -q "open-space-after.jpg" /srv/dombay/concepts/main-showcase.html
+            grep -q "dwLeadConsent" /srv/dombay/concepts/main-showcase.html
+            grep -q "privacy.html" /srv/dombay/concepts/main-showcase.html
+            grep -q "sitewide.js" /srv/dombay/concepts/main-showcase.html
+            grep -q "privacy.html" /srv/dombay/kvartira/17/index.html
+            grep -q "sitewide.css" /srv/dombay/kvartira/17/index.html
+            grep -q "f-policy" /srv/dombay/concepts/brokers.html
+            grep -q "f-policy" /srv/dombay/concepts/media.html
+            grep -q "f-policy" /srv/dombay/concepts/apartments-test.html
+            grep -q "f-policy" /srv/dombay/concepts/dombay-fullscreen.html
             grep -q "renoCheck" /srv/dombay/kvartira/17/index.html
             grep -q '\.apt-index-grid' /srv/dombay/concepts/apartments-test.html
             test -f /srv/dombay/photos/apartments/3d-plan-demo.jpg
@@ -138,7 +157,17 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "dw-lead-js" && echo LIVE_LEAD_UI_OK
           curl -fsS https://rdevlp.ru/dombaydom/api/lead/health | grep -q dombay-leads && echo LIVE_LEAD_API_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "osSwitch" && echo LIVE_OPEN_SPACE_SWITCH_OK
-          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-after.jpg" && echo LIVE_OPEN_SPACE_PHOTO_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-after-v2.jpg" && echo LIVE_OPEN_SPACE_PHOTO_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-before-v2.jpg" && echo LIVE_OPEN_SPACE_BEFORE_PHOTO_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "dwLeadConsent" && echo LIVE_CONSENT_CHECKBOX_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "privacy.html" && echo LIVE_POLICY_LINK_IN_FORM_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.css | grep -q "\.dw-top" && echo LIVE_SITEWIDE_CSS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.js | grep -q "dw-top" && echo LIVE_SITEWIDE_JS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/privacy.html | grep -q "Политика обработки персональных данных" && echo LIVE_POLICY_PAGE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/privacy.html | grep -q "ИП Евдокимов Александр Викторович" && echo LIVE_POLICY_OPERATOR_OK
+          ! curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "politicainfo" && echo LIVE_NO_OLD_POLICY_LINK_OK
+          for p in main-showcase apartments-test dombay-fullscreen brokers media; do curl -fsS https://rdevlp.ru/dombaydom/concepts/$p.html | grep -q "sitewide.js" || { echo "LIVE_NO_UP_CONTROL:$p"; exit 1; }; done; echo LIVE_SITEWIDE_PAGES_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "f-policy" && echo LIVE_APARTMENT_POLICY_LINK_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Что уже есть" && echo LIVE_OPEN_SPACE_INFO_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Коммерческие помещения" && echo LIVE_HERO_COMMERCIAL_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "renoCheck" && echo LIVE_APT17_RENO_OK
@@ -146,7 +175,8 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/16/ | grep -q "ba-range" && echo LIVE_APT16_VISUAL_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | wc -c)" -gt 50000 && echo LIVE_APT_CSS_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | wc -c)" -gt 5000 && echo LIVE_APT_JS_OK
-          test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/showcase-light/open-space-after.jpg | wc -c)" -gt 100000 && echo LIVE_OPEN_SPACE_PHOTO_FILE_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/showcase-light/open-space-after-v2.jpg | wc -c)" -gt 100000 && echo LIVE_OPEN_SPACE_PHOTO_FILE_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/showcase-light/open-space-before-v2.jpg | wc -c)" -gt 100000 && echo LIVE_OPEN_SPACE_BEFORE_PHOTO_FILE_OK
           for n in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34; do
             code=$(curl -s -o /dev/null -w '%{http_code}' https://rdevlp.ru/dombaydom/kvartira/$n/)
             test "$code" = 200 || { echo "LIVE_APT_$n=$code"; exit 1; }

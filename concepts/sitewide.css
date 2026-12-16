@@ -1,0 +1,59 @@
+/* ===== Общая кнопка «Наверх» для внутренних страниц (17.12.2026) ===== */
+.dw-top {
+  position: fixed;
+  right: 30px;
+  bottom: var(--dw-top-bottom, 26px);
+  z-index: 64;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.52);
+  border-radius: 50%;
+  background: rgba(17,29,30,.30);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(10,18,22,.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+}
+.dw-top.is-visible {
+  opacity: .86;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .25s ease, transform .25s ease, visibility 0s;
+}
+.dw-top:hover, .dw-top:focus-visible { opacity: 1; background: rgba(17,29,30,.48); transform: translateY(-2px); }
+.dw-top:active { transform: translateY(0) scale(.95); }
+.dw-top:focus-visible { outline: 2px solid var(--teal, #2F6364); outline-offset: 4px; }
+.dw-top svg { display: block; width: 20px; height: 20px; pointer-events: none; }
+[data-dw-top-focus]:focus { outline: none; }
+.f-policy {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(245,239,228,.42);
+  text-underline-offset: 3px;
+  transition: color .2s, text-decoration-color .2s;
+}
+.f-policy:hover, .f-policy:focus-visible { color: var(--sand, #E7D3AF); text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .dw-top { right: 16px; bottom: var(--dw-top-bottom, 18px); width: 46px; height: 46px; }
+  .dw-top svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-top { transform: none !important; transition: opacity .01ms linear, visibility 0s; }
+}
+@media print { .dw-top { display: none !important; } }

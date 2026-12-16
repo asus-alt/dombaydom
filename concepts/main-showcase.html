@@ -427,6 +427,18 @@
     .dw-lead__submit:hover svg { transform: translateX(3px); }
     .dw-lead__fine { margin: 14px 0 0; color: rgba(74,78,87,.88); font-size: 10.5px; line-height: 1.55; }
     .dw-lead__fine a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+    .dw-lead__consent { margin: 2px 0 0; }
+    .dw-lead__check { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; color: var(--ink-soft); font: 400 11.5px/1.48 'Inter', -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; }
+    .dw-lead__check input { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; opacity: 0; }
+    .dw-lead__check-ui { position: relative; flex: 0 0 20px; width: 20px; height: 20px; margin-top: 0; border: 1px solid rgba(30,36,56,.34); border-radius: 6px; background: #FFFDF8; transition: background .2s, border-color .2s, box-shadow .2s; }
+    .dw-lead__check-ui::after { content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #FFFDF8; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg) scale(0); transition: transform .16s ease-out; }
+    .dw-lead__check input:checked + .dw-lead__check-ui { background: var(--teal); border-color: var(--teal); }
+    .dw-lead__check input:checked + .dw-lead__check-ui::after { transform: rotate(45deg) scale(1); }
+    .dw-lead__check input:focus-visible + .dw-lead__check-ui { outline: 2px solid var(--teal); outline-offset: 3px; box-shadow: 0 0 0 3px rgba(47,99,100,.12); }
+    .dw-lead__check input[aria-invalid="true"] + .dw-lead__check-ui { border-color: #9B3E3E; box-shadow: 0 0 0 3px rgba(155,62,62,.10); }
+    .dw-lead__check-text { display: block; padding-top: 1px; }
+    .dw-lead__check-text a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(47,99,100,.55); text-underline-offset: 2px; transition: color .2s; }
+    .dw-lead__check-text a:hover { color: var(--teal); }
     .dw-lead__success { padding: 8px 0 4px; text-align: center; }
     .dw-lead__tick { width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%; background: rgba(47,99,100,.10); color: var(--teal); display: flex; align-items: center; justify-content: center; }
     .dw-lead__tick svg { width: 26px; height: 26px; display: block; }
@@ -541,6 +553,7 @@
       .slide.hn .glass { transform: translateX(max(0px, calc(44vw - 626px))); }
     }
   </style>
+  <link rel="stylesheet" href="sitewide.css" />
 </head>
 <body>
 
@@ -730,8 +743,8 @@
   <section class="slide os" data-i="4" data-px="14" style="--reno:0" aria-labelledby="osTitle">
     <div class="os-hero" id="osHero">
       <div class="os-stage" id="osStage">
-        <img class="bg os-photo os-before" src="../photos/showcase-light/open-space-before.jpg" srcset="../photos/showcase-light/open-space-before-1000.jpg 1000w, ../photos/showcase-light/open-space-before.jpg 2200w" sizes="100vw" alt="Квартира в предчистовой отделке Open Space: стяжка пола, оштукатуренные стены, окна и настенные конвекторы" draggable="false" />
-        <img class="bg os-photo os-after" src="../photos/showcase-light/open-space-after.jpg" srcset="../photos/showcase-light/open-space-after-1000.jpg 1000w, ../photos/showcase-light/open-space-after.jpg 2400w" sizes="100vw" alt="Та же квартира с готовым ремонтом: светлый интерьер с мебелью, шкафами и тёплым светом" aria-hidden="true" draggable="false" />
+        <img class="bg os-photo os-before" src="../photos/showcase-light/open-space-before-v2.jpg" srcset="../photos/showcase-light/open-space-before-v2-1000.jpg 1000w, ../photos/showcase-light/open-space-before-v2.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="Квартира в предчистовой отделке Open Space: светлые стены, стяжка пола, окна, радиаторы и застеклённый выход на лоджию" draggable="false" />
+        <img class="bg os-photo os-after" src="../photos/showcase-light/open-space-after-v2.jpg" srcset="../photos/showcase-light/open-space-after-v2-1000.jpg 1000w, ../photos/showcase-light/open-space-after-v2.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="Та же квартира с готовым ремонтом: гостиная в тёплых бежевых тонах с зелёным диваном, деревянными панелями, шторами и бра" aria-hidden="true" draggable="false" />
       </div>
       <div class="shade"></div>
       <div class="inner os-inner">
@@ -895,7 +908,7 @@
     </div>
     <div class="f-bottom">
       <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · 8 (909) 409-58-68</span>
-      <span>Не является публичной офертой · Политика обработки персональных данных</span>
+      <span>Не является публичной офертой · <a class="f-policy" href="privacy.html">Политика обработки персональных данных</a></span>
     </div>
   </div>
 </footer>
@@ -923,6 +936,13 @@
         <label for="dwLeadPhone">Телефон</label>
         <input id="dwLeadPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" maxlength="40" autocomplete="tel" inputmode="tel" required aria-required="true">
       </div>
+      <div class="dw-lead__consent">
+        <label class="dw-lead__check" for="dwLeadConsent">
+          <input type="checkbox" id="dwLeadConsent" name="consent" value="yes" autocomplete="off" required aria-required="true" aria-describedby="dwLeadError" />
+          <span class="dw-lead__check-ui" aria-hidden="true"></span>
+          <span class="dw-lead__check-text">Я согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>.</span>
+        </label>
+      </div>
       <div class="dw-lead__hp" aria-hidden="true">
         <label for="dwLeadCompany">Ваш сайт</label>
         <input id="dwLeadCompany" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -938,7 +958,7 @@
       <h3 class="dw-lead__success-title">Спасибо!</h3>
       <p class="dw-lead__success-text">Контакт сохранён.</p>
     </div>
-    <p class="dw-lead__fine">Введённые имя и телефон сохраняются по мере заполнения, чтобы отдел продаж мог связаться с вами. <a href="https://dombaydom.ru/politicainfo" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
+    <p class="dw-lead__fine">Имя и телефон сохраняются по мере заполнения только после согласия на обработку персональных данных — чтобы отдел продаж мог связаться с вами. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
   </section>
 </div>
 
@@ -1276,6 +1296,7 @@
   const form = document.getElementById("dwLeadForm");
   const nameInput = document.getElementById("dwLeadName");
   const phoneInput = document.getElementById("dwLeadPhone");
+  const consentInput = document.getElementById("dwLeadConsent");
   const honey = document.getElementById("dwLeadCompany");
   const errorEl = document.getElementById("dwLeadError");
   const submitBtn = document.getElementById("dwLeadSubmit");
@@ -1325,6 +1346,7 @@
 
   function trimmed() { return { name: nameInput.value.trim(), phone: phoneInput.value.trim() }; }
   function hasValue() { const v = trimmed(); return !!(v.name || v.phone); }
+  function consentGiven() { return !!(consentInput && consentInput.checked); }
   function valueKey() { const v = trimmed(); return v.name + "\u001f" + v.phone; }
 
   function phoneNormalized(raw) {
@@ -1335,7 +1357,7 @@
   }
 
   function saveDraft() {
-    if (!hasValue()) { storeSet(KEY_DRAFT, null); return; }
+    if (!hasValue() || !consentGiven()) { storeSet(KEY_DRAFT, null); return; }
     storeSet(KEY_DRAFT, JSON.stringify({ name: nameInput.value.slice(0, 80), phone: phoneInput.value.slice(0, 40) }));
   }
   try {
@@ -1358,7 +1380,8 @@
       viewport: innerWidth + "x" + innerHeight,
       reason: reason || "input",
       source: "main-lead-tab",
-      notice_shown: true
+      notice_shown: true,
+      consent: consentGiven()
     };
     UTM_KEYS.forEach(function (key) { body[key] = String(utm[key] || "").slice(0, 160); });
     return body;
@@ -1372,7 +1395,7 @@
   function addSnapshotResponse(res, key) { if (res && res.ok && !submitted) lastSentKey = key; }
 
   async function sendSnapshot(reason) {
-    if (submitted || submitting || !hasValue()) return;
+    if (submitted || submitting || !hasValue() || !consentGiven()) return;
     const key = valueKey();
     if (key === lastSentKey) return;
     if (sending) { queued = true; return; }
@@ -1389,7 +1412,7 @@
   }
 
   function scheduleSnapshot(reason) {
-    if (submitted || submitting) return;
+    if (submitted || submitting || !consentGiven()) return;
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(function () { debounceTimer = 0; sendSnapshot(reason); }, DEBOUNCE);
   }
@@ -1397,7 +1420,7 @@
   function flushBeacon(reason) {
     if (submitted || submitting) return;
     clearTimeout(debounceTimer); debounceTimer = 0;
-    if (!hasValue()) return;
+    if (!hasValue() || !consentGiven()) return;
     const key = valueKey();
     if (key === lastSentKey) return;
     const body = JSON.stringify(payload(reason));
@@ -1419,6 +1442,7 @@
     root.classList.add("is-sent");
     setError("");
     phoneInput.removeAttribute("aria-invalid");
+    if (consentInput) consentInput.removeAttribute("aria-invalid");
   }
   if (submitted) showSubmitted();
 
@@ -1435,7 +1459,7 @@
       if (submitted) successEl.focus({ preventScroll: true });
       else nameInput.focus({ preventScroll: true });
     }, 60);
-    if (!submitted && hasValue() && valueKey() !== lastSentKey) sendSnapshot("open");
+    if (!submitted && hasValue() && consentGiven() && valueKey() !== lastSentKey) sendSnapshot("open");
   }
 
   function closeLead(returnFocus) {
@@ -1468,6 +1492,20 @@
     });
   });
 
+  if (consentInput) {
+    consentInput.addEventListener("change", function () {
+      consentInput.removeAttribute("aria-invalid");
+      setError("");
+      if (consentInput.checked) {
+        saveDraft();
+        scheduleSnapshot("consent");
+      } else {
+        storeSet(KEY_DRAFT, null);
+        clearTimeout(debounceTimer); debounceTimer = 0;
+      }
+    });
+  }
+
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (submitting || submitted) return;
@@ -1481,13 +1519,19 @@
       phoneInput.focus({ preventScroll: true });
       return;
     }
+    if (!consentGiven()) {
+      if (consentInput) consentInput.setAttribute("aria-invalid", "true");
+      setError("Отметьте согласие на обработку персональных данных.");
+      if (consentInput) consentInput.focus({ preventScroll: true });
+      return;
+    }
     submitting = true;
     submitBtn.disabled = true;
     submitText.textContent = "Сохраняем…";
     clearTimeout(debounceTimer); debounceTimer = 0;
     if (!startedAt) startedAt = Date.now();
     try {
-      const body = JSON.stringify(Object.assign(payload("submit"), { consent: true }));
+      const body = JSON.stringify(payload("submit"));
       const res = await fetch(API + "/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true });
       let data = null;
       try { data = await res.json(); } catch (err) {}
@@ -1532,5 +1576,6 @@
   updateVisibility();
 })();
 </script>
+<script src="sitewide.js"></script>
 </body>
 </html>

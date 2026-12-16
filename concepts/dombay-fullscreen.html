@@ -357,6 +357,7 @@
       .season-track { translate: 0 var(--sy, 0px); transition: transform .9s cubic-bezier(.65,.05,.25,1); }
     }
   </style>
+  <link rel="stylesheet" href="sitewide.css" />
 </head>
 <body>
 
@@ -676,7 +677,7 @@
     </div>
     <div class="f-bottom">
       <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · 8 (909) 409-58-68</span>
-      <span>Не является публичной офертой · Политика обработки персональных данных</span>
+      <span>Не является публичной офертой · <a class="f-policy" href="privacy.html">Политика обработки персональных данных</a></span>
     </div>
   </div>
 </footer>
@@ -888,5 +889,6 @@
   if (location.search.includes('part=menu')) setTimeout(() => toggleMenu(true), 80);
   if (location.search.includes('part=hover')) document.body.classList.add('force-hover');
 </script>
+<script src="sitewide.js"></script>
 </body>
 </html>

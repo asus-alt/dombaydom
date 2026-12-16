@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Политика обработки персональных данных — Домбайский вальс</title>
+  <meta name="description" content="Порядок обработки и защиты персональных данных пользователей сайта клубного дома «Домбайский вальс», цели сбора информации и права пользователей." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://rdevlp.ru/dombaydom/concepts/privacy.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Политика обработки персональных данных — Домбайский вальс" />
+  <meta property="og:description" content="Порядок обработки и защиты персональных данных пользователей сайта клубного дома «Домбайский вальс»." />
+  <meta property="og:url" content="https://rdevlp.ru/dombaydom/concepts/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+    :root {
+      --cream: #F5EFE4;
+      --cream-2: #EDE5D6;
+      --paper: #FBF8F0;
+      --ink: #1E2438;
+      --ink-soft: #4A4E57;
+      --teal: #2F6364;
+      --teal-deep: #111D1E;
+      --olive: #646049;
+      --mahogany: #60373D;
+      --sand: #E7D3AF;
+      --line: rgba(30, 36, 56, .14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      background: var(--cream); color: var(--ink); line-height: 1.55;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.01em; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .kicker { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; color: var(--olive); }
+    section[id], footer[id] { scroll-margin-top: 106px; }
+
+    /* курсор — как на остальных страницах сайта */
+    .cursor { position: fixed; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.9); pointer-events: none; z-index: 9999;
+      mix-blend-mode: difference; transform: translate(-50%,-50%); transition: width .2s, height .2s, border-width .2s; display: none; will-change: transform; }
+    html.cursor-ready, html.cursor-ready body, html.cursor-ready body * { cursor: none !important; }
+    html.cursor-ready .cursor { display: block; }
+    .cursor.is-link { width: 22px; height: 22px; border-width: 4px; }
+
+    /* шапка */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 34px; gap: 20px; transition: background .35s, color .35s, box-shadow .35s;
+      color: var(--ink); background: rgba(245,239,228,.95); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .menu-btn { display: inline-flex; align-items: center; gap: 11px; background: none; border: none; color: inherit;
+      font: inherit; font-size: 16.8px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; z-index: 80; }
+    .menu-btn .bars { width: 22px; height: 10px; position: relative; display: inline-block; }
+    .menu-btn .bars i { position: absolute; left: 0; height: 1.5px; background: currentColor; transition: all .3s; }
+    .menu-btn .bars i:first-child { top: 0; width: 22px; }
+    .menu-btn .bars i:last-child { top: 8px; width: 14px; }
+    body.menu-open .menu-btn .bars i:first-child { top: 4px; transform: rotate(45deg); }
+    body.menu-open .menu-btn .bars i:last-child { top: 4px; width: 22px; transform: rotate(-45deg); }
+    body.menu-open header { color: var(--ink); background: transparent; box-shadow: none; z-index: 85; backdrop-filter: none; }
+    body.menu-open header .h-right { opacity: 0; pointer-events: none; }
+    body.menu-open header .logo { opacity: 1; }
+    body.menu-open .hover-menu { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    .h-left { display: flex; align-items: center; gap: 18px; }
+    .logo img { height: 76px; width: auto; transition: filter .3s; }
+    .nav-hover { position: relative; display: flex; align-items: center; }
+    .hover-menu {
+      position: absolute; left: 100%; top: 50%; transform: translateY(-50%) translateX(-6px);
+      display: flex; align-items: center; gap: 15px; white-space: nowrap;
+      padding-left: 20px; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .nav-hover:hover .hover-menu, .nav-hover:focus-within .hover-menu {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(-50%) translateX(0);
+    }
+    .hover-menu a { font-size: 17.28px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--ink); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .hover-menu a:hover { color: var(--teal); border-color: var(--teal); }
+    .h-right { display: flex; align-items: center; gap: 16px; }
+    .h-tel { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 24px;
+      font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid transparent; cursor: pointer; transition: all .25s; }
+    .btn-mah { background: var(--mahogany); color: var(--cream); }
+    .btn-mah:hover { background: #4E2C31; }
+    .btn-line { border-color: rgba(30,36,56,.35); color: var(--ink); background: transparent; }
+    .btn-line:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* меню-шторка */
+    .menu { position: fixed; inset: 0; z-index: 70; visibility: hidden; }
+    body.menu-open .menu { visibility: visible; }
+    .menu .veil { position: absolute; inset: 0; background: rgba(9,13,14,.78); opacity: 0; transition: opacity .45s; }
+    body.menu-open .menu .veil { opacity: 1; }
+    .menu .panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(520px, 78vw);
+      background: rgba(245,239,228,.86); backdrop-filter: blur(22px) saturate(1.5);
+      transform: translateX(-102%); transition: transform .55s cubic-bezier(.22,.7,.2,1);
+      padding: 110px 44px 40px; display: flex; flex-direction: column; color: var(--ink);
+      border-right: 1px solid rgba(30,36,56,.1); overflow-y: auto; overscroll-behavior: contain; }
+    body.menu-open .menu .panel { transform: translateX(0); }
+    .menu .panel .cap { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--olive); font-weight: 600; margin-bottom: 26px; }
+    .menu nav { display: flex; flex-direction: column; }
+    .menu nav a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 50px; line-height: 1.14;
+      padding: 9px 0; display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+      border-bottom: 1px solid rgba(30,36,56,.1); transition: color .2s, padding-left .25s; }
+    .menu nav a span { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); font-weight: 500; }
+    .menu nav a:hover, .menu nav a.on { color: var(--teal); padding-left: 10px; }
+    .menu .foot { margin-top: auto; font-size: 12px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 8px; padding-top: 24px; }
+    .menu .foot a { font-weight: 600; color: var(--ink); font-size: 14px; }
+    .menu .preview { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); width: min(520px, 34vw); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .menu .preview.on { opacity: 1; }
+    .menu .preview img { width: 100%; height: 340px; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+    .menu .preview .cap2 { color: var(--cream); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; margin-top: 14px; line-height: 1.1; }
+    .menu .preview .cap2 small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #C9BFAA; margin-top: 8px; }
+
+    /* подвал — как на остальных страницах */
+    footer { background: var(--teal-deep); color: rgba(245,239,228,.66); padding: 44px 0 36px; font-size: 13px; }
+    .f-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid rgba(245,239,228,.12); }
+    .f-top img { height: 63px; }
+    .f-nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+    .f-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; font-size: 13px; line-height: 1.5; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
+    .f-nav a:hover { color: var(--sand); }
+    .f-policy[aria-current="page"] { color: var(--sand); text-decoration-color: currentColor; }
+
+    /* страница политики */
+    .policy-hero { position: relative; padding: 160px 0 72px; overflow: hidden;
+      background: radial-gradient(ellipse 64% 100% at 100% 0%, rgba(231,211,175,.5), rgba(245,239,228,0) 68%),
+                  radial-gradient(ellipse 44% 80% at 0% 100%, rgba(47,99,100,.08), rgba(245,239,228,0) 75%), var(--cream);
+      border-bottom: 1px solid var(--line); }
+    .policy-hero::after { content: ''; position: absolute; right: -130px; top: 100px; width: 430px; height: 430px; border: 1px solid rgba(96,55,61,.11); border-radius: 50%; pointer-events: none; }
+    .wrap { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 0 34px; }
+    .policy-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 46px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .18em; line-height: 1.4; text-transform: uppercase; }
+    .policy-breadcrumb a { transition: color .2s; }
+    .policy-breadcrumb a:hover { color: var(--teal); }
+    .policy-breadcrumb .sep { color: rgba(100,96,73,.42); }
+    .policy-hero-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(270px, .56fr); align-items: end; gap: 60px; }
+    .policy-hero .kicker { margin-bottom: 16px; }
+    .policy-hero h1 { margin: 0 0 26px; max-width: 950px; font-size: clamp(56px, 6.9vw, 104px); font-weight: 500; line-height: .92; letter-spacing: -.028em; text-wrap: balance; }
+    .policy-hero h1 em { color: var(--teal); font-style: italic; }
+    .policy-hero__lead { max-width: 600px; color: var(--ink-soft); font-size: 16.5px; line-height: 1.65; }
+    .policy-meta { padding: 27px 28px 25px; border: 1px solid rgba(96,55,61,.2); border-radius: 22px; background: rgba(251,248,240,.68); box-shadow: 0 20px 55px rgba(30,36,56,.07); }
+    .policy-meta::before { content: ''; display: block; width: 36px; height: 2px; margin-bottom: 19px; background: var(--mahogany); }
+    .policy-meta__label { display: block; margin-bottom: 10px; color: var(--olive); font-size: 9.5px; font-weight: 600; letter-spacing: .19em; line-height: 1.4; text-transform: uppercase; }
+    .policy-meta strong { display: block; margin-bottom: 18px; color: var(--ink); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 31px; font-weight: 500; line-height: 1.04; }
+    .policy-meta__law { display: flex; flex-direction: column; gap: 3px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
+    .policy-meta__law span:first-child { color: var(--ink); font-weight: 600; }
+
+    .policy-body { padding: 58px 0 96px; }
+    .policy-layout { display: grid; grid-template-columns: 238px minmax(0, 1fr); gap: 56px; align-items: start; }
+    .policy-toc { position: sticky; top: 112px; }
+    .policy-toc__title { margin-bottom: 16px; color: var(--olive); font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .policy-toc nav { display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+    .policy-toc a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px; margin-left: -1px; padding: 8px 0 8px 15px; border-left: 2px solid transparent; color: var(--ink-soft); font-size: 12px; line-height: 1.45; transition: color .2s, border-color .2s; }
+    .policy-toc a span { padding-top: 1px; color: var(--olive); font-size: 9px; font-weight: 600; letter-spacing: .1em; }
+    .policy-toc a:hover { color: var(--teal); border-left-color: var(--teal); }
+
+    .policy-doc { min-width: 0; padding: 48px 54px 42px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); box-shadow: 0 28px 80px rgba(30,36,56,.06); }
+    .policy-sec { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 8px; padding: 32px 0 34px; border-top: 1px solid var(--line); }
+    .policy-sec:first-child { padding-top: 0; border-top: 0; }
+    .policy-sec:last-of-type { padding-bottom: 8px; }
+    .policy-sec__num { color: var(--mahogany); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; line-height: 1.28; letter-spacing: .02em; }
+    .policy-sec h2 { margin: 0 0 16px; color: var(--ink); font-size: clamp(28px, 2.5vw, 38px); font-weight: 500; line-height: 1.08; letter-spacing: -.012em; text-wrap: balance; }
+    .policy-sec__body { grid-column: 2; }
+    .policy-doc p { margin: 0 0 12px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.76; }
+    .policy-doc p:last-child { margin-bottom: 0; }
+    .policy-doc strong { color: var(--ink); font-weight: 600; }
+    .policy-doc a.policy-link { color: var(--teal); text-decoration: underline; text-decoration-color: rgba(47,99,100,.45); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .policy-doc a.policy-link:hover { text-decoration-color: currentColor; }
+    .policy-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 14px; padding: 0; list-style: none; }
+    .policy-list li { position: relative; padding-left: 24px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.72; }
+    .policy-list li::before { content: ''; position: absolute; left: 2px; top: .92em; width: 11px; height: 1px; background: var(--mahogany); }
+    .policy-highlight { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; padding: 16px 20px; border: 1px solid rgba(47,99,100,.16); border-radius: 16px; background: rgba(47,99,100,.055); }
+    .policy-highlight span { color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
+    .policy-highlight a { border-bottom: 1px solid rgba(47,99,100,.45); color: var(--teal); font-size: 13px; font-weight: 600; line-height: 1.5; transition: border-color .2s; }
+    .policy-highlight a:hover { border-color: currentColor; }
+    .policy-footnote { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .policy-footnote p { max-width: 450px; margin: 0; color: rgba(74,78,87,.8); font-size: 11.5px; line-height: 1.55; }
+    .policy-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .policy-actions .btn { padding: 10px 19px; font-size: 10px; }
+
+    body.force-hover .hover-menu { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; transform: translateY(-50%) translateX(0) !important; }
+    @media (max-width: 1400px) { .hover-menu { display: none; } }
+    @media (min-width: 1401px) and (max-width: 1819px) {
+      .hover-menu { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 18px; row-gap: 6px; padding-left: 16px; }
+      .hover-menu a { padding: 4px 0; }
+    }
+    @media (max-width: 1080px) {
+      .policy-hero { padding-top: 128px; }
+      .policy-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .policy-meta { max-width: 520px; }
+      .policy-layout { grid-template-columns: 1fr; gap: 28px; }
+      .policy-toc { position: static; }
+      .policy-toc nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border-left: 0; }
+      .policy-toc a { padding: 7px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .policy-toc a:hover { border-left-color: transparent; }
+    }
+    @media (max-width: 1000px) {
+      .menu .preview { display: none !important; }
+      .menu .panel { width: min(92vw, 440px); padding: 96px 20px 34px; }
+      .menu nav a { font-size: clamp(34px, 10.6vw, 41px); gap: 8px; padding: 8px 0; }
+      .menu nav a span { font-size: 13px; }
+      .menu .panel .cap { margin-bottom: 18px; }
+      .h-tel { display: none; }
+    }
+    @media (max-width: 700px) {
+      header { padding: 8px 16px; gap: 10px; }
+      .h-left { gap: 12px; }
+      .h-right .btn { display: none; }
+      .logo img { height: 46px; }
+      .menu-btn { font-size: 14.4px; letter-spacing: .16em; gap: 7px; }
+      .container, .wrap { padding: 0 20px; }
+      .f-top { gap: 20px; padding-bottom: 22px; }
+      .f-top img { height: 48px; }
+      .f-nav { gap: 10px 18px; font-size: 11px; letter-spacing: .08em; }
+      .f-bottom { flex-direction: column; gap: 8px; font-size: 11.5px; }
+      footer { padding: 34px 0 30px; }
+      .policy-hero { padding: 112px 0 46px; }
+      .policy-hero::after { right: -190px; top: 90px; width: 330px; height: 330px; }
+      .policy-breadcrumb { margin-bottom: 30px; gap: 7px; font-size: 8.5px; letter-spacing: .14em; }
+      .policy-hero .kicker { margin-bottom: 13px; font-size: 10px; }
+      .policy-hero h1 { margin-bottom: 20px; font-size: clamp(44px, 12.6vw, 68px); line-height: .94; letter-spacing: -.02em; }
+      .policy-hero__lead { font-size: 14.5px; line-height: 1.6; }
+      .policy-meta { max-width: none; padding: 21px 22px; border-radius: 18px; }
+      .policy-meta strong { margin-bottom: 14px; font-size: 27px; }
+      .policy-body { padding: 34px 0 66px; }
+      .policy-toc__title { margin-bottom: 9px; }
+      .policy-toc nav { grid-template-columns: 1fr; }
+      .policy-toc a { font-size: 12px; padding: 6px 0; }
+      .policy-doc { padding: 29px 20px 25px; border-radius: 20px; }
+      .policy-sec { grid-template-columns: 29px minmax(0, 1fr); column-gap: 4px; padding: 24px 0 26px; }
+      .policy-sec:first-child { padding-top: 0; }
+      .policy-sec__num { font-size: 20px; }
+      .policy-sec h2 { margin-bottom: 13px; font-size: 27px; }
+      .policy-doc p, .policy-list li { font-size: 14px; line-height: 1.7; }
+      .policy-list { gap: 5px; margin: 6px 0 12px; }
+      .policy-list li { padding-left: 20px; }
+      .policy-list li::before { width: 9px; top: .9em; }
+      .policy-highlight { margin-top: 14px; padding: 14px 15px; border-radius: 14px; }
+      .policy-highlight a { font-size: 12px; }
+      .policy-footnote { margin-top: 20px; padding-top: 19px; }
+      .policy-actions .btn { padding: 10px 16px; }
+    }
+    @media (max-width: 380px) {
+      .policy-hero h1 { font-size: 41px; }
+      .policy-doc { padding: 25px 16px 22px; }
+      .policy-sec { grid-template-columns: 26px minmax(0, 1fr); }
+      .policy-sec h2 { font-size: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <link rel="stylesheet" href="sitewide.css" />
+
+</head>
+<body class="subpage policy-page">
+
+<div class="cursor" id="cursor"></div>
+
+<header id="hdr">
+  <div class="h-left">
+    <a href="main-showcase.html" class="logo" aria-label="На главную"><img src="../brand/logo-dark-horiz-trim.png" alt="Домбайский вальс"></a>
+    <div class="nav-hover" id="navHover">
+      <button class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false">
+        <span class="bars"><i></i><i></i></span>
+        <span id="menuLabel">Меню</span>
+      </button>
+      <nav class="hover-menu" id="hoverMenu" aria-label="Разделы">
+        <a href="main-showcase.html#hero">О доме</a>
+        <a href="dombay-fullscreen.html">Курорт Домбай</a>
+        <a href="apartments-test.html">Квартиры</a>
+        <a href="main-showcase.html#final">Коммерция</a>
+        <a href="main-showcase.html#final">Инвестору</a>
+        <a href="brokers.html">Брокерам</a>
+        <a href="media.html">СМИ о нас</a>
+        <a href="main-showcase.html#contacts">Контакты</a>
+      </nav>
+    </div>
+  </div>
+  <div class="h-right">
+    <a class="h-tel" href="tel:+79094095868">8 (909) 409-58-68</a>
+    <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <div class="veil"></div>
+  <div class="panel">
+    <div class="cap">Клубный дом «Домбайский вальс»</div>
+    <nav>
+      <a href="main-showcase.html#hero" data-img="../photos/showcase-light/lobby.jpg" data-cap="О доме" data-sub="Инженерия, безопасность, Open Space">О доме</a>
+      <a href="dombay-fullscreen.html" data-img="../photos/dombay/valley-road.jpg" data-cap="Курорт Домбай" data-sub="Горы, подъёмники, сезоны">Курорт Домбай <span>365</span></a>
+      <a href="apartments-test.html" data-img="../photos/showcase-light/terrace.jpg" data-cap="33 квартиры" data-sub="Цены из прайса 14.12.2026">Квартиры <span>33</span></a>
+      <a href="main-showcase.html#final" data-img="../photos/showcase-light/night-entrance.jpg" data-cap="12 коммерческих помещений" data-sub="от 15,7 м² до 179,4 м²">Коммерция <span>12</span></a>
+      <a href="main-showcase.html#final" data-img="../photos/showcase-light/hero-night-snow.jpg" data-cap="Инвестору" data-sub="Расчёт и условия">Инвестору</a>
+      <a href="brokers.html" data-img="../photos/showcase-light/hero-day-snow.jpg" data-cap="Брокерам" data-sub="Рекламные материалы, сделки, брокер-туры">Брокерам</a>
+      <a href="media.html" data-img="../photos/showcase-light/corridor.jpg" data-cap="СМИ о нас" data-sub="Публикации о проекте">СМИ о нас</a>
+      <a href="main-showcase.html#contacts" data-img="../photos/showcase-light/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
+    </nav>
+    <div class="foot">
+      <a href="tel:+79094095868">8 (909) 409-58-68</a>
+      <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17</span>
+      <span>Дом сдан · ключи после сделки</span>
+    </div>
+  </div>
+  <div class="preview" id="preview">
+    <img src="../photos/showcase-light/lobby.jpg" alt="">
+    <div class="cap2" id="pvCap">О доме<small id="pvSub">Инженерия, безопасность, Open Space</small></div>
+  </div>
+</div>
+
+
+<main class="policy-main" id="main">
+  <section class="policy-hero" aria-labelledby="policyTitle">
+    <div class="wrap">
+      <nav class="policy-breadcrumb" aria-label="Хлебные крошки">
+        <a href="main-showcase.html">Главная</a><span class="sep" aria-hidden="true">/</span><span>Правовая информация</span>
+      </nav>
+      <div class="policy-hero-grid">
+        <div class="policy-hero__copy">
+          <div class="kicker">Правовая информация</div>
+          <h1 id="policyTitle">Политика <em>обработки персональных данных</em></h1>
+          <p class="policy-hero__lead">Порядок обработки и защиты персональных данных пользователей сайта клубного дома «Домбайский вальс»: цели сбора информации, права пользователей и условия обработки.</p>
+        </div>
+        <aside class="policy-meta" aria-label="Оператор персональных данных">
+          <span class="policy-meta__label">Оператор персональных данных</span>
+          <strong>ИП Евдокимов<br>Александр Викторович</strong>
+          <div class="policy-meta__law"><span>27.07.2006 · № 152-ФЗ</span><span>«О персональных данных»</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="policy-body">
+    <div class="wrap policy-layout">
+      <aside class="policy-toc" aria-label="Содержание политики">
+        <div class="policy-toc__title">На этой странице</div>
+        <nav>
+          <a href="#p1"><span>01</span><span>Общие положения</span></a>
+          <a href="#p2"><span>02</span><span>Субъекты и персональные данные</span></a>
+          <a href="#p3"><span>03</span><span>Цели обработки персональных данных</span></a>
+          <a href="#p4"><span>04</span><span>Правовое основание обработки</span></a>
+          <a href="#p5"><span>05</span><span>Порядок обработки персональных данных</span></a>
+          <a href="#p6"><span>06</span><span>Срок обработки и хранения персональных данных</span></a>
+          <a href="#p7"><span>07</span><span>Права пользователя</span></a>
+          <a href="#p8"><span>08</span><span>Заключительные положения</span></a>
+        </nav>
+      </aside>
+
+      <article class="policy-doc" aria-label="Текст политики обработки персональных данных">
+        <section class="policy-sec" id="p1">
+          <div class="policy-sec__num" aria-hidden="true">01</div>
+          <h2>1. Общие положения</h2>
+          <div class="policy-sec__body">
+            <p>Настоящая Политика определяет порядок обработки персональных данных пользователей сайта https://dombaydom.ru.</p>
+            <p>Оператором персональных данных является <strong>ИП Евдокимов Александр Викторович</strong> (далее – Оператор).</p>
+            <p>Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ <strong>«О персональных данных»</strong>.</p>
+            <p>Политика размещается в свободном доступе на сайте https://dombaydom.ru.</p>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p2">
+          <div class="policy-sec__num" aria-hidden="true">02</div>
+          <h2>2. Субъекты и персональные данные</h2>
+          <div class="policy-sec__body">
+            <p>Оператор обрабатывает персональные данные пользователей сайта, которые самостоятельно направляют заявку или обращение через размещенные на сайте формы.</p>
+            <p>Обрабатываются следующие персональные данные:</p>
+            <ul class="policy-list">
+              <li>имя;</li>
+              <li>номер телефона;</li>
+              <li>адрес электронной почты.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p3">
+          <div class="policy-sec__num" aria-hidden="true">03</div>
+          <h2>3. Цели обработки персональных данных</h2>
+          <div class="policy-sec__body">
+            <p>Персональные данные обрабатываются для:</p>
+            <ul class="policy-list">
+              <li>приема и обработки заявок и обращений пользователей сайта;</li>
+              <li>предоставления информации об объектах недвижимости в клубном доме «Домбайский вальс», их характеристиках, стоимости и условиях приобретения;</li>
+              <li>осуществления обратной связи с пользователем по направленной им заявке или обращению.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p4">
+          <div class="policy-sec__num" aria-hidden="true">04</div>
+          <h2>4. Правовое основание обработки</h2>
+          <div class="policy-sec__body">
+            <p>Правовым основанием обработки персональных данных является согласие пользователя на обработку персональных данных.</p>
+            <p>Пользователь предоставляет согласие путем проставления отдельной отметки в соответствующем поле формы на сайте перед ее отправкой.</p>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p5">
+          <div class="policy-sec__num" aria-hidden="true">05</div>
+          <h2>5. Порядок обработки персональных данных</h2>
+          <div class="policy-sec__body">
+            <p>Оператор осуществляет следующие действия с персональными данными: сбор, запись, систематизацию, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение.</p>
+            <p>Обработка персональных данных осуществляется с использованием средств автоматизации и/или без использования таких средств.</p>
+            <p>Оператор принимает необходимые правовые, организационные и технические меры для защиты персональных данных от неправомерного или случайного доступа, уничтожения, изменения, блокирования, предоставления, распространения и иных неправомерных действий.</p>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p6">
+          <div class="policy-sec__num" aria-hidden="true">06</div>
+          <h2>6. Срок обработки и хранения персональных данных</h2>
+          <div class="policy-sec__body">
+            <p>Персональные данные обрабатываются и хранятся до достижения целей обработки либо до отзыва пользователем согласия на обработку персональных данных, если отсутствуют иные предусмотренные законодательством Российской Федерации основания для продолжения обработки.</p>
+            <p>После достижения целей обработки либо при наступлении иных предусмотренных законом оснований обработка прекращается, а персональные данные уничтожаются в порядке и сроки, установленные законодательством Российской Федерации.</p>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p7">
+          <div class="policy-sec__num" aria-hidden="true">07</div>
+          <h2>7. Права пользователя</h2>
+          <div class="policy-sec__body">
+            <p>Пользователь вправе:</p>
+            <ul class="policy-list">
+              <li>получать информацию, касающуюся обработки его персональных данных;</li>
+              <li>требовать уточнения, блокирования или уничтожения персональных данных в случаях, предусмотренных законодательством Российской Федерации;</li>
+              <li>отозвать согласие на обработку персональных данных.</li>
+            </ul>
+            <p>Для реализации своих прав пользователь может направить обращение Оператору по адресу электронной почты:</p>
+            <div class="policy-highlight">
+              <span>Обращение к оператору по вопросам персональных данных</span>
+              <a href="mailto:DombayVals@yandex.ru">DombayVals@yandex.ru</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="policy-sec" id="p8">
+          <div class="policy-sec__num" aria-hidden="true">08</div>
+          <h2>8. Заключительные положения</h2>
+          <div class="policy-sec__body">
+            <p>Оператор вправе вносить изменения в настоящую Политику в случае изменения законодательства Российской Федерации или порядка обработки персональных данных.</p>
+            <p>Актуальная редакция Политики постоянно доступна на сайте https://dombaydom.ru.</p>
+          </div>
+        </section>
+
+        <div class="policy-footnote">
+          <p>Актуальная редакция Политики опубликована на этой странице в открытом доступе.</p>
+          <div class="policy-actions">
+            <a class="btn btn-line" href="apartments-test.html">Выбрать квартиру</a>
+            <a class="btn btn-mah" href="main-showcase.html">На главную</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+
+<footer id="footer">
+  <div class="container">
+    <div class="f-top">
+      <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
+      <div class="f-nav"><a href="main-showcase.html#hero">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="apartments-test.html">Квартиры</a><a href="main-showcase.html#final">Коммерция</a><a href="main-showcase.html#final">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="main-showcase.html#contacts">Контакты</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · 8 (909) 409-58-68</span>
+      <span>Не является публичной офертой · <a class="f-policy" href="privacy.html" aria-current="page">Политика обработки персональных данных</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- курсор: без сглаживания, сразу в точке указателя ----------
+  const cur = document.getElementById('cursor');
+  if (cur && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('cursor-ready');
+    const placeCursor = e => {
+      if (e.pointerType === 'touch') return;
+      cur.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)';
+    };
+    cur.style.transform = 'translate3d(' + innerWidth / 2 + 'px,' + innerHeight / 2 + 'px,0) translate(-50%,-50%)';
+    addEventListener('pointermove', placeCursor, { passive: true });
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('is-link'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('is-link'));
+    });
+  }
+
+  // ---------- меню-шторка ----------
+  const menu = document.getElementById('menu');
+  const menuBtn = document.getElementById('menuBtn');
+  const label = document.getElementById('menuLabel');
+  const preview = document.getElementById('preview');
+  const pvCap = document.getElementById('pvCap'), pvSub = document.getElementById('pvSub');
+  let open = false;
+  function toggleMenu(force) {
+    open = force !== undefined ? force : !open;
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Закрыть' : 'Меню';
+    if (open) {
+      const a = menu.querySelector('nav a[aria-current="page"]') || menu.querySelector('nav a[data-img]');
+      if (a) {
+        preview.classList.add('on');
+        pvCap.firstChild.textContent = a.dataset.cap;
+        pvSub.textContent = a.dataset.sub;
+        preview.querySelector('img').src = a.dataset.img;
+      }
+    } else preview.classList.remove('on');
+  }
+  menuBtn.addEventListener('click', () => toggleMenu());
+  menu.querySelector('.veil').addEventListener('click', () => toggleMenu(false));
+  menu.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('mouseenter', () => {
+      if (!a.dataset.img) return;
+      preview.querySelector('img').src = a.dataset.img;
+      pvCap.firstChild.textContent = a.dataset.cap;
+      pvSub.textContent = a.dataset.sub;
+    });
+    a.addEventListener('click', () => setTimeout(() => toggleMenu(false), 60));
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+  if (location.search.includes('part=menu')) setTimeout(() => toggleMenu(true), 80);
+</script>
+<script src="sitewide.js"></script>
+</body>
+</html>
