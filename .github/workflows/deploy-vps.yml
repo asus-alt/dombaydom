@@ -84,6 +84,7 @@ jobs:
             grep -q "open-space-before-v2.jpg" /srv/dombay/concepts/main-showcase.html
             grep -q "open-space-after-v2.jpg" /srv/dombay/concepts/main-showcase.html
             ! grep -q "open-space-after.jpg" /srv/dombay/concepts/main-showcase.html
+            ! grep -q "Системы, которые начинают работать раньше" /srv/dombay/concepts/main-showcase.html
             grep -q "dwLeadConsent" /srv/dombay/concepts/main-showcase.html
             grep -q "privacy.html" /srv/dombay/concepts/main-showcase.html
             grep -q "sitewide.js" /srv/dombay/concepts/main-showcase.html
@@ -166,6 +167,7 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/privacy.html | grep -q "Политика обработки персональных данных" && echo LIVE_POLICY_PAGE_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/privacy.html | grep -q "ИП Евдокимов Александр Викторович" && echo LIVE_POLICY_OPERATOR_OK
           ! curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "politicainfo" && echo LIVE_NO_OLD_POLICY_LINK_OK
+          ! curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Системы, которые начинают работать раньше" && echo LIVE_SECURITY_LEAD_REMOVED_OK
           for p in main-showcase apartments-test dombay-fullscreen brokers media; do curl -fsS https://rdevlp.ru/dombaydom/concepts/$p.html | grep -q "sitewide.js" || { echo "LIVE_NO_UP_CONTROL:$p"; exit 1; }; done; echo LIVE_SITEWIDE_PAGES_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "f-policy" && echo LIVE_APARTMENT_POLICY_LINK_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Что уже есть" && echo LIVE_OPEN_SPACE_INFO_OK
