@@ -514,6 +514,7 @@
       .slide.os { padding-top: 62px; min-height: 0; }
       .slide.os .os-hero { display: block; height: auto; min-height: 0; overflow: visible; }
       .slide.os .os-stage { position: relative; inset: auto; width: calc(100% - 32px); height: auto; aspect-ratio: 16 / 9; margin: 0 16px; overflow: hidden; border-radius: 18px; background: var(--cream-2); box-shadow: 0 18px 40px rgba(22,34,42,.16); }
+      .slide.os .os-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
       .slide.os .os-stage .bg { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; border-radius: 0; object-fit: cover; object-position: center; transform: none !important; transition: opacity .18s linear; box-shadow: none; }
       .slide.os .os-hero .shade { display: none; }
       .slide.os .os-inner { padding: 20px 20px 14px; }
@@ -756,7 +757,7 @@
           </div>
         </div>
       </div>
-      <div class="dn-switch os-switch" id="osSwitch" role="group" aria-label="Без ремонта или с ремонтом — двигайте мышью влево и вправо">
+      <div class="dn-switch os-switch" id="osSwitch" role="group" aria-label="Без ремонта или с ремонтом — двигайте мышью или свайпайте влево и вправо">
         <span>Вид квартиры</span>
         <button type="button" data-reno="0" class="on" aria-pressed="true">Без ремонта</button>
         <button type="button" data-reno="1" aria-pressed="false">С ремонтом</button>
@@ -1183,6 +1184,29 @@
       pinX = e.detail === 0 ? -1e9 : e.clientX;
       mark();
     }));
+    // Телефон: горизонтальный свайп по фото переключает виды, как карусель вверху.
+    const stage = document.getElementById('osStage');
+    const phone = matchMedia('(max-width: 700px)');
+    const osSwipe = { id: null, x: 0, y: 0 };
+    if (stage) {
+      stage.addEventListener('pointerdown', e => {
+        if (!phone.matches || !e.isPrimary) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button, a')) return;
+        osSwipe.id = e.pointerId; osSwipe.x = e.clientX; osSwipe.y = e.clientY;
+        try { stage.setPointerCapture(osSwipe.id); } catch (err) {}
+      });
+      stage.addEventListener('pointerup', e => {
+        if (e.pointerId !== osSwipe.id) return;
+        const dx = e.clientX - osSwipe.x, dy = e.clientY - osSwipe.y;
+        osSwipe.id = null;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          target = ((target >= .5 ? 1 : 0) + (dx < 0 ? 1 : -1) + 2) % 2;
+          mark();
+        }
+      });
+      stage.addEventListener('pointercancel', e => { if (e.pointerId === osSwipe.id) osSwipe.id = null; });
+    }
     if (fine) addEventListener('mousemove', (e) => {
       if (pinned) {
         if (Math.abs(e.clientX - pinX) < 50) return;
