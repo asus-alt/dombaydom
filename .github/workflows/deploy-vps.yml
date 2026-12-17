@@ -82,6 +82,8 @@ jobs:
             test -f /srv/dombay/concepts/sitewide.js
             grep -q "osSwitch" /srv/dombay/concepts/main-showcase.html
             grep -q "osSwipe" /srv/dombay/concepts/main-showcase.html
+            grep -q "osPrev" /srv/dombay/concepts/main-showcase.html
+            grep -q "osNext" /srv/dombay/concepts/main-showcase.html
             grep -q "open-space-before-v2.jpg" /srv/dombay/concepts/main-showcase.html
             grep -q "open-space-after-v3.jpg" /srv/dombay/concepts/main-showcase.html
             ! grep -q "open-space-after-v2.jpg" /srv/dombay/concepts/main-showcase.html
@@ -167,6 +169,7 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/api/lead/health | grep -q dombay-leads && echo LIVE_LEAD_API_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "osSwitch" && echo LIVE_OPEN_SPACE_SWITCH_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "osSwipe" && echo LIVE_OPEN_SPACE_SWIPE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "osPrev" && echo LIVE_OPEN_SPACE_ARROWS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-after-v3.jpg" && echo LIVE_OPEN_SPACE_PHOTO_OK
           ! curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-after-v2.jpg" && echo LIVE_NO_OLD_OPEN_SPACE_PHOTO_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "open-space-before-v2.jpg" && echo LIVE_OPEN_SPACE_BEFORE_PHOTO_OK
