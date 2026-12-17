@@ -1107,3 +1107,70 @@ body.aptdetail { background: var(--cream); }
 @media (max-width: 700px) {
   .aptdetail-crumb-path { gap: 5px; font-size: 7.5px; letter-spacing: .08em; }
 }
+
+/* =====================================================================
+   Двухкомнатные квартиры: блок «2 → 3 комнаты»
+   ===================================================================== */
+.aptdetail .apt-plan { padding: 0 0 76px; }
+.apt-plan__inner { max-width: 1320px; margin: 0 auto; padding: 0 34px; }
+.apt-plan__card { position: relative; isolation: isolate; overflow: hidden; padding: 54px 56px 48px; border-radius: 28px; color: var(--cream); background: radial-gradient(ellipse 68% 85% at 100% 0%, rgba(231,211,175,.18), rgba(231,211,175,0) 62%), linear-gradient(135deg, #102425 0%, #173334 56%, #214747 100%); box-shadow: inset 0 0 0 1px rgba(231,211,175,.18), 0 26px 60px rgba(20,38,38,.12); }
+.apt-plan__card::after { content: '2 → 3'; position: absolute; z-index: -1; top: 22px; right: 38px; color: rgba(231,211,175,.065); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(110px, 15vw, 220px); font-weight: 500; line-height: .8; letter-spacing: -.04em; white-space: nowrap; pointer-events: none; }
+.apt-plan__head { max-width: 1010px; }
+.apt-plan .kicker { margin-bottom: 16px; color: var(--sand); text-shadow: none; }
+.apt-plan h2 { margin: 0 0 18px; color: #f8f1e5; font-size: clamp(38px, 4vw, 58px); font-weight: 500; line-height: 1.04; letter-spacing: -.014em; text-wrap: balance; }
+.apt-plan h2 em { color: var(--sand); font-style: italic; }
+.apt-plan__head > p { max-width: 770px; margin: 0; color: rgba(245,239,228,.8); font-size: 15.5px; line-height: 1.62; }
+.apt-plan__group { margin-top: 36px; }
+.apt-plan__group > h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; color: var(--sand); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .2em; line-height: 1.3; text-transform: uppercase; }
+.apt-plan__group > h3::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(231,211,175,.38), rgba(231,211,175,0)); }
+.apt-plan__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.apt-plan__option { min-width: 0; padding: 24px 28px 25px; border: 1px solid rgba(231,211,175,.23); border-radius: 18px; background: rgba(250,243,230,.065); }
+.apt-plan__num { display: block; margin-bottom: 12px; color: var(--sand); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: .06em; }
+.apt-plan__option h4 { margin: 0 0 10px; color: #fff7ea; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 31px; font-weight: 500; line-height: 1.04; letter-spacing: -.01em; }
+.apt-plan__option p { margin: 0; color: rgba(245,239,228,.78); font-size: 14px; line-height: 1.6; }
+.apt-plan__benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.apt-plan__benefits li { position: relative; min-width: 0; padding: 17px 0 0; border-top: 1px solid rgba(231,211,175,.22); color: rgba(245,239,228,.76); font-size: 13px; line-height: 1.58; }
+.apt-plan__benefits li::before { content: ''; position: absolute; left: 0; top: -1px; width: 40px; height: 1px; background: var(--sand); }
+.apt-plan__benefits strong { display: block; margin-bottom: 6px; color: #fff7ea; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1.05; letter-spacing: -.005em; }
+.apt-plan__foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 38px; padding-top: 27px; border-top: 1px solid rgba(231,211,175,.24); }
+.apt-plan__foot p { max-width: 650px; margin: 0; color: rgba(245,239,228,.82); font-size: 14px; line-height: 1.6; }
+.apt-plan__foot p strong { color: #fff7ea; font-weight: 600; }
+.apt-plan__actions { display: flex; flex: none; flex-wrap: wrap; gap: 10px; }
+.apt-plan__btn { border-color: rgba(245,239,228,.45); color: #fff7ea; background: transparent; white-space: nowrap; }
+.apt-plan__btn:hover { border-color: rgba(245,239,228,.75); background: rgba(245,239,228,.1); }
+.apt-plan__btn--solid { border-color: var(--sand); background: var(--sand); color: var(--teal-deep); }
+.apt-plan__btn--solid:hover { border-color: #f0ddba; background: #f0ddba; color: var(--teal-deep); }
+@media (max-width: 1100px) {
+  .apt-plan__card { padding: 44px 42px 40px; }
+  .apt-plan__benefits { gap: 0 22px; }
+}
+@media (max-width: 900px) {
+  .apt-plan__benefits { grid-template-columns: 1fr; gap: 15px; }
+  .apt-plan__foot { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (max-width: 700px) {
+  .aptdetail .apt-plan { padding: 0 0 48px; }
+  .apt-plan__inner { padding: 0 20px; }
+  .apt-plan__card { padding: 30px 22px 26px; border-radius: 20px; }
+  .apt-plan__card::after { display: none; }
+  .apt-plan .kicker { margin-bottom: 12px; font-size: 9px; letter-spacing: .16em; }
+  .apt-plan h2 { margin-bottom: 14px; font-size: clamp(32px, 8.8vw, 42px); line-height: 1.05; }
+  .apt-plan__head > p { font-size: 14px; line-height: 1.6; }
+  .apt-plan__group { margin-top: 28px; }
+  .apt-plan__group > h3 { gap: 9px; margin-bottom: 14px; font-size: 9px; }
+  .apt-plan__options { grid-template-columns: 1fr; gap: 10px; }
+  .apt-plan__option { padding: 20px 20px 21px; border-radius: 15px; }
+  .apt-plan__num { margin-bottom: 8px; font-size: 13px; }
+  .apt-plan__option h4 { margin-bottom: 8px; font-size: 28px; }
+  .apt-plan__option p { font-size: 13px; line-height: 1.55; }
+  .apt-plan__benefits { gap: 15px; }
+  .apt-plan__benefits li { padding-top: 15px; font-size: 13px; line-height: 1.55; }
+  .apt-plan__benefits strong { margin-bottom: 4px; font-size: 23px; }
+  .apt-plan__foot { margin-top: 28px; padding-top: 22px; gap: 18px; }
+  .apt-plan__foot p { font-size: 13px; line-height: 1.58; }
+  .apt-plan__actions { width: 100%; flex-direction: column; gap: 8px; }
+  .apt-plan__btn { width: 100%; flex: none; justify-content: center; padding: 12px 15px; font-size: 9px; letter-spacing: .1em; }
+}
+@media (max-width: 380px) {
+  .apt-plan__card { padding: 26px 17px 23px; }
+}
