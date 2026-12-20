@@ -552,11 +552,13 @@ body.modal-open { overflow: hidden; }
 .plan-stage { position: relative; overflow: hidden; aspect-ratio: 1680 / 1187; border: 1px solid rgba(30,36,56,.1); border-radius: 14px; background: #fff; }
 .plan-stage > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 .plan-hotspots { position: absolute; inset: 0; }
-.pin { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; transition: background .18s, border-color .18s; }
-.pin:hover { border-color: rgba(96,55,61,.5); background: rgba(96,55,61,.08); }
-.pin.is-active { border-color: var(--mahogany); background: rgba(96,55,61,.13); box-shadow: 0 0 0 1px rgba(96,55,61,.18) inset; }
+.plan-shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.apt-shape { fill: transparent; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; transition: fill .18s, stroke .18s; }
+.pin { position: absolute; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; pointer-events: none; }
+.apt-shape:hover { fill: rgba(96,55,61,.08); stroke: rgba(96,55,61,.5); }
+.apt-shape.is-active { fill: rgba(96,55,61,.13); stroke: var(--mahogany); }
 .pin-num { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border: 1px solid rgba(30,36,56,.25); border-radius: 999px; background: rgba(251,248,240,.96); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1; box-shadow: 0 4px 13px rgba(17,29,30,.14); transition: transform .18s, background .18s, color .18s; }
-.pin:hover .pin-num { background: var(--cream-2); }
+.pin.is-hover .pin-num { background: var(--cream-2); }
 .pin.is-active .pin-num { border-color: var(--mahogany); background: var(--mahogany); color: var(--cream); transform: scale(1.06); }
 .pin-dot { position: absolute; top: 5px; right: 5px; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 2px var(--paper); }
 .plan-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
@@ -655,7 +657,9 @@ body.modal-open { overflow: hidden; }
 .media-caption b { color: var(--ink); font-weight: 600; }
 .bti-wrap { position: relative; overflow: hidden; aspect-ratio: 1680 / 1187; background: #fff; }
 .bti-wrap > img { display: block; width: 100%; height: 100%; object-fit: fill; }
-.bti-highlight { position: absolute; border: 3px solid var(--mahogany); border-radius: 7px; background: rgba(96,55,61,.14); box-shadow: 0 0 0 1px rgba(255,255,255,.65) inset; pointer-events: none; }
+.bti-highlight { position: absolute; inset: 0; pointer-events: none; }
+.bti-highlight svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bti-highlight path { fill: rgba(96,55,61,.14); stroke: var(--mahogany); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .dlg-info { padding: 20px 20px 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
 .dlg-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
 .dlg-badge { display: inline-block; padding: 5px 9px 4px; border: 1px solid rgba(47,99,100,.25); border-radius: 999px; background: rgba(47,99,100,.08); color: var(--teal); font-size: 8.5px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
@@ -758,7 +762,7 @@ body.modal-open { overflow: hidden; }
   .plan-floor-name { font-size: 29px; }
   .plan-count { padding: 6px 9px; font-size: 8.5px; }
   .plan-stage { border-radius: 10px; }
-  .pin { border-radius: 6px; }
+  .pin { width: 34px; height: 34px; }
   .pin-num { min-width: 27px; height: 27px; padding: 0 4px; font-size: 12px; }
   .pin-dot { top: 3px; right: 3px; width: 7px; height: 7px; }
   .plan-hint { font-size: 10.5px; gap: 6px; }
@@ -892,7 +896,7 @@ body.modal-open { overflow: hidden; }
 .bti-canvas { position: absolute; top: 0; left: 0; width: 100%; z-index: 1; transition: width .34s cubic-bezier(.22,.7,.2,1), left .34s cubic-bezier(.22,.7,.2,1), top .34s cubic-bezier(.22,.7,.2,1); will-change: width, left, top; }
 .bti-canvas > img { display: block; width: 100%; height: auto; }
 .bti-canvas .bti-highlight { z-index: 2; }
-.bti-wrap.is-zoomed .bti-highlight { border-width: 4px; background: rgba(96,55,61,.09); box-shadow: 0 0 0 1px rgba(255,255,255,.8) inset, 0 12px 32px rgba(96,55,61,.14); }
+.bti-wrap.is-zoomed .bti-highlight path { fill: rgba(96,55,61,.09); stroke-width: 4px; }
 .bti-state { position: absolute; z-index: 7; top: 13px; left: 13px; padding: 6px 10px 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(251,248,240,.92); color: var(--olive); font-size: 8.5px; font-weight: 600; letter-spacing: .11em; line-height: 1.25; text-transform: uppercase; pointer-events: none; transition: color .25s, border-color .25s; }
 .bti-wrap.is-zoomed .bti-state { border-color: rgba(47,99,100,.36); color: var(--teal); }
 
@@ -1105,12 +1109,12 @@ body.modal-open { overflow: hidden; }
 
       <aside class="floor-side" aria-label="Квартиры выбранного этажа">
         <div class="selected-card" id="selectedCard" aria-live="polite">
-          <div class="selected-top"><span class="kicker">Выбранная квартира</span><span class="apartment-number" id="selNumber">№16</span></div>
+          <div class="selected-top"><span class="kicker">Выбранная квартира</span><span class="apartment-number" id="selNumber">№15</span></div>
           <div class="selected-floor"><span id="selFloor">Четвёртый этаж</span> <span class="lot-flag" id="selVisualBadge">визуализация</span> <span class="lot-status" id="selStatus">Свободно</span></div>
           <div class="selected-price" id="selPrice">36 099 000 ₽</div>
           <div class="selected-specs" id="selSpecs"></div>
           <div class="selected-actions">
-            <a class="btn btn-mah" id="selOpen" href="../kvartira/16/">Открыть карточку квартиры</a>
+            <a class="btn btn-mah" id="selOpen" href="../kvartira/15/">Открыть карточку квартиры</a>
             <a class="btn btn-line" id="selCall" href="tel:+79094095868">Позвонить</a>
           </div>
           <p class="selected-note">Цена из прайса от 14.12.2026. Не является публичной офертой.</p>
@@ -1121,7 +1125,7 @@ body.modal-open { overflow: hidden; }
         </div>
       </aside>
     </div>
-    <p class="apt-data-note">Цены и площади — из прайса от 14.12.2026. В плане и списке указаны номера заказчика; номер БТИ — в карточке квартиры. Терраса и балкон объединены в графе «Терраса / балкон». Статусы лотов в прототипе — демонстрационные: №28 — шоурум с ремонтом, №27 — бронь, остальные — свободно.</p>
+    <p class="apt-data-note">Цены и площади — из прайса от 14.12.2026. Нумерация квартир — по БТИ, совпадает с планами PDF и каталогом. Терраса и балкон объединены в графе «Терраса / балкон». Статусы лотов в прототипе — демонстрационные: №27 — шоурум с ремонтом, №26 — бронь, остальные — свободно.</p>
   </div>
 </section>
 
@@ -1132,10 +1136,10 @@ body.modal-open { overflow: hidden; }
         <div class="kicker">02 · Визуализации</div>
         <h2 id="visTitle">Как может выглядеть <em>ваша квартира</em></h2>
       </div>
-      <p><strong id="visCountText">4 визуализации</strong> — для разных квартир. Потяните шторку, чтобы сравнить исходный вид в отделке Open Space с готовым интерьером. Коллекция будет пополняться.</p>
+      <p><strong id="visCountText">5 визуализаций</strong> — для разных квартир. Потяните шторку, чтобы сравнить исходный вид в отделке Open Space с готовым интерьером. Коллекция будет пополняться.</p>
     </div>
     <div class="vis-grid" id="visCards"></div>
-    <p class="vis-note">Визуализации показывают возможный дизайн-проект и не входят в стоимость квартиры. Сейчас в подборке четыре квартиры: №32 на 7 этаже, №16, №18 и №19 на 4 этаже. Остальные визуализации добавим по мере готовности.</p>
+    <p class="vis-note">Визуализации показывают возможный дизайн-проект и не входят в стоимость квартиры. Сейчас в подборке пять квартир: №31 на 7 этаже, №24 на 6 этаже, №15, №17 и №18 на 4 этаже. Остальные визуализации добавим по мере готовности.</p>
   </div>
 </section>
 
@@ -1151,39 +1155,39 @@ body.modal-open { overflow: hidden; }
       <p>У каждой квартиры теперь своя страница: планировка, 3D-план, план БТИ, состав отделки и расчёт стоимости с ремонтом.</p>
     </div>
     <nav class="apt-index-grid" aria-label="Все квартиры дома">
-      <a class="apt-index-card" href="../kvartira/2/"><span class="apt-index-n">№2</span><span class="apt-index-body"><span class="apt-index-meta">32 м² · цокольный этаж</span><span class="apt-index-price">8 000 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/3/"><span class="apt-index-n">№3</span><span class="apt-index-body"><span class="apt-index-meta">88,7 м² · 1 этаж</span><span class="apt-index-price">27 985 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/4/"><span class="apt-index-n">№4</span><span class="apt-index-body"><span class="apt-index-meta">50,2 м² · 1 этаж</span><span class="apt-index-price">15 442 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/5/"><span class="apt-index-n">№5</span><span class="apt-index-body"><span class="apt-index-meta">76 м² · 2 этаж</span><span class="apt-index-price">28 205 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/6/"><span class="apt-index-n">№6</span><span class="apt-index-body"><span class="apt-index-meta">76,5 м² · 2 этаж</span><span class="apt-index-price">60 039 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/7/"><span class="apt-index-n">№7</span><span class="apt-index-body"><span class="apt-index-meta">38,1 м² · 2 этаж</span><span class="apt-index-price">24 792 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/8/"><span class="apt-index-n">№8</span><span class="apt-index-body"><span class="apt-index-meta">77,4 м² · 2 этаж</span><span class="apt-index-price">50 490 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/9/"><span class="apt-index-n">№9</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 2 этаж</span><span class="apt-index-price">28 350 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/10/"><span class="apt-index-n">№10</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 3 этаж</span><span class="apt-index-price">32 114 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/11/"><span class="apt-index-n">№11</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 3 этаж</span><span class="apt-index-price">32 088 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/12/"><span class="apt-index-n">№12</span><span class="apt-index-body"><span class="apt-index-meta">37,9 м² · 3 этаж</span><span class="apt-index-price">15 640 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/13/"><span class="apt-index-n">№13</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 3 этаж</span><span class="apt-index-price">31 892 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/14/"><span class="apt-index-n">№14</span><span class="apt-index-body"><span class="apt-index-meta">76,1 м² · 3 этаж</span><span class="apt-index-price">32 274 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/15/"><span class="apt-index-n">№15</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 4 этаж</span><span class="apt-index-price">36 128 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/16/"><span class="apt-index-n">№16</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 4 этаж</span><span class="apt-index-price">36 099 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/17/"><span class="apt-index-n">№17</span><span class="apt-index-body"><span class="apt-index-meta">37,1 м² · 4 этаж</span><span class="apt-index-price">17 235 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/18/"><span class="apt-index-n">№18</span><span class="apt-index-body"><span class="apt-index-meta">75,4 м² · 4 этаж</span><span class="apt-index-price">35 653 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/19/"><span class="apt-index-n">№19</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 4 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/20/"><span class="apt-index-n">№20</span><span class="apt-index-body"><span class="apt-index-meta">75,5 м² · 5 этаж</span><span class="apt-index-price">36 000 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/21/"><span class="apt-index-n">№21</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">35 829 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/22/"><span class="apt-index-n">№22</span><span class="apt-index-body"><span class="apt-index-meta">36,9 м² · 5 этаж</span><span class="apt-index-price">17 145 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/23/"><span class="apt-index-n">№23</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/24/"><span class="apt-index-n">№24</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 5 этаж</span><span class="apt-index-price">36 218 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/25/"><span class="apt-index-n">№25</span><span class="apt-index-body"><span class="apt-index-meta">73,1 м² · 6 этаж</span><span class="apt-index-price">36 550 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/26/"><span class="apt-index-n">№26</span><span class="apt-index-body"><span class="apt-index-meta">75,1 м² · 6 этаж</span><span class="apt-index-price">37 550 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/27/"><span class="apt-index-n">№27</span><span class="apt-index-body"><span class="apt-index-meta">32,3 м² · 6 этаж</span><span class="apt-index-price">14 535 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/28/"><span class="apt-index-n">№28</span><span class="apt-index-body"><span class="apt-index-meta">74,5 м² · 6 этаж</span><span class="apt-index-price">40 975 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/29/"><span class="apt-index-n">№29</span><span class="apt-index-body"><span class="apt-index-meta">73,8 м² · 6 этаж</span><span class="apt-index-price">40 590 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/30/"><span class="apt-index-n">№30</span><span class="apt-index-body"><span class="apt-index-meta">39,7 м² · 7 этаж</span><span class="apt-index-price">16 730 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/31/"><span class="apt-index-n">№31</span><span class="apt-index-body"><span class="apt-index-meta">41 м² · 7 этаж</span><span class="apt-index-price">17 115 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/32/"><span class="apt-index-n">№32</span><span class="apt-index-body"><span class="apt-index-meta">35 м² · 7 этаж</span><span class="apt-index-price">10 500 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/33/"><span class="apt-index-n">№33</span><span class="apt-index-body"><span class="apt-index-meta">39,1 м² · 7 этаж</span><span class="apt-index-price">14 160 000 ₽</span></span></a>
-      <a class="apt-index-card" href="../kvartira/34/"><span class="apt-index-n">№34</span><span class="apt-index-body"><span class="apt-index-meta">38,8 м² · 7 этаж</span><span class="apt-index-price">18 580 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/1/"><span class="apt-index-n">№1</span><span class="apt-index-body"><span class="apt-index-meta">32 м² · цокольный этаж</span><span class="apt-index-price">8 000 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/2/"><span class="apt-index-n">№2</span><span class="apt-index-body"><span class="apt-index-meta">88,7 м² · 1 этаж</span><span class="apt-index-price">27 985 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/3/"><span class="apt-index-n">№3</span><span class="apt-index-body"><span class="apt-index-meta">50,2 м² · 1 этаж</span><span class="apt-index-price">15 442 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/4/"><span class="apt-index-n">№4</span><span class="apt-index-body"><span class="apt-index-meta">76 м² · 2 этаж</span><span class="apt-index-price">28 205 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/5/"><span class="apt-index-n">№5</span><span class="apt-index-body"><span class="apt-index-meta">76,5 м² · 2 этаж</span><span class="apt-index-price">60 039 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/6/"><span class="apt-index-n">№6</span><span class="apt-index-body"><span class="apt-index-meta">38,1 м² · 2 этаж</span><span class="apt-index-price">24 792 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/7/"><span class="apt-index-n">№7</span><span class="apt-index-body"><span class="apt-index-meta">77,4 м² · 2 этаж</span><span class="apt-index-price">50 490 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/8/"><span class="apt-index-n">№8</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 2 этаж</span><span class="apt-index-price">28 350 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/9/"><span class="apt-index-n">№9</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 3 этаж</span><span class="apt-index-price">32 114 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/10/"><span class="apt-index-n">№10</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 3 этаж</span><span class="apt-index-price">32 088 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/11/"><span class="apt-index-n">№11</span><span class="apt-index-body"><span class="apt-index-meta">37,9 м² · 3 этаж</span><span class="apt-index-price">15 640 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/12/"><span class="apt-index-n">№12</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 3 этаж</span><span class="apt-index-price">31 892 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/13/"><span class="apt-index-n">№13</span><span class="apt-index-body"><span class="apt-index-meta">76,1 м² · 3 этаж</span><span class="apt-index-price">32 274 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/14/"><span class="apt-index-n">№14</span><span class="apt-index-body"><span class="apt-index-meta">75,7 м² · 4 этаж</span><span class="apt-index-price">36 128 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/15/"><span class="apt-index-n">№15</span><span class="apt-index-body"><span class="apt-index-meta">76,4 м² · 4 этаж</span><span class="apt-index-price">36 099 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/16/"><span class="apt-index-n">№16</span><span class="apt-index-body"><span class="apt-index-meta">37,1 м² · 4 этаж</span><span class="apt-index-price">17 235 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/17/"><span class="apt-index-n">№17</span><span class="apt-index-body"><span class="apt-index-meta">75,4 м² · 4 этаж</span><span class="apt-index-price">35 653 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/18/"><span class="apt-index-n">№18</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 4 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/19/"><span class="apt-index-n">№19</span><span class="apt-index-body"><span class="apt-index-meta">75,5 м² · 5 этаж</span><span class="apt-index-price">36 000 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/20/"><span class="apt-index-n">№20</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">35 829 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/21/"><span class="apt-index-n">№21</span><span class="apt-index-body"><span class="apt-index-meta">36,9 м² · 5 этаж</span><span class="apt-index-price">17 145 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/22/"><span class="apt-index-n">№22</span><span class="apt-index-body"><span class="apt-index-meta">75,8 м² · 5 этаж</span><span class="apt-index-price">36 173 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/23/"><span class="apt-index-n">№23</span><span class="apt-index-body"><span class="apt-index-meta">75,9 м² · 5 этаж</span><span class="apt-index-price">36 218 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/24/"><span class="apt-index-n">№24</span><span class="apt-index-body"><span class="apt-index-meta">73,1 м² · 6 этаж</span><span class="apt-index-price">36 550 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/25/"><span class="apt-index-n">№25</span><span class="apt-index-body"><span class="apt-index-meta">75,1 м² · 6 этаж</span><span class="apt-index-price">37 550 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/26/"><span class="apt-index-n">№26</span><span class="apt-index-body"><span class="apt-index-meta">32,3 м² · 6 этаж</span><span class="apt-index-price">14 535 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/27/"><span class="apt-index-n">№27</span><span class="apt-index-body"><span class="apt-index-meta">74,5 м² · 6 этаж</span><span class="apt-index-price">40 975 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/28/"><span class="apt-index-n">№28</span><span class="apt-index-body"><span class="apt-index-meta">73,8 м² · 6 этаж</span><span class="apt-index-price">40 590 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/29/"><span class="apt-index-n">№29</span><span class="apt-index-body"><span class="apt-index-meta">39,7 м² · 7 этаж</span><span class="apt-index-price">16 730 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/30/"><span class="apt-index-n">№30</span><span class="apt-index-body"><span class="apt-index-meta">41 м² · 7 этаж</span><span class="apt-index-price">17 115 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/31/"><span class="apt-index-n">№31</span><span class="apt-index-body"><span class="apt-index-meta">35 м² · 7 этаж</span><span class="apt-index-price">10 500 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/32/"><span class="apt-index-n">№32</span><span class="apt-index-body"><span class="apt-index-meta">39,1 м² · 7 этаж</span><span class="apt-index-price">14 160 000 ₽</span></span></a>
+      <a class="apt-index-card" href="../kvartira/33/"><span class="apt-index-n">№33</span><span class="apt-index-body"><span class="apt-index-meta">38,8 м² · 7 этаж</span><span class="apt-index-price">18 580 000 ₽</span></span></a>
     </nav>
   </div>
 </section>
@@ -1193,7 +1197,7 @@ body.modal-open { overflow: hidden; }
 <dialog class="apt-dialog" id="aptDialog" aria-labelledby="dlgTitle">
   <div class="apt-dialog__inner">
     <div class="dlg-top">
-      <div class="dlg-heading"><div class="dlg-kicker" id="dlgKicker">Квартира · четвёртый этаж</div><h2 id="dlgTitle">Квартира №16</h2></div>
+      <div class="dlg-heading"><div class="dlg-kicker" id="dlgKicker">Квартира · четвёртый этаж</div><h2 id="dlgTitle">Квартира №15</h2></div>
       <div class="dlg-price"><span>Цена по прайсу</span><strong id="dlgPrice">36 099 000 ₽</strong></div>
       <button class="dlg-close" id="dlgClose" type="button" aria-label="Закрыть карточку квартиры">×</button>
     </div>
@@ -1274,7 +1278,7 @@ body.modal-open { overflow: hidden; }
           <a class="btn btn-line" id="dlgWa" href="https://wa.me/79094095868" target="_blank" rel="noopener">Написать в WhatsApp</a>
           <button class="dlg-pdf" id="dlgPdf" type="button">Сохранить PDF-карточку</button>
         </div>
-        <p class="dlg-note">Цена и площадь — из прайса от 14.12.2026. Номер заказчика — основной; номер БТИ указан в параметрах. Визуализация — пример интерьера, не входит в стоимость. Не является публичной офертой.</p>
+        <p class="dlg-note">Цена и площадь — из прайса от 14.12.2026. Номер квартиры — по БТИ. Визуализация — пример интерьера, не входит в стоимость. Не является публичной офертой.</p>
       </aside>
     </div>
   </div>
@@ -1283,7 +1287,7 @@ body.modal-open { overflow: hidden; }
 
 <section id="printCard" aria-hidden="true">
   <div class="print-brand">Домбайский вальс · квартиры</div>
-  <h1 id="printTitle">Квартира №16</h1>
+  <h1 id="printTitle">Квартира №15</h1>
   <p class="print-sub" id="printSub"></p>
   <img id="printImage" alt="">
   <div id="printSpecs"></div>
@@ -1306,23 +1310,27 @@ body.modal-open { overflow: hidden; }
 </footer>
 
 <script>
-window.APARTMENTS = [{"n":2,"bti":1,"floor":0,"status":"free","area":32,"extra":0,"m2":250000,"total":8000000,"bbox":[23.879,15.854,40.69,37.073]},{"n":3,"bti":2,"floor":1,"status":"free","area":88.7,"extra":9.17,"m2":300000,"total":27985000,"bbox":[57.5,7.311,90.25,33.844]},{"n":4,"bti":3,"floor":1,"status":"free","area":50.2,"extra":2.55,"m2":300000,"total":15442000,"bbox":[23,9.316,38.833,44.34]},{"n":5,"bti":4,"floor":2,"status":"free","area":76,"extra":9.17,"m2":350000,"total":28205000,"bbox":[59.531,10.619,93.281,38.274]},{"n":6,"bti":5,"floor":2,"status":"free","area":76.5,"extra":47.13,"m2":600000,"total":60039000,"bbox":[59.453,50.221,93.359,74.226]},{"n":7,"bti":6,"floor":2,"status":"free","area":38.1,"extra":22.97,"m2":500000,"total":24792000,"bbox":[41.094,50.332,58.438,75.553]},{"n":8,"bti":7,"floor":2,"status":"free","area":77.4,"extra":47.16,"m2":500000,"total":50490000,"bbox":[6.328,50.442,40.234,74.115]},{"n":9,"bti":8,"floor":2,"status":"free","area":76.4,"extra":9.2,"m2":350000,"total":28350000,"bbox":[4.531,10.509,40.234,38.606]},{"n":10,"bti":9,"floor":3,"status":"free","area":75.7,"extra":9.17,"m2":400000,"total":32114000,"bbox":[59.657,14.774,93.614,42.337]},{"n":11,"bti":10,"floor":3,"status":"free","area":76.4,"extra":7.64,"m2":400000,"total":32088000,"bbox":[59.657,54.796,93.769,82.139]},{"n":12,"bti":11,"floor":3,"status":"free","area":37.9,"extra":2.4,"m2":400000,"total":15640000,"bbox":[41.277,54.576,58.645,79.824]},{"n":13,"bti":12,"floor":3,"status":"free","area":75.9,"extra":7.66,"m2":400000,"total":31892000,"bbox":[6.542,54.576,40.654,82.139]},{"n":14,"bti":13,"floor":3,"status":"free","area":76.1,"extra":9.17,"m2":400000,"total":32274000,"bbox":[6.386,14.664,40.265,42.337]},{"n":15,"bti":14,"floor":4,"status":"free","area":75.7,"extra":9.17,"m2":450000,"total":36128000,"bbox":[59.483,14.634,93.574,42.461]},{"n":16,"bti":15,"floor":4,"status":"free","area":76.4,"extra":7.64,"m2":450000,"total":36099000,"bbox":[59.483,54.656,93.574,82.151]},{"n":17,"bti":16,"floor":4,"status":"free","area":37.1,"extra":2.4,"m2":450000,"total":17235000,"bbox":[41.379,54.656,58.542,79.823]},{"n":18,"bti":17,"floor":4,"status":"free","area":75.4,"extra":7.66,"m2":450000,"total":35653000,"bbox":[6.348,54.767,40.361,82.151]},{"n":19,"bti":18,"floor":4,"status":"free","area":75.8,"extra":9.17,"m2":450000,"total":36173000,"bbox":[6.348,14.634,40.439,42.461]},{"n":20,"bti":19,"floor":5,"status":"free","area":75.5,"extra":9,"m2":450000,"total":36000000,"bbox":[59.641,14.586,93.677,42.431]},{"n":21,"bti":20,"floor":5,"status":"free","area":75.8,"extra":7.64,"m2":450000,"total":35829000,"bbox":[59.719,54.696,93.599,82.099]},{"n":22,"bti":21,"floor":5,"status":"free","area":36.9,"extra":2.4,"m2":450000,"total":17145000,"bbox":[41.374,54.696,58.626,79.779]},{"n":23,"bti":22,"floor":5,"status":"free","area":75.8,"extra":9.17,"m2":450000,"total":36173000,"bbox":[6.323,54.696,40.281,82.099]},{"n":24,"bti":23,"floor":5,"status":"free","area":75.9,"extra":9.17,"m2":450000,"total":36218000,"bbox":[6.401,14.586,40.359,42.431]},{"n":25,"bti":24,"floor":6,"status":"free","area":73.1,"extra":0,"m2":500000,"total":36550000,"bbox":[59.828,16.186,93.657,44.013]},{"n":26,"bti":25,"floor":6,"status":"free","area":75.1,"extra":0,"m2":500000,"total":37550000,"bbox":[59.749,56.208,93.657,80.488]},{"n":27,"bti":26,"floor":6,"status":"booked","area":32.3,"extra":0,"m2":450000,"total":14535000,"bbox":[41.347,56.098,58.731,78.049]},{"n":28,"bti":27,"floor":6,"status":"showroom","area":74.5,"extra":0,"m2":550000,"total":40975000,"bbox":[6.421,56.319,40.329,80.377]},{"n":29,"bti":28,"floor":6,"status":"free","area":73.8,"extra":0,"m2":550000,"total":40590000,"bbox":[6.421,16.186,40.407,44.346]},{"n":30,"bti":29,"floor":7,"status":"free","area":39.7,"extra":16.2,"m2":350000,"total":16730000,"bbox":[59.704,26.02,85.347,47.299]},{"n":31,"bti":30,"floor":7,"status":"free","area":41,"extra":15.8,"m2":350000,"total":17115000,"bbox":[59.704,59.537,85.425,81.367]},{"n":32,"bti":31,"floor":7,"status":"free","area":35,"extra":0,"m2":300000,"total":10500000,"bbox":[41.387,59.537,58.691,81.257]},{"n":33,"bti":32,"floor":7,"status":"free","area":39.1,"extra":16.2,"m2":300000,"total":14160000,"bbox":[14.965,59.537,40.452,81.257]},{"n":34,"bti":33,"floor":7,"status":"free","area":38.8,"extra":15.3,"m2":400000,"total":18580000,"bbox":[14.497,25.91,40.218,47.299]}];
+window.APARTMENTS = [{"n":1,"bti":1,"floor":0,"status":"free","area":32.0,"extra":0.0,"m2":250000,"total":8000000,"bbox":[20.498,10.794,37.73,37.372],"pin":[24.379,21.323],"shape":"M30.406 30.056L37.730 30.056L37.730 37.372L37.258 37.372L30.406 37.372ZM30.406 15.016L37.730 15.016L37.730 29.040L30.406 29.040ZM20.498 37.372L20.498 10.794L28.338 10.794L28.338 15.016L29.688 15.016L29.688 37.372L28.338 37.372Z"},{"n":2,"bti":2,"floor":1,"status":"free","area":88.7,"extra":9.17,"m2":300000,"total":27985000,"bbox":[58.169,2.417,95.546,42.87],"pin":[70.519,26.987],"shape":"M66.730 33.111L75.407 33.111L75.407 42.870L66.730 42.870ZM76.556 33.111L82.934 33.111L82.934 33.128L82.934 42.870L76.556 42.870ZM83.653 33.128L83.653 33.111L93.794 33.111L93.794 42.870L83.653 42.870ZM58.169 9.120L67.506 9.120L67.506 4.897L75.407 4.897L75.407 6.640L75.407 31.485L58.169 31.485ZM76.556 9.120L93.794 9.120L93.794 31.485L76.556 31.485ZM65.753 6.640L58.772 6.640L58.772 2.417L65.753 2.417ZM77.159 2.417L95.546 2.417L95.546 6.640L77.159 6.640Z"},{"n":3,"bti":3,"floor":1,"status":"free","area":50.2,"extra":2.55,"m2":300000,"total":15442000,"bbox":[20.489,2.417,37.727,42.87],"pin":[32.967,26.978],"shape":"M29.107 42.870L20.489 42.870L20.489 33.111L29.107 33.111ZM29.825 33.111L37.253 33.111L37.726 33.111L37.727 42.870L29.825 42.870ZM20.489 31.485L20.489 4.897L28.330 4.897L28.330 9.120L37.726 9.120L37.726 31.485L28.330 31.485ZM30.083 2.417L37.123 2.417L37.123 6.640L30.083 6.640Z"},{"n":4,"bti":4,"floor":2,"status":"free","area":76.0,"extra":9.17,"m2":350000,"total":28205000,"bbox":[60.673,6.482,99.671,48.689],"pin":[66.198,27.644],"shape":"M87.263 38.507L97.842 38.507L97.842 48.689L87.263 48.689ZM60.673 36.810L60.673 13.477L70.415 13.477L70.415 9.065L78.658 9.065L78.658 13.477L78.658 36.810L69.244 36.810ZM79.857 13.477L97.842 13.477L97.842 36.810L79.857 36.810ZM68.587 10.888L61.302 10.888L61.302 6.482L68.587 6.482ZM80.487 6.482L99.671 6.482L99.671 10.888L80.487 10.888Z"},{"n":5,"bti":5,"floor":2,"status":"free","area":76.5,"extra":47.13,"m2":600000,"total":60039000,"bbox":[60.673,38.507,99.671,93.49],"pin":[66.199,59.43],"shape":"M75.962 38.507L86.513 38.507L86.513 48.689L75.962 48.689ZM97.842 74.144L79.857 74.144L79.857 50.386L97.842 50.386ZM78.658 74.144L78.658 77.814L70.415 77.814L70.415 74.144L68.587 74.144L60.673 74.144L60.673 50.386L78.658 50.386ZM61.302 80.550L61.302 76.732L68.587 76.732L68.587 80.401L80.487 80.401L80.487 76.732L99.671 76.732L99.671 93.490L61.302 93.490Z"},{"n":6,"bti":6,"floor":2,"status":"free","area":38.1,"extra":22.97,"m2":500000,"total":24792000,"bbox":[38.731,50.386,61.302,93.49],"pin":[50.85,59.425],"shape":"M40.560 76.732L40.560 60.612L47.154 60.612L47.154 64.010L47.514 64.010L47.514 60.612L47.514 50.386L59.474 50.386L59.474 76.732L59.474 77.962L40.560 77.962ZM40.560 50.386L47.154 50.386L47.154 60.103L40.560 60.103ZM38.731 80.550L61.302 80.550L61.302 93.490L38.731 93.490Z"},{"n":7,"bti":7,"floor":2,"status":"free","area":77.4,"extra":47.16,"m2":500000,"total":50490000,"bbox":[0.348,38.507,39.361,93.49],"pin":[33.792,59.435],"shape":"M20.162 74.144L2.176 74.144L2.176 50.386L20.169 50.386ZM13.505 38.507L24.057 38.507L24.057 48.689L13.505 48.689ZM21.368 50.386L39.361 50.386L39.361 74.144L31.373 74.144L29.544 74.144L29.544 77.814L21.361 77.814L21.361 74.144ZM38.731 93.490L0.348 93.490L0.348 76.732L19.532 76.732L19.532 80.401L31.373 80.401L31.373 76.732L38.731 76.732L38.731 80.550Z"},{"n":8,"bti":8,"floor":2,"status":"free","area":76.4,"extra":9.2,"m2":350000,"total":28350000,"bbox":[0.348,6.482,39.344,48.689],"pin":[33.783,27.644],"shape":"M2.176 38.507L12.756 38.507L12.756 48.689L2.176 48.689ZM20.160 36.810L2.176 36.810L2.176 13.477L20.160 13.477ZM21.359 13.477L21.359 9.065L29.541 9.065L29.541 13.477L39.344 13.481L39.344 36.810L21.359 36.810ZM19.530 10.888L0.348 10.888L0.348 6.482L19.530 6.482ZM38.714 10.892L31.369 10.889L31.369 6.482L38.714 6.482Z"},{"n":9,"bti":9,"floor":3,"status":"free","area":75.7,"extra":9.17,"m2":400000,"total":32114000,"bbox":[60.673,11.284,99.671,53.491],"pin":[66.284,32.017],"shape":"M60.673 41.612L60.673 18.279L70.415 18.279L70.415 13.867L78.658 13.867L78.658 18.279L78.658 41.612L69.244 41.612ZM79.857 18.279L97.842 18.279L97.842 41.612L79.857 41.612ZM87.263 43.309L97.842 43.309L97.842 53.491L87.263 53.491ZM68.587 15.691L61.302 15.691L61.302 11.284L68.587 11.284ZM99.671 15.691L80.487 15.691L80.487 11.284L99.671 11.284Z"},{"n":10,"bti":10,"floor":3,"status":"free","area":76.4,"extra":7.64,"m2":400000,"total":32088000,"bbox":[60.673,43.309,99.671,85.203],"pin":[66.279,64.815],"shape":"M75.962 43.309L86.513 43.309L86.513 53.491L75.962 53.491ZM97.842 78.946L79.857 78.946L79.857 55.188L97.842 55.188ZM78.658 78.946L78.658 82.616L70.415 82.616L70.415 78.946L68.587 78.946L60.673 78.946L60.673 55.188L78.658 55.188ZM68.587 85.203L61.302 85.203L61.302 81.534L68.587 81.534ZM80.487 81.534L99.671 81.534L99.671 85.203L80.487 85.203Z"},{"n":11,"bti":11,"floor":3,"status":"free","area":37.9,"extra":2.4,"m2":400000,"total":15640000,"bbox":[40.56,55.188,59.474,88.748],"pin":[52.196,64.804],"shape":"M59.474 81.534L59.474 82.764L40.560 82.764L40.560 81.534L40.560 65.414L47.514 65.414L47.514 55.188L59.474 55.188ZM40.560 55.188L47.154 55.188L47.154 64.905L40.560 64.905ZM54.497 88.748L45.506 88.748L45.506 85.352L45.656 85.352L54.497 85.352Z"},{"n":12,"bti":12,"floor":3,"status":"free","area":75.9,"extra":7.66,"m2":400000,"total":31892000,"bbox":[0.348,43.309,39.361,85.203],"pin":[33.695,64.79],"shape":"M21.368 55.188L39.361 55.188L39.361 78.946L31.373 78.946L29.544 78.946L29.544 82.616L21.361 82.616L21.361 78.946ZM20.162 78.946L2.176 78.946L2.176 55.188L20.169 55.188ZM13.505 43.309L24.057 43.309L24.057 53.491L13.505 53.491ZM19.532 81.534L19.532 85.203L0.348 85.203L0.348 81.534ZM38.731 85.203L31.373 85.203L31.373 81.534L38.731 81.534Z"},{"n":13,"bti":13,"floor":3,"status":"free","area":76.1,"extra":9.17,"m2":400000,"total":32274000,"bbox":[0.348,11.284,39.344,53.491],"pin":[33.689,32.008],"shape":"M2.176 43.309L12.756 43.309L12.756 53.491L2.176 53.491ZM20.160 41.612L2.176 41.612L2.176 18.279L20.160 18.279ZM21.359 18.279L21.359 13.867L29.541 13.867L29.541 18.279L39.344 18.283L39.344 41.612L21.359 41.612ZM19.530 15.691L0.348 15.691L0.348 11.284L19.530 11.284ZM31.369 11.284L38.714 11.284L38.714 15.694L31.369 15.692Z"},{"n":14,"bti":14,"floor":4,"status":"free","area":75.7,"extra":9.17,"m2":450000,"total":36128000,"bbox":[60.673,11.284,99.671,53.491],"pin":[66.286,32.085],"shape":"M60.673 41.612L60.673 18.279L70.415 18.279L70.415 13.867L78.658 13.867L78.658 18.279L78.658 41.612L69.244 41.612ZM79.857 18.279L97.842 18.279L97.842 41.612L79.857 41.612ZM87.263 43.309L97.842 43.309L97.842 53.491L87.263 53.491ZM68.587 15.691L61.302 15.691L61.302 11.284L68.587 11.284ZM99.671 15.691L80.487 15.691L80.487 11.284L99.671 11.284Z"},{"n":15,"bti":15,"floor":4,"status":"free","area":76.4,"extra":7.64,"m2":450000,"total":36099000,"bbox":[60.673,43.309,99.671,85.203],"pin":[66.284,64.857],"shape":"M75.962 43.309L86.513 43.309L86.513 53.491L75.962 53.491ZM97.842 78.946L79.857 78.946L79.857 55.188L97.842 55.188ZM78.658 78.946L78.658 82.616L70.415 82.616L70.415 78.946L68.587 78.946L60.673 78.946L60.673 55.188L78.658 55.188ZM68.587 85.203L61.302 85.203L61.302 81.534L68.587 81.534ZM80.487 81.534L99.671 81.534L99.671 85.203L80.487 85.203Z"},{"n":16,"bti":16,"floor":4,"status":"free","area":37.1,"extra":2.4,"m2":450000,"total":17235000,"bbox":[40.56,55.188,59.474,88.748],"pin":[52.189,64.861],"shape":"M59.474 81.534L59.474 82.764L40.560 82.764L40.560 81.534L40.560 65.414L47.514 65.414L47.514 55.188L59.474 55.188ZM40.560 55.188L47.154 55.188L47.154 64.905L40.560 64.905ZM54.497 88.748L45.506 88.748L45.506 85.352L45.656 85.352L54.497 85.352Z"},{"n":17,"bti":17,"floor":4,"status":"free","area":75.4,"extra":7.66,"m2":450000,"total":35653000,"bbox":[0.348,43.309,39.361,85.203],"pin":[33.695,64.874],"shape":"M21.368 55.188L39.361 55.188L39.361 78.946L31.373 78.946L29.544 78.946L29.544 82.616L21.361 82.616L21.361 78.946ZM20.162 78.946L2.176 78.946L2.176 55.188L20.169 55.188ZM13.505 43.309L24.057 43.309L24.057 53.491L13.505 53.491ZM19.532 81.534L19.532 85.203L0.348 85.203L0.348 81.534ZM38.731 85.203L31.373 85.203L31.373 81.534L38.731 81.534Z"},{"n":18,"bti":18,"floor":4,"status":"free","area":75.8,"extra":9.17,"m2":450000,"total":36173000,"bbox":[0.348,11.284,39.344,53.491],"pin":[33.691,32.082],"shape":"M2.176 43.309L12.756 43.309L12.756 53.491L2.176 53.491ZM20.160 41.612L2.176 41.612L2.176 18.279L20.160 18.279ZM21.359 18.279L21.359 13.867L29.541 13.867L29.541 18.279L39.344 18.283L39.344 41.612L21.359 41.612ZM19.530 15.691L0.348 15.691L0.348 11.284L19.530 11.284ZM31.369 11.284L38.714 11.284L38.714 15.694L31.369 15.692Z"},{"n":19,"bti":19,"floor":5,"status":"free","area":75.5,"extra":9.0,"m2":450000,"total":36000000,"bbox":[60.673,11.284,99.671,53.491],"pin":[66.285,31.998],"shape":"M60.673 41.612L60.673 18.279L70.415 18.279L70.415 13.867L78.658 13.867L78.658 18.279L78.658 41.612L69.244 41.612ZM79.857 18.279L97.842 18.279L97.842 41.612L79.857 41.612ZM87.263 43.309L97.842 43.309L97.842 53.491L87.263 53.491ZM68.587 15.691L61.302 15.691L61.302 11.284L68.587 11.284ZM99.671 15.691L80.487 15.691L80.487 11.284L99.671 11.284Z"},{"n":20,"bti":20,"floor":5,"status":"free","area":75.8,"extra":7.64,"m2":450000,"total":35829000,"bbox":[60.673,43.309,99.671,85.203],"pin":[66.282,64.778],"shape":"M75.962 43.309L86.513 43.309L86.513 53.491L75.962 53.491ZM97.842 78.946L79.857 78.946L79.857 55.188L97.842 55.188ZM78.658 78.946L78.658 82.616L70.415 82.616L70.415 78.946L68.587 78.946L60.673 78.946L60.673 55.188L78.658 55.188ZM68.587 85.203L61.302 85.203L61.302 81.534L68.587 81.534ZM80.487 81.534L99.671 81.534L99.671 85.203L80.487 85.203Z"},{"n":21,"bti":21,"floor":5,"status":"free","area":36.9,"extra":2.4,"m2":450000,"total":17145000,"bbox":[40.56,55.188,59.474,88.748],"pin":[52.185,64.779],"shape":"M59.474 81.534L59.474 82.764L40.560 82.764L40.560 81.534L40.560 65.414L47.514 65.414L47.514 55.188L59.474 55.188ZM40.560 55.188L47.154 55.188L47.154 64.905L40.560 64.905ZM54.497 88.748L45.506 88.748L45.506 85.352L45.656 85.352L54.497 85.352Z"},{"n":22,"bti":22,"floor":5,"status":"free","area":75.8,"extra":9.17,"m2":450000,"total":36173000,"bbox":[0.348,43.309,39.361,85.203],"pin":[33.702,64.771],"shape":"M21.368 55.188L39.361 55.188L39.361 78.946L31.373 78.946L29.544 78.946L29.544 82.616L21.361 82.616L21.361 78.946ZM20.162 78.946L2.176 78.946L2.176 55.188L20.169 55.188ZM13.505 43.309L24.057 43.309L24.057 53.491L13.505 53.491ZM19.532 81.534L19.532 85.203L0.348 85.203L0.348 81.534ZM38.731 85.203L31.373 85.203L31.373 81.534L38.731 81.534Z"},{"n":23,"bti":23,"floor":5,"status":"free","area":75.9,"extra":9.17,"m2":450000,"total":36218000,"bbox":[0.348,11.284,39.344,53.491],"pin":[33.699,31.999],"shape":"M2.176 43.309L12.756 43.309L12.756 53.491L2.176 53.491ZM20.160 41.612L2.176 41.612L2.176 18.279L20.160 18.279ZM21.359 18.279L21.359 13.867L29.541 13.867L29.541 18.279L39.344 18.283L39.344 41.612L21.359 41.612ZM19.530 15.691L0.348 15.691L0.348 11.284L19.530 11.284ZM31.369 11.284L38.714 11.284L38.714 15.694L31.369 15.692Z"},{"n":24,"bti":24,"floor":6,"status":"free","area":73.1,"extra":0.0,"m2":500000,"total":36550000,"bbox":[60.674,20.053,97.843,55.266],"pin":[86.133,28.363],"shape":"M87.264 45.084L97.843 45.084L97.843 55.266L87.264 55.266ZM78.659 43.387L60.674 43.387L60.674 20.053L78.659 20.053ZM79.859 20.053L97.843 20.053L97.843 43.387L79.859 43.387Z"},{"n":25,"bti":25,"floor":6,"status":"free","area":75.1,"extra":0.0,"m2":500000,"total":37550000,"bbox":[60.674,45.084,97.843,80.721],"pin":[72.621,64.025],"shape":"M78.659 80.721L60.674 80.721L60.674 56.963L78.659 56.963ZM79.859 56.963L97.843 56.963L97.843 80.721L79.859 80.721ZM86.514 55.266L78.301 55.266L78.301 45.084L86.514 45.084ZM70.912 50.514L77.552 50.514L77.552 55.266L70.912 55.266Z"},{"n":26,"bti":26,"floor":6,"status":"booked","area":32.3,"extra":0.0,"m2":450000,"total":14535000,"bbox":[40.561,56.963,59.476,80.721],"pin":[51.295,64.027],"shape":"M40.561 67.189L47.515 67.189L47.515 56.963L59.476 56.963L59.476 80.721L40.561 80.721ZM47.155 66.680L40.561 66.680L40.561 56.963L47.155 56.963Z"},{"n":27,"bti":27,"floor":6,"status":"showroom","area":74.5,"extra":0.0,"m2":550000,"total":40975000,"bbox":[2.176,45.084,39.362,80.721],"pin":[27.408,64.03],"shape":"M2.176 56.963L20.160 56.963L20.160 80.721L2.176 80.721ZM13.507 45.084L21.720 45.084L21.720 55.266L13.507 55.266ZM21.359 56.963L39.362 56.963L39.362 80.721L21.359 80.721ZM29.109 55.266L22.470 55.266L22.470 50.514L29.109 50.514Z"},{"n":28,"bti":28,"floor":6,"status":"free","area":73.8,"extra":0.0,"m2":550000,"total":40590000,"bbox":[2.178,20.053,39.345,55.266],"pin":[13.844,28.386],"shape":"M2.178 45.084L12.757 45.084L12.757 55.266L2.178 55.266ZM20.161 43.387L2.178 43.387L2.178 20.053L20.161 20.053ZM21.359 20.053L39.345 20.053L39.345 43.387L21.359 43.387Z"},{"n":29,"bti":29,"floor":7,"status":"free","area":39.7,"extra":16.2,"m2":350000,"total":16730000,"bbox":[60.674,21.824,88.851,57.036],"pin":[66.667,35.309],"shape":"M60.674 21.829L61.304 21.829L61.304 21.824L79.469 21.824L79.469 45.157L60.674 45.157ZM88.851 45.157L80.218 45.157L80.218 21.824L88.851 21.824ZM65.919 46.854L72.320 46.854L72.320 57.036L65.919 57.036Z"},{"n":30,"bti":30,"floor":7,"status":"free","area":41.0,"extra":15.8,"m2":350000,"total":17115000,"bbox":[60.674,46.854,88.851,82.491],"pin":[67.389,70.92],"shape":"M60.677 58.732L79.469 58.732L79.469 82.491L60.674 82.491ZM80.218 58.732L88.851 58.732L88.851 82.491L80.218 82.491ZM83.471 57.036L73.069 57.036L73.069 46.854L74.867 46.854L74.867 50.672L83.471 50.672Z"},{"n":31,"bti":31,"floor":7,"status":"free","area":35.0,"extra":0.0,"m2":300000,"total":10500000,"bbox":[40.561,58.732,59.476,82.491],"pin":[51.109,70.92],"shape":"M59.476 82.491L40.561 82.491L40.561 68.959L47.155 68.959L47.155 71.844L47.515 71.844L47.515 68.454L47.515 58.732L59.476 58.732ZM40.561 68.450L40.564 58.732L47.155 58.732L47.155 68.450Z"},{"n":32,"bti":32,"floor":7,"status":"free","area":39.1,"extra":16.2,"m2":300000,"total":14160000,"bbox":[11.542,51.105,39.362,82.491],"pin":[32.992,70.92],"shape":"M20.178 82.491L11.542 82.491L11.542 58.732L20.178 58.732ZM20.927 58.732L39.362 58.732L39.362 82.491L20.927 82.491ZM27.393 57.036L17.495 57.036L17.495 51.105L27.393 51.105Z"},{"n":33,"bti":33,"floor":7,"status":"free","area":38.8,"extra":15.3,"m2":400000,"total":18580000,"bbox":[11.542,21.82,39.345,57.036],"pin":[33.658,35.304],"shape":"M39.345 45.156L20.986 45.156L20.986 21.821L38.716 21.824L38.716 21.829L39.345 21.829ZM20.237 45.156L11.542 45.156L11.542 21.820L20.237 21.821ZM27.993 46.853L34.534 46.853L34.534 57.036L27.993 57.036Z"}];
 window.APT_VISUALS = {
-  "16": {
-    "before": "../photos/apartments/open-space-16.jpg",
-    "after": "../photos/apartments/visual-16.jpg"
+  "15": {
+    "before": "../photos/apartments/open-space-15.jpg",
+    "after": "../photos/apartments/visual-15.jpg"
+  },
+  "17": {
+    "before": "../photos/apartments/open-space-17.jpg",
+    "after": "../photos/apartments/visual-17.jpg"
   },
   "18": {
     "before": "../photos/apartments/open-space-18.jpg",
     "after": "../photos/apartments/visual-18.jpg"
   },
-  "19": {
-    "before": "../photos/apartments/open-space-19.jpg",
-    "after": "../photos/apartments/visual-19.jpg"
+  "24": {
+    "before": "../photos/apartments/open-space-24.jpg",
+    "after": "../photos/apartments/visual-24.jpg"
   },
-  "32": {
-    "before": "../photos/apartments/open-space-32.jpg",
-    "after": "../photos/apartments/visual-32.jpg"
+  "31": {
+    "before": "../photos/apartments/open-space-31.jpg",
+    "after": "../photos/apartments/visual-31.jpg"
   }
 };
 </script>
@@ -1360,7 +1368,7 @@ window.APT_VISUALS = {
   const hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   let floor = 4;
-  let selected = 16;
+  let selected = 15;
   let dialogApt = null;
   let dialogView = null;
   let statusFilter = 'all';
@@ -1478,10 +1486,14 @@ window.APT_VISUALS = {
     $('#floorListCount').textContent = String(apts.length);
     $('#planFull').href = '../plans/floor-' + floor + '-plan.jpg';
 
-    $('#planHotspots').innerHTML = apts.map(function (a) {
+    var shapesHtml = apts.map(function (a) {
+      return '<path class="apt-shape" data-n="' + a.n + '" d="' + a.shape + '" fill-rule="evenodd"></path>';
+    }).join('');
+    $('#planHotspots').innerHTML = '<svg class="plan-shapes" id="planShapes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + shapesHtml + '</svg>' + apts.map(function (a) {
       var b = a.bbox;
+      var pos = a.pin || [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
       var st = statusMeta(a);
-      var style = 'left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%;';
+      var style = 'left:' + pos[0] + '%;top:' + pos[1] + '%;transform:translate(-50%,-50%);';
       var label = 'Квартира №' + a.n + ', ' + FLOOR_LABEL[a.floor] + ', ' + num(a.area) + ' м²' + (a.extra ? ', терраса или балкон ' + num(a.extra) + ' м²' : '') + ', ' + money(a.total) + ', статус: ' + st.label + (VIS[a.n] ? ', есть визуализация' : '');
       return '<button class="pin" type="button" data-n="' + a.n + '" style="' + style + '" aria-label="' + label + '" aria-pressed="false" aria-describedby="planPreview"><span class="pin-num">' + a.n + '</span>' + (VIS[a.n] ? '<i class="pin-dot" aria-hidden="true"></i>' : '') + '</button>';
     }).join('');
@@ -1505,6 +1517,7 @@ window.APT_VISUALS = {
     var a = byN(selected);
     if (!a) return;
     $$('#planHotspots .pin').forEach(function (p) { var on = Number(p.dataset.n) === selected; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', String(on)); });
+    $$('#planShapes .apt-shape').forEach(function (s) { s.classList.toggle('is-active', Number(s.dataset.n) === selected); });
     $$('#floorList .lot-row').forEach(function (r) { var on = Number(r.dataset.n) === selected; r.classList.toggle('is-active', on); if (r.tagName === 'A') { if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); } else r.setAttribute('aria-pressed', String(on)); });
     $('#selNumber').textContent = '№' + a.n;
     $('#selFloor').textContent = FLOOR_LABEL[a.floor];
@@ -1600,7 +1613,7 @@ window.APT_VISUALS = {
     syncBa(root, range.value);
   }
   function buildVisualCards() {
-    var order = [32, 16, 18, 19].filter(function (n) { return VIS[n] && byN(n); }).concat(Object.keys(VIS).map(Number).filter(function (n) { return !byN(n); }));
+    var order = [31, 24, 15, 17, 18].filter(function (n) { return VIS[n] && byN(n); }).concat(Object.keys(VIS).map(Number).filter(function (n) { return !byN(n); }));
     $('#visCountText').textContent = order.length + ' ' + visPlural(order.length);
     $('#visCards').innerHTML = order.map(function (n) {
       var a = byN(n), v = VIS[n];
@@ -1628,7 +1641,7 @@ window.APT_VISUALS = {
   function btiCaptionFor(a) {
     var fine = hoverFine.matches;
     if (btiZoomed) return 'Квартира №' + a.n + ' крупно на плане БТИ. ' + (fine ? 'Уберите курсор с плана — вернётся весь этаж.' : 'Коснитесь плана ещё раз — вернётся весь этаж.');
-    return 'План ' + FLOOR_LABEL[a.floor].toLowerCase() + ' БТИ. Выделена квартира №' + a.n + ' (по БТИ — №' + a.bti + '). На плане — нумерация БТИ. ' + (fine ? 'Наведите курсор на план — квартира крупно.' : 'Коснитесь плана — квартира крупно.');
+    return 'План ' + FLOOR_LABEL[a.floor].toLowerCase() + ' БТИ. Выделена квартира №' + a.n + '. На плане — нумерация БТИ. ' + (fine ? 'Наведите курсор на план — квартира крупно.' : 'Коснитесь плана — квартира крупно.');
   }
   function setBtiZoomed(on) {
     var wrap = $('#btiWrap');
@@ -1696,10 +1709,7 @@ window.APT_VISUALS = {
       var b = a.bbox;
       $('#btiImg').src = '../plans/floor-' + a.floor + '-plan.jpg';
       $('#btiImg').alt = 'План этажа БТИ, квартира №' + a.n + ' выделена, со сторонами света';
-      $('#btiHighlight').style.left = b[0] + '%';
-      $('#btiHighlight').style.top = b[1] + '%';
-      $('#btiHighlight').style.width = (b[2] - b[0]) + '%';
-      $('#btiHighlight').style.height = (b[3] - b[1]) + '%';
+      $('#btiHighlight').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + a.shape + '" fill-rule="evenodd"></path></svg>';
       $('#btiWrap').setAttribute('aria-label', 'План этажа БТИ, квартира №' + a.n + '. ' + (hoverFine.matches ? 'Наведите курсор, чтобы увеличить квартиру.' : 'Коснитесь плана, чтобы увеличить квартиру.'));
       setBtiZoomed(false);
     } else if (btiZoomed) {
@@ -1762,13 +1772,15 @@ window.APT_VISUALS = {
     $('#plan').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  $('#planHotspots').addEventListener('click', function (e) { var p = e.target.closest('.pin'); if (p) { selectApartment(Number(p.dataset.n)); hidePreview(); } });
+  function hotspotTarget(e) { return e.target && e.target.closest ? e.target.closest('.apt-shape, .pin') : null; }
+  function pinFor(n) { return document.querySelector('#planHotspots .pin[data-n="' + n + '"]'); }
+  $('#planHotspots').addEventListener('click', function (e) { var p = hotspotTarget(e); if (p) { selectApartment(Number(p.dataset.n)); hidePreview(); } });
   $('#floorList').addEventListener('click', function (e) { var r = e.target.closest('.lot-row'); if (r) { selectApartment(Number(r.dataset.n)); hidePreview(); } });
-  $('#planHotspots').addEventListener('dblclick', function (e) { var p = e.target.closest('.pin'); if (p) openApartment(Number(p.dataset.n)); });
+  $('#planHotspots').addEventListener('dblclick', function (e) { var p = hotspotTarget(e); if (p) openApartment(Number(p.dataset.n)); });
   $('#planHotspots').addEventListener('pointerover', function (e) {
     if (e.pointerType === 'touch') return;
-    var p = e.target.closest('.pin');
-    if (p) showPreview(Number(p.dataset.n), e.clientX, e.clientY);
+    var p = hotspotTarget(e);
+    if (p) { var pin = pinFor(p.dataset.n); if (pin) pin.classList.add('is-hover'); showPreview(Number(p.dataset.n), e.clientX, e.clientY); }
   });
   $('#planHotspots').addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch' || previewN === null) return;
@@ -1776,17 +1788,17 @@ window.APT_VISUALS = {
   });
   $('#planHotspots').addEventListener('pointerout', function (e) {
     if (e.pointerType === 'touch') return;
-    var from = e.target.closest('.pin');
-    var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.pin') : null;
-    if (from && !to) hidePreview();
+    var from = hotspotTarget(e);
+    var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.apt-shape, .pin') : null;
+    if (from && !to) { var pin = pinFor(from.dataset.n); if (pin) pin.classList.remove('is-hover'); hidePreview(); }
   });
-  $('#planHotspots').addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') hidePreview(); });
+  $('#planHotspots').addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { $$('#planHotspots .pin.is-hover').forEach(function (p) { p.classList.remove('is-hover'); }); hidePreview(); } });
   $('#planHotspots').addEventListener('focusin', function (e) {
     var p = e.target.closest('.pin');
     if (p && p.matches(':focus-visible')) showPreview(Number(p.dataset.n), null, null);
   });
   $('#planHotspots').addEventListener('focusout', function (e) {
-    var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.pin') : null;
+    var to = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.apt-shape, .pin') : null;
     if (!to) hidePreview();
   });
   window.addEventListener('scroll', hidePreview, true);

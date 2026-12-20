@@ -644,7 +644,9 @@ body.modal-open { overflow: hidden; }
 .media-caption b { color: var(--ink); font-weight: 600; }
 .bti-wrap { position: relative; overflow: hidden; aspect-ratio: 1680 / 1187; background: #fff; }
 .bti-wrap > img { display: block; width: 100%; height: 100%; object-fit: fill; }
-.bti-highlight { position: absolute; border: 3px solid var(--mahogany); border-radius: 7px; background: rgba(96,55,61,.14); box-shadow: 0 0 0 1px rgba(255,255,255,.65) inset; pointer-events: none; }
+    .bti-highlight { position: absolute; inset: 0; pointer-events: none; }
+    .bti-highlight svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .bti-highlight path { fill: rgba(96,55,61,.14); stroke: var(--mahogany); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .dlg-info { padding: 20px 20px 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
 .dlg-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
 .dlg-badge { display: inline-block; padding: 5px 9px 4px; border: 1px solid rgba(47,99,100,.25); border-radius: 999px; background: rgba(47,99,100,.08); color: var(--teal); font-size: 8.5px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
@@ -881,7 +883,7 @@ body.modal-open { overflow: hidden; }
 .bti-canvas { position: absolute; top: 0; left: 0; width: 100%; z-index: 1; transition: width .34s cubic-bezier(.22,.7,.2,1), left .34s cubic-bezier(.22,.7,.2,1), top .34s cubic-bezier(.22,.7,.2,1); will-change: width, left, top; }
 .bti-canvas > img { display: block; width: 100%; height: auto; }
 .bti-canvas .bti-highlight { z-index: 2; }
-.bti-wrap.is-zoomed .bti-highlight { border-width: 4px; background: rgba(96,55,61,.09); box-shadow: 0 0 0 1px rgba(255,255,255,.8) inset, 0 12px 32px rgba(96,55,61,.14); }
+    .bti-wrap.is-zoomed .bti-highlight path { fill: rgba(96,55,61,.09); stroke-width: 4px; }
 .bti-state { position: absolute; z-index: 7; top: 13px; left: 13px; padding: 6px 10px 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(251,248,240,.92); color: var(--olive); font-size: 8.5px; font-weight: 600; letter-spacing: .11em; line-height: 1.25; text-transform: uppercase; pointer-events: none; transition: color .25s, border-color .25s; }
 .bti-wrap.is-zoomed .bti-state { border-color: rgba(47,99,100,.36); color: var(--teal); }
 

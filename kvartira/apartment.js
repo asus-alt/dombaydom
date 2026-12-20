@@ -85,7 +85,7 @@
   function btiCaptionFor() {
     var fine = hoverFine.matches;
     if (btiZoomed) return 'Квартира №' + aptN + ' крупно на плане БТИ. ' + (fine ? 'Уберите курсор с плана — вернётся весь этаж.' : 'Коснитесь плана ещё раз — вернётся весь этаж.');
-    return 'План ' + (body.dataset.floorLabel || '').toLowerCase() + ' БТИ. Выделена квартира №' + aptN + ' (по БТИ — №' + body.dataset.bti + '). На плане — нумерация БТИ. ' + (fine ? 'Наведите курсор на план — квартира крупно.' : 'Коснитесь плана — квартира крупно.');
+    return 'План ' + (body.dataset.floorLabel || '').toLowerCase() + ' БТИ. Выделена квартира №' + aptN + '. На плане — нумерация БТИ. ' + (fine ? 'Наведите курсор на план — квартира крупно.' : 'Коснитесь плана — квартира крупно.');
   }
   function setBtiZoomed(on) {
     if (!btiWrap || !btiCanvas) return;
