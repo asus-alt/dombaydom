@@ -120,10 +120,13 @@
   <p class="media-caption"><b>Условный 3D-план.</b> Демонстрационный образец. Здесь появится объёмная модель этой квартиры, когда вы пришлёте 3D-модели планировок.</p>
 </div>
 <div class="media-panel" data-panel="bti" hidden>
-  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" aria-label="План этажа БТИ. Наведите курсор на план, чтобы увеличить выбранную квартиру.">
+  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Комната 15,3 м² · лоджий и балконов нет" aria-label="План этажа с мебелью. Наведите курсор на план — останется только квартира №33.">
     <div class="bti-canvas" id="btiCanvas">
-      <img id="btiImg" src="../../plans/floor-7-plan.jpg" alt="План седьмой этаж БТИ, квартира №33 выделена" />
+      <img id="btiImg" src="../../plans/floor-7-plan.jpg" alt="Седьмой этаж: план с мебелью, квартира №33 выделена" />
       <div class="bti-highlight" id="btiHighlight" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M39.345 45.156L20.986 45.156L20.986 21.821L38.716 21.824L38.716 21.829L39.345 21.829ZM20.237 45.156L11.542 45.156L11.542 21.820L20.237 21.821ZM27.993 46.853L34.534 46.853L34.534 57.036L27.993 57.036Z" fill-rule="evenodd"></path></svg></div>
+    </div>
+    <div class="bti-isolated" id="btiIso" aria-hidden="true">
+      <img id="btiIsoImg" src="../../plans/apartments/33/site.png" alt="Квартира №33 крупно: план с мебелью" draggable="false" />
     </div>
     <span class="bti-state" id="btiState">Весь этаж</span>
     <div class="compass compass--bti" data-compass role="img" aria-label="Стороны света на плане БТИ: север — справа-вверх, восток — справа-вниз, юг — слева-вниз, запад — слева-вверх"></div>

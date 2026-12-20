@@ -13,7 +13,6 @@
   var basePrice = Number(body.dataset.basePrice);
   var repairM2 = Number(body.dataset.repairM2 || 75000);
   var defaultReno = body.dataset.defaultReno === 'true';
-  var bbox = (body.dataset.bbox || '').split(',').map(Number);
   var hasVisual = body.dataset.visual === 'true';
   var fmt = new Intl.NumberFormat('ru-RU');
   var num = function (v) { return Number(v).toLocaleString('ru-RU', { maximumFractionDigits: 2 }); };
@@ -75,42 +74,34 @@
     syncBa(baRange.value);
   }
 
-  // ---------- план БТИ: приближение выделенной квартиры ----------
+  // ---------- план этажа с мебелью: при наведении остаётся только квартира ----------
   var btiWrap = $('#btiWrap');
   var btiCanvas = $('#btiCanvas');
+  var btiIso = $('#btiIso');
   var btiState = $('#btiState');
   var btiCaption = $('#btiCaption');
   var btiPointerType = 'mouse';
   var btiZoomed = false;
+  var btiIsoNote = (btiWrap && btiWrap.dataset.isoNote) ? (' ' + btiWrap.dataset.isoNote + '.') : '';
   function btiCaptionFor() {
     var fine = hoverFine.matches;
-    if (btiZoomed) return 'Квартира №' + aptN + ' крупно на плане БТИ. ' + (fine ? 'Уберите курсор с плана — вернётся весь этаж.' : 'Коснитесь плана ещё раз — вернётся весь этаж.');
-    return 'План ' + (body.dataset.floorLabel || '').toLowerCase() + ' БТИ. Выделена квартира №' + aptN + '. На плане — нумерация БТИ. ' + (fine ? 'Наведите курсор на план — квартира крупно.' : 'Коснитесь плана — квартира крупно.');
+    if (btiZoomed) return 'Квартира №' + aptN + ' с мебелью — на плане только она.' + btiIsoNote + ' ' + (fine ? 'Уберите курсор — вернётся весь этаж.' : 'Коснитесь плана ещё раз — вернётся весь этаж.');
+    return (body.dataset.floorLabel || 'План этажа') + ' · план с мебелью. Выделена квартира №' + aptN + '. ' + (fine ? 'Наведите курсор на план — останется только эта квартира.' : 'Коснитесь плана — останется только эта квартира.');
   }
   function setBtiZoomed(on) {
     if (!btiWrap || !btiCanvas) return;
     if (currentView !== 'bti') on = false;
     btiZoomed = !!on;
-    var bw = bbox[2] - bbox[0], bh = bbox[3] - bbox[1], cx = (bbox[0] + bbox[2]) / 2, cy = (bbox[1] + bbox[3]) / 2;
-    if (btiZoomed) {
-      var s = Math.min(100 / (bw * 1.08), 100 / (bh * 1.08));
-      btiCanvas.style.width = (s * 100) + '%';
-      btiCanvas.style.left = (50 - cx * s) + '%';
-      btiCanvas.style.top = (50 - cy * s) + '%';
-    } else {
-      btiCanvas.style.width = '100%';
-      btiCanvas.style.left = '0%';
-      btiCanvas.style.top = '0%';
-    }
     btiWrap.classList.toggle('is-zoomed', btiZoomed);
-    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + aptN + ' крупно' : 'Весь этаж';
+    if (btiIso) btiIso.setAttribute('aria-hidden', btiZoomed ? 'false' : 'true');
+    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + aptN + ' · с мебелью' : 'Весь этаж';
     if (btiCaption) btiCaption.textContent = btiCaptionFor();
   }
   function setBtiCaption() { if (btiCaption) btiCaption.textContent = btiCaptionFor(); }
   if (btiWrap) {
     btiWrap.addEventListener('pointerdown', function (e) { btiPointerType = e.pointerType; });
     btiWrap.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch' && currentView === 'bti') setBtiZoomed(true); });
-    btiWrap.addEventListener('pointerleave', function () { if (btiZoomed) setBtiZoomed(false); });
+    btiWrap.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && btiZoomed) setBtiZoomed(false); });
     btiWrap.addEventListener('click', function () { if ((!hoverFine.matches || btiPointerType === 'touch') && currentView === 'bti') { setBtiZoomed(!btiZoomed); btiPointerType = 'mouse'; } });
     btiWrap.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && currentView === 'bti') { e.preventDefault(); setBtiZoomed(!btiZoomed); } });
     btiWrap.addEventListener('focus', function () { if (btiWrap.matches(':focus-visible') && currentView === 'bti') setBtiZoomed(true); });

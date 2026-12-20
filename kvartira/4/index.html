@@ -120,10 +120,13 @@
   <p class="media-caption"><b>Условный 3D-план.</b> Демонстрационный образец. Здесь появится объёмная модель этой квартиры, когда вы пришлёте 3D-модели планировок.</p>
 </div>
 <div class="media-panel" data-panel="bti" hidden>
-  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" aria-label="План этажа БТИ. Наведите курсор на план, чтобы увеличить выбранную квартиру.">
+  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Лоджии: 2,3 + 6,4 м²" aria-label="План этажа с мебелью. Наведите курсор на план — останется только квартира №4.">
     <div class="bti-canvas" id="btiCanvas">
-      <img id="btiImg" src="../../plans/floor-2-plan.jpg" alt="План второй этаж БТИ, квартира №4 выделена" />
+      <img id="btiImg" src="../../plans/floor-2-plan.jpg" alt="Второй этаж: план с мебелью, квартира №4 выделена" />
       <div class="bti-highlight" id="btiHighlight" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M87.263 38.507L97.842 38.507L97.842 48.689L87.263 48.689ZM60.673 36.810L60.673 13.477L70.415 13.477L70.415 9.065L78.658 9.065L78.658 13.477L78.658 36.810L69.244 36.810ZM79.857 13.477L97.842 13.477L97.842 36.810L79.857 36.810ZM68.587 10.888L61.302 10.888L61.302 6.482L68.587 6.482ZM80.487 6.482L99.671 6.482L99.671 10.888L80.487 10.888Z" fill-rule="evenodd"></path></svg></div>
+    </div>
+    <div class="bti-isolated" id="btiIso" aria-hidden="true">
+      <img id="btiIsoImg" src="../../plans/apartments/4/site.png" alt="Квартира №4 крупно: план с мебелью" draggable="false" />
     </div>
     <span class="bti-state" id="btiState">Весь этаж</span>
     <div class="compass compass--bti" data-compass role="img" aria-label="Стороны света на плане БТИ: север — справа-вверх, восток — справа-вниз, юг — слева-вниз, запад — слева-вверх"></div>
