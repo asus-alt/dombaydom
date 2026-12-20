@@ -541,11 +541,9 @@ body.modal-open { overflow: hidden; }
 .plan-stage { position: relative; overflow: hidden; aspect-ratio: 1680 / 1187; border: 1px solid rgba(30,36,56,.1); border-radius: 14px; background: #fff; }
 .plan-stage > img { display: block; width: 100%; height: 100%; object-fit: fill; }
 .plan-hotspots { position: absolute; inset: 0; }
-.pin { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; transition: background .18s, border-color .18s; }
-.pin:hover { border-color: rgba(96,55,61,.5); background: rgba(96,55,61,.08); }
-.pin.is-active { border-color: var(--mahogany); background: rgba(96,55,61,.13); box-shadow: 0 0 0 1px rgba(96,55,61,.18) inset; }
+.pin { position: absolute; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; pointer-events: none; }
 .pin-num { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border: 1px solid rgba(30,36,56,.25); border-radius: 999px; background: rgba(251,248,240,.96); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1; box-shadow: 0 4px 13px rgba(17,29,30,.14); transition: transform .18s, background .18s, color .18s; }
-.pin:hover .pin-num { background: var(--cream-2); }
+.pin.is-hover .pin-num { background: var(--cream-2); }
 .pin.is-active .pin-num { border-color: var(--mahogany); background: var(--mahogany); color: var(--cream); transform: scale(1.06); }
 .pin-dot { position: absolute; top: 5px; right: 5px; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 2px var(--paper); }
 .plan-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
@@ -645,11 +643,25 @@ body.modal-open { overflow: hidden; }
 .bti-wrap { position: relative; overflow: hidden; aspect-ratio: 1680 / 1187; background: #fff; }
 .bti-canvas { position: absolute; inset: 0; z-index: 1; opacity: 1; visibility: visible; transition: opacity .2s ease, visibility .2s ease; }
 .bti-canvas > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.bti-highlight { position: absolute; inset: 0; pointer-events: none; }
+.bti-highlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .bti-highlight svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .bti-highlight path { fill: rgba(96,55,61,.14); stroke: var(--mahogany); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.bti-hotspots { position: absolute; inset: 0; z-index: 2; }
+.bti-hotspots .plan-shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bti-hotspots .apt-shape { fill: transparent; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; transition: fill .18s, stroke .18s; }
+.bti-hotspots .apt-shape:hover { fill: rgba(96,55,61,.08); stroke: rgba(96,55,61,.5); }
+.bti-hotspots .apt-shape.is-current { cursor: zoom-in; }
 .bti-isolated { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 18px 28px 20px; background: #fff; opacity: 0; visibility: hidden; transform: scale(.985); transition: opacity .2s ease, transform .26s cubic-bezier(.22,.7,.2,1), visibility .2s ease; pointer-events: none; }
 .bti-isolated img { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; user-select: none; -webkit-user-drag: none; }
+.bti-meta { border-top: 1px solid var(--line); background: var(--cream); }
+.bti-meta .media-caption { border-top: 0; padding-bottom: 5px; }
+.bti-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 22px; padding: 0 14px 12px; background: var(--cream); }
+.bti-return, .bti-all-link { display: inline-flex; align-items: center; gap: 9px; padding: 2px 0; border: 0; background: none; color: var(--teal); font: inherit; font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-align: left; text-transform: uppercase; cursor: pointer; transition: color .2s; }
+.bti-return svg, .bti-all-link svg { width: 18px; height: 18px; flex: none; transition: transform .2s; }
+.bti-return:hover, .bti-all-link:hover { color: var(--mahogany); }
+.bti-return:hover svg, .bti-all-link:hover svg { transform: translateX(-3px); }
+.bti-return[hidden] { display: none !important; }
+.bti-return:not([hidden]) + .bti-all-link { margin-left: auto; }
 .dlg-info { padding: 20px 20px 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
 .dlg-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
 .dlg-badge { display: inline-block; padding: 5px 9px 4px; border: 1px solid rgba(47,99,100,.25); border-radius: 999px; background: rgba(47,99,100,.08); color: var(--teal); font-size: 8.5px; font-weight: 600; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
@@ -881,8 +893,8 @@ body.modal-open { overflow: hidden; }
 .threeD-orientation { position: absolute; left: 12px; bottom: 12px; z-index: 7; padding: 5px 9px 4px; border: 1px solid rgba(30,36,56,.13); border-radius: 999px; background: rgba(251,248,240,.88); color: var(--ink-soft); font-size: 8px; font-weight: 600; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; pointer-events: none; backdrop-filter: blur(4px); }
 
 /* План этажа с мебелью: при наведении остаётся только выбранная квартира */
-.bti-wrap { cursor: zoom-in; outline: none; touch-action: manipulation; }
-.bti-wrap.is-zoomed { cursor: zoom-out; }
+.bti-wrap { cursor: default; outline: none; touch-action: manipulation; }
+.bti-wrap.is-zoomed { cursor: default; }
 .bti-wrap.is-zoomed .bti-canvas { opacity: 0; visibility: hidden; }
 .bti-wrap.is-zoomed .bti-isolated { opacity: 1; visibility: visible; transform: scale(1); }
 .bti-wrap .compass--bti { transition: opacity .18s ease, visibility .18s ease; }
@@ -930,6 +942,10 @@ body.modal-open { overflow: hidden; }
   .compass--plan, .compass--bti, .compass--3d { width: 52px; height: 52px; }
   .bti-state { top: 9px; left: 9px; padding: 5px 8px 4px; font-size: 7.5px; }
   .bti-isolated { padding: 8px 8px 9px; }
+  .bti-meta .media-caption { padding: 10px 12px 5px; font-size: 11px; }
+  .bti-actions { gap: 6px 16px; padding: 0 12px 10px; }
+  .bti-return, .bti-all-link { gap: 7px; font-size: 9px; letter-spacing: .1em; }
+  .bti-return svg, .bti-all-link svg { width: 16px; height: 16px; }
   .threeD-orientation { left: 8px; bottom: 8px; padding: 4px 7px 3px; font-size: 7px; }
   .yield-calc { margin-bottom: 13px; padding: 11px 12px 10px; }
   .yield-head h3 { font-size: 21px; }

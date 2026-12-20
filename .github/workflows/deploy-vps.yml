@@ -71,6 +71,13 @@ jobs:
             grep -q "data-iso-note=\"Лоджии: 2,3 + 6,4 м²\"" /srv/dombay/kvartira/14/index.html
             grep -q "\.bti-isolated" /srv/dombay/kvartira/apartment.css
             grep -q "btiIso" /srv/dombay/kvartira/apartment.js
+            grep -q "id=\"btiHotspots\"" /srv/dombay/kvartira/24/index.html
+            grep -q "window.BTI_APARTMENTS = " /srv/dombay/kvartira/24/index.html
+            grep -q "id=\"btiReturnBtn\"" /srv/dombay/kvartira/24/index.html
+            grep -q "id=\"btiPreview\"" /srv/dombay/kvartira/24/index.html
+            grep -q "id=\"btiAllLink\"" /srv/dombay/kvartira/24/index.html
+            grep -q "\.bti-hotspots" /srv/dombay/kvartira/apartment.css
+            grep -q "showBtiPreview" /srv/dombay/kvartira/apartment.js
             test -f /srv/dombay/photos/dombay/scenes/lake.jpg
             grep -q "hero-night-snow" /srv/dombay/concepts/main-showcase.html
             grep -q "hero-night-snow-wide.jpg" /srv/dombay/concepts/main-showcase.html
@@ -222,6 +229,13 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -q 'id="btiIsoImg" src="../../plans/apartments/14/site.png"' && echo LIVE_APT14_BTI_ISOLATE_MARKUP_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/31/ | grep -q 'data-iso-note="Лоджий и балконов нет"' && echo LIVE_APT31_ISO_NOTE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.bti-isolated' && echo LIVE_BTI_ISOLATE_CSS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiHotspots"' && echo LIVE_APT24_HOTSPOTS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'window.BTI_APARTMENTS = ' && echo LIVE_APT24_FLOOR_DATA_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiReturnBtn"' && echo LIVE_APT24_RETURN_BTN_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiPreview"' && echo LIVE_APT24_TOOLTIP_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiAllLink"' && echo LIVE_APT24_ALL_LINK_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.bti-hotspots' && echo LIVE_BTI_HOTSPOTS_CSS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q 'showBtiPreview' && echo LIVE_BTI_PREVIEW_JS_OK
           for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33; do
             test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/apartments/$n/site.png | wc -c)" -gt 50000 || { echo "LIVE_CUTOUT_$n_TOO_SMALL"; exit 1; }
           done; echo LIVE_APT_33_CUTOUTS_OK

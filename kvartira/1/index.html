@@ -120,10 +120,11 @@
   <p class="media-caption"><b>Условный 3D-план.</b> Демонстрационный образец. Здесь появится объёмная модель этой квартиры, когда вы пришлёте 3D-модели планировок.</p>
 </div>
 <div class="media-panel" data-panel="bti" hidden>
-  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Без лоджий" aria-label="План этажа с мебелью. Наведите курсор на план — останется только квартира №1.">
+  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Без лоджий" aria-label="План этажа с мебелью. Наведите на выделенную квартиру №1, чтобы увеличить её. Наведите на номер другой квартиры, чтобы увидеть цену и площадь; нажмите, чтобы открыть её карточку.">
     <div class="bti-canvas" id="btiCanvas">
       <img id="btiImg" src="../../plans/floor-0-plan.jpg" alt="Цокольный этаж: план с мебелью, квартира №1 выделена" />
       <div class="bti-highlight" id="btiHighlight" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30.406 30.056L37.730 30.056L37.730 37.372L37.258 37.372L30.406 37.372ZM30.406 15.016L37.730 15.016L37.730 29.040L30.406 29.040ZM20.498 37.372L20.498 10.794L28.338 10.794L28.338 15.016L29.688 15.016L29.688 37.372L28.338 37.372Z" fill-rule="evenodd"></path></svg></div>
+      <div class="bti-hotspots" id="btiHotspots"></div>
     </div>
     <div class="bti-isolated" id="btiIso" aria-hidden="true">
       <img id="btiIsoImg" src="../../plans/apartments/1/site.png" alt="Квартира №1 крупно: план с мебелью" draggable="false" />
@@ -131,7 +132,20 @@
     <span class="bti-state" id="btiState">Весь этаж</span>
     <div class="compass compass--bti" data-compass role="img" aria-label="Стороны света на плане БТИ: север — справа-вверх, восток — справа-вниз, юг — слева-вниз, запад — слева-вверх"></div>
   </div>
-  <p class="media-caption" id="btiCaption"></p>
+  <div class="bti-meta">
+    <p class="media-caption" id="btiCaption"></p>
+    <div class="bti-actions">
+      <button class="bti-return" id="btiReturnBtn" type="button" hidden>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 10H3.8M9 4.8 3.8 10 9 15.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Вернуться на этаж
+      </button>
+      <a class="bti-all-link" id="btiAllLink" href="../../concepts/apartments-test.html#plan">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 10H3.8M9 4.8 3.8 10 9 15.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ко всем квартирам
+      </a>
+    </div>
+  </div>
+  <div class="plan-preview" id="btiPreview" role="tooltip" hidden></div>
 </div>
         </div>
       </section>
@@ -305,6 +319,7 @@
   </div>
 </footer>
 
+<script>window.BTI_APARTMENTS = [{"n":1,"bti":1,"floor":0,"status":"free","area":32.0,"extra":0.0,"m2":250000,"total":8000000,"bbox":[20.498,10.794,37.73,37.372],"pin":[24.379,21.323],"shape":"M30.406 30.056L37.730 30.056L37.730 37.372L37.258 37.372L30.406 37.372ZM30.406 15.016L37.730 15.016L37.730 29.040L30.406 29.040ZM20.498 37.372L20.498 10.794L28.338 10.794L28.338 15.016L29.688 15.016L29.688 37.372L28.338 37.372Z","vis":false}];</script>
 <script src="../apartment.js"></script>
 <script src="../../concepts/sitewide.js"></script>
 </body>

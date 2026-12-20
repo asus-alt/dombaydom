@@ -137,10 +137,11 @@
   <p class="media-caption"><b>Условный 3D-план.</b> Демонстрационный образец. Здесь появится объёмная модель этой квартиры, когда вы пришлёте 3D-модели планировок.</p>
 </div>
 <div class="media-panel" data-panel="bti" hidden>
-  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Лоджий и балконов нет" aria-label="План этажа с мебелью. Наведите курсор на план — останется только квартира №31.">
+  <div class="bti-wrap" id="btiWrap" tabindex="0" role="group" data-iso-note="Лоджий и балконов нет" aria-label="План этажа с мебелью. Наведите на выделенную квартиру №31, чтобы увеличить её. Наведите на номер другой квартиры, чтобы увидеть цену и площадь; нажмите, чтобы открыть её карточку.">
     <div class="bti-canvas" id="btiCanvas">
       <img id="btiImg" src="../../plans/floor-7-plan.jpg" alt="Седьмой этаж: план с мебелью, квартира №31 выделена" />
       <div class="bti-highlight" id="btiHighlight" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M59.476 82.491L40.561 82.491L40.561 68.959L47.155 68.959L47.155 71.844L47.515 71.844L47.515 68.454L47.515 58.732L59.476 58.732ZM40.561 68.450L40.564 58.732L47.155 58.732L47.155 68.450Z" fill-rule="evenodd"></path></svg></div>
+      <div class="bti-hotspots" id="btiHotspots"></div>
     </div>
     <div class="bti-isolated" id="btiIso" aria-hidden="true">
       <img id="btiIsoImg" src="../../plans/apartments/31/site.png" alt="Квартира №31 крупно: план с мебелью" draggable="false" />
@@ -148,7 +149,20 @@
     <span class="bti-state" id="btiState">Весь этаж</span>
     <div class="compass compass--bti" data-compass role="img" aria-label="Стороны света на плане БТИ: север — справа-вверх, восток — справа-вниз, юг — слева-вниз, запад — слева-вверх"></div>
   </div>
-  <p class="media-caption" id="btiCaption"></p>
+  <div class="bti-meta">
+    <p class="media-caption" id="btiCaption"></p>
+    <div class="bti-actions">
+      <button class="bti-return" id="btiReturnBtn" type="button" hidden>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 10H3.8M9 4.8 3.8 10 9 15.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Вернуться на этаж
+      </button>
+      <a class="bti-all-link" id="btiAllLink" href="../../concepts/apartments-test.html#plan">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 10H3.8M9 4.8 3.8 10 9 15.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Ко всем квартирам
+      </a>
+    </div>
+  </div>
+  <div class="plan-preview" id="btiPreview" role="tooltip" hidden></div>
 </div>
         </div>
       </section>
@@ -280,6 +294,7 @@
   </div>
 </footer>
 
+<script>window.BTI_APARTMENTS = [{"n":29,"bti":29,"floor":7,"status":"free","area":39.7,"extra":16.2,"m2":350000,"total":16730000,"bbox":[60.674,21.824,88.851,57.036],"pin":[66.667,35.309],"shape":"M60.674 21.829L61.304 21.829L61.304 21.824L79.469 21.824L79.469 45.157L60.674 45.157ZM88.851 45.157L80.218 45.157L80.218 21.824L88.851 21.824ZM65.919 46.854L72.320 46.854L72.320 57.036L65.919 57.036Z","vis":false},{"n":30,"bti":30,"floor":7,"status":"free","area":41.0,"extra":15.8,"m2":350000,"total":17115000,"bbox":[60.674,46.854,88.851,82.491],"pin":[67.389,70.92],"shape":"M60.677 58.732L79.469 58.732L79.469 82.491L60.674 82.491ZM80.218 58.732L88.851 58.732L88.851 82.491L80.218 82.491ZM83.471 57.036L73.069 57.036L73.069 46.854L74.867 46.854L74.867 50.672L83.471 50.672Z","vis":false},{"n":31,"bti":31,"floor":7,"status":"free","area":35.0,"extra":0.0,"m2":300000,"total":10500000,"bbox":[40.561,58.732,59.476,82.491],"pin":[51.109,70.92],"shape":"M59.476 82.491L40.561 82.491L40.561 68.959L47.155 68.959L47.155 71.844L47.515 71.844L47.515 68.454L47.515 58.732L59.476 58.732ZM40.561 68.450L40.564 58.732L47.155 58.732L47.155 68.450Z","vis":true},{"n":32,"bti":32,"floor":7,"status":"free","area":39.1,"extra":16.2,"m2":300000,"total":14160000,"bbox":[11.542,51.105,39.362,82.491],"pin":[32.992,70.92],"shape":"M20.178 82.491L11.542 82.491L11.542 58.732L20.178 58.732ZM20.927 58.732L39.362 58.732L39.362 82.491L20.927 82.491ZM27.393 57.036L17.495 57.036L17.495 51.105L27.393 51.105Z","vis":false},{"n":33,"bti":33,"floor":7,"status":"free","area":38.8,"extra":15.3,"m2":400000,"total":18580000,"bbox":[11.542,21.82,39.345,57.036],"pin":[33.658,35.304],"shape":"M39.345 45.156L20.986 45.156L20.986 21.821L38.716 21.824L38.716 21.829L39.345 21.829ZM20.237 45.156L11.542 45.156L11.542 21.820L20.237 21.821ZM27.993 46.853L34.534 46.853L34.534 57.036L27.993 57.036Z","vis":false}];</script>
 <script src="../apartment.js"></script>
 <script src="../../concepts/sitewide.js"></script>
 </body>
