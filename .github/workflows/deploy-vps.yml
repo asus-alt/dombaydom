@@ -66,11 +66,11 @@ jobs:
             test -f /srv/dombay/plans/apartments/1/site.png
             test -f /srv/dombay/plans/apartments/14/site.png
             test -f /srv/dombay/plans/apartments/33/site.png
-            grep -q 'id="btiIso"' /srv/dombay/kvartira/14/index.html
-            grep -q 'plans/apartments/14/site.png' /srv/dombay/kvartira/14/index.html
-            grep -q 'data-iso-note="Лоджии: 2,3 + 6,4 м²"' /srv/dombay/kvartira/14/index.html
-            grep -q '\.bti-isolated' /srv/dombay/kvartira/apartment.css
-            grep -q 'btiIso' /srv/dombay/kvartira/apartment.js
+            grep -q "id=\"btiIso\"" /srv/dombay/kvartira/14/index.html
+            grep -q "plans/apartments/14/site.png" /srv/dombay/kvartira/14/index.html
+            grep -q "data-iso-note=\"Лоджии: 2,3 + 6,4 м²\"" /srv/dombay/kvartira/14/index.html
+            grep -q "\.bti-isolated" /srv/dombay/kvartira/apartment.css
+            grep -q "btiIso" /srv/dombay/kvartira/apartment.js
             test -f /srv/dombay/photos/dombay/scenes/lake.jpg
             grep -q "hero-night-snow" /srv/dombay/concepts/main-showcase.html
             grep -q "hero-night-snow-wide.jpg" /srv/dombay/concepts/main-showcase.html
