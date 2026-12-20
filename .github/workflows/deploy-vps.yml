@@ -78,6 +78,10 @@ jobs:
             grep -q "id=\"btiAllLink\"" /srv/dombay/kvartira/24/index.html
             grep -q "\.bti-hotspots" /srv/dombay/kvartira/apartment.css
             grep -q "showBtiPreview" /srv/dombay/kvartira/apartment.js
+            grep -q "function setBtiSelected" /srv/dombay/kvartira/apartment.js
+            grep -q "\.apt-shape\.is-selected" /srv/dombay/kvartira/apartment.css
+            grep -Fq "нажмите, чтобы выбрать её на плане" /srv/dombay/kvartira/24/index.html
+            ! grep -q "window.location.href" /srv/dombay/kvartira/apartment.js
             test -f /srv/dombay/photos/dombay/scenes/lake.jpg
             grep -q "hero-night-snow" /srv/dombay/concepts/main-showcase.html
             grep -q "hero-night-snow-wide.jpg" /srv/dombay/concepts/main-showcase.html
@@ -236,6 +240,10 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiAllLink"' && echo LIVE_APT24_ALL_LINK_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.bti-hotspots' && echo LIVE_BTI_HOTSPOTS_CSS_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q 'showBtiPreview' && echo LIVE_BTI_PREVIEW_JS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q "function setBtiSelected" && echo LIVE_BTI_SELECT_JS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.apt-shape\.is-selected' && echo LIVE_BTI_SELECT_CSS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -Fq "нажмите, чтобы выбрать её на плане" && echo LIVE_BTI_SELECT_LABEL_OK
+          ! curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q "window.location.href" && echo LIVE_BTI_SELECT_NO_NAV_OK
           for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33; do
             test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/apartments/$n/site.png | wc -c)" -gt 50000 || { echo "LIVE_CUTOUT_$n_TOO_SMALL"; exit 1; }
           done; echo LIVE_APT_33_CUTOUTS_OK

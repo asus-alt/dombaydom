@@ -650,7 +650,7 @@ body.modal-open { overflow: hidden; }
 .bti-hotspots .plan-shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .bti-hotspots .apt-shape { fill: transparent; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; transition: fill .18s, stroke .18s; }
 .bti-hotspots .apt-shape:hover { fill: rgba(96,55,61,.08); stroke: rgba(96,55,61,.5); }
-.bti-hotspots .apt-shape.is-current { cursor: zoom-in; }
+.bti-hotspots .apt-shape.is-selected { cursor: zoom-in; }
 .bti-isolated { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 18px 28px 20px; background: #fff; opacity: 0; visibility: hidden; transform: scale(.985); transition: opacity .2s ease, transform .26s cubic-bezier(.22,.7,.2,1), visibility .2s ease; pointer-events: none; }
 .bti-isolated img { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; user-select: none; -webkit-user-drag: none; }
 .bti-meta { border-top: 1px solid var(--line); background: var(--cream); }
