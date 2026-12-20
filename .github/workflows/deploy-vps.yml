@@ -131,7 +131,7 @@ jobs:
             grep -q "open-space-24.jpg" /srv/dombay/concepts/apartments-test.html
             grep -q "visual-24.jpg" /srv/dombay/concepts/apartments-test.html
             grep -q "5 визуализаций" /srv/dombay/concepts/apartments-test.html
-            grep -q "window.APARTMENTS = [{\"n\":1,\"bti\":1," /srv/dombay/concepts/apartments-test.html
+            grep -Fq "window.APARTMENTS = [{\"n\":1,\"bti\":1," /srv/dombay/concepts/apartments-test.html
             grep -q "id=\"planShapes\"" /srv/dombay/concepts/apartments-test.html
             ! grep -q "номер заказчика" /srv/dombay/concepts/apartments-test.html
             ! grep -q "№28 — шоурум" /srv/dombay/concepts/apartments-test.html
@@ -171,7 +171,7 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/media.html | grep -q a5b6ea3e9fbec4fd57ef14d0de50f14e && echo LIVE_VIDEO_WINTER_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q open-space-24.jpg && echo LIVE_APARTMENTS_24_BEFORE_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q "5 визуализаций" && echo LIVE_APARTMENTS_COUNT_OK
-          curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q 'window.APARTMENTS = [{"n":1,"bti":1,' && echo LIVE_APARTMENTS_CANONICAL_DATA_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -Fq 'window.APARTMENTS = [{"n":1,"bti":1,' && echo LIVE_APARTMENTS_CANONICAL_DATA_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/apartments-test.html | grep -q 'id="planShapes"' && echo LIVE_APARTMENTS_SHAPES_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/apartments/visual-24.jpg | wc -c)" -gt 50000 && echo LIVE_APARTMENTS_ASSET_24_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/photos/apartments/visual-15.jpg | wc -c)" -gt 50000 && echo LIVE_APARTMENTS_ASSET_15_OK
