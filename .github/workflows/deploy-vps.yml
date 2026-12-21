@@ -29,6 +29,9 @@ jobs:
             concepts/privacy.html \
             concepts/sitewide.css \
             concepts/sitewide.js \
+            concepts/commercial.html \
+            concepts/commercial-2026-12-21.pdf \
+            data/commercial-2026-12-21.js \
             kvartira \
             brand/logo-dark-horiz-trim.png \
             photos/showcase-light/hero-night-snow.jpg \
@@ -60,6 +63,19 @@ jobs:
             rm -rf /srv/dombay/kvartira/[0-9]*
             rm -f /srv/dombay/photos/apartments/open-space-16.jpg /srv/dombay/photos/apartments/visual-16.jpg /srv/dombay/photos/apartments/open-space-19.jpg /srv/dombay/photos/apartments/visual-19.jpg /srv/dombay/photos/apartments/open-space-32.jpg /srv/dombay/photos/apartments/visual-32.jpg
             tar -xzf /tmp/dombay-visual-update.tgz -C /srv/dombay
+            test -f /srv/dombay/concepts/commercial.html
+            test -f /srv/dombay/concepts/commercial-2026-12-21.pdf
+            test -f /srv/dombay/data/commercial-2026-12-21.js
+            test -f /srv/dombay/plans/bti/commercial/floor-1.png
+            test -f /srv/dombay/plans/bti/commercial/floor-minus1.png
+            test ! -e /srv/dombay/concepts/investor.html
+            grep -q "state--free" /srv/dombay/concepts/commercial.html
+            grep -q "Нажмите на название — покажем помещение на плане выше." /srv/dombay/concepts/commercial.html
+            grep -q "\"status\":\"free\"" /srv/dombay/data/commercial-2026-12-21.js
+            ! grep -q "№43" /srv/dombay/concepts/commercial.html
+            ! grep -q "Итог по продаже" /srv/dombay/concepts/commercial.html
+            grep -q "commercial.html" /srv/dombay/concepts/main-showcase.html
+            grep -q "commercial.html" /srv/dombay/kvartira/17/index.html
             test ! -e /srv/dombay/kvartira/34
             test -f /srv/dombay/kvartira/1/index.html
             test -f /srv/dombay/kvartira/33/index.html
@@ -232,6 +248,18 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "f-policy" && echo LIVE_APARTMENT_POLICY_LINK_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Что уже есть" && echo LIVE_OPEN_SPACE_INFO_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q "Коммерческие помещения" && echo LIVE_HERO_COMMERCIAL_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial.html | grep -q "Помещения <em>для вашего дела</em>" && echo LIVE_COMMERCE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial.html | grep -q "state--free" && echo LIVE_COMMERCE_STATUS_OK
+          ! curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial.html | grep -q "№43" && echo LIVE_COMMERCE_NO_43_OK
+          ! curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial.html | grep -q "Итог по продаже" && echo LIVE_COMMERCE_NO_TOTAL_FOOT_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial.html | grep -q "Нажмите на название — покажем помещение на плане выше." && echo LIVE_COMMERCE_HINT_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q 'href="commercial.html"' && echo LIVE_COMMERCE_MENU_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/brokers.html | grep -q 'href="commercial.html"' && echo LIVE_COMMERCE_BROKERS_MENU_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q 'concepts/commercial.html' && echo LIVE_COMMERCE_APARTMENT_MENU_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial-2026-12-21.pdf | wc -c)" -gt 500000 && echo LIVE_COMMERCE_PDF_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/data/commercial-2026-12-21.js | wc -c)" -gt 10000 && echo LIVE_COMMERCE_DATA_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/bti/commercial/floor-minus1.png | wc -c)" -gt 100000 && echo LIVE_COMMERCE_PLAN_OK
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://rdevlp.ru/dombaydom/concepts/investor.html); test "$code" = 404 || { echo "LIVE_INVESTOR_NOT_PUBLISHED=$code"; exit 1; }; echo LIVE_INVESTOR_NOT_PUBLISHED_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "renoCheck" && echo LIVE_APT17_RENO_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "Квартира №17" && echo LIVE_APT17_PAGE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/15/ | grep -q "ba-range" && echo LIVE_APT15_VISUAL_OK
