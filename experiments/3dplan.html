@@ -389,5 +389,15 @@
 <script src="../../data/apt15-3d.js"></script>
 <script src="../apt3d.js"></script>
 <script src="../../concepts/sitewide.js"></script>
+  <script>
+  (function () {
+    function open3d() {
+      var t = document.querySelector('.media-tab[data-view="3d"]');
+      if (t && t.getAttribute('aria-pressed') !== 'true') t.click();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open3d);
+    else open3d();
+  })();
+  </script>
 </body>
 </html>
