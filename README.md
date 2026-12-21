@@ -4,6 +4,8 @@
 
 🔗 **Демо:** https://rdevlp.ru/dombaydom/ · зеркало GitHub Pages: https://asus-alt.github.io/dombaydom/
 
+Экспериментальные короткие адреса на VPS: **[rdevlp.ru/3dplan](https://rdevlp.ru/3dplan)** (3D-план квартиры №15) и **[rdevlp.ru/investor](https://rdevlp.ru/investor)** (калькулятор доходности). В меню сайта они не добавлены; страницы закрыты `noindex`.
+
 ![Главная страница](preview/main.jpg)
 
 ## Страницы
@@ -14,6 +16,9 @@
 | [concepts/dombay-fullscreen.html](concepts/dombay-fullscreen.html) | «Курорт Домбай»: 6 слайдов + галерея |
 | [concepts/apartments-test.html](concepts/apartments-test.html) | Каталог: 33 квартиры, план этажа, визуализации, ссылки на отдельные страницы |
 | [kvartira/17/index.html](kvartira/17/index.html) | Отдельная страница квартиры №17 (и ещё 32 по адресам kvartira/<n>/) |
+| [concepts/commercial.html](concepts/commercial.html) | Коммерция: 11 помещений, планы БТИ 1 этажа и цоколя, конфигуратор №45, таблица цен и PDF |
+| [concepts/investor.html](concepts/investor.html) | Инвестору: калькулятор доходности по 31 квартире, сценарии, методика и ссылка на Домклик (прототип) |
+| [experiments/3dplan.html](experiments/3dplan.html) · [experiments/investor.html](experiments/investor.html) | HTML-обёртки для коротких адресов `/3dplan` и `/investor` на VPS (вставляются `<base href="/dombaydom/…">`) |
 | [concepts/privacy.html](concepts/privacy.html) | Политика обработки персональных данных в стиле сайта; ссылка из формы и подвала, в меню не вынесена |
 | concepts/about-fullscreen.html, main-luxury.html, dombay-resort.html | предыдущие прототипы |
 | concepts/variant-a-russia.html, variant-b-europe.html, variant-c-hybrid.html | варианты оформления |
@@ -21,10 +26,13 @@
 ## Что внутри
 
 - `concepts/` — HTML-страницы и `media/` (новогодняя заставка: 3 версии видео + постеры), общие `sitewide.css` / `sitewide.js` для кнопки «Наверх»;
+- `sitewide.css` / `sitewide.js` также добавляют кнопку мессенджеров в шапку: круглая кнопка, по клику — карточка с WhatsApp, Telegram, MAX и почтой (на всех активных страницах и 33 страницах квартир);
 - `kvartira/` — 33 отдельные страницы квартир, общие `apartment.css` и `apartment.js`;
+- `kvartira/15/` — у квартиры №15 есть интерактивная вкладка «3D-план» (`apt3d.css`, `apt3d.js`); Three.js лежит локально в `vendor/three/`;
 - `photos/` — фото дома, интерьеров и Курорта Домбай;
 - `brand/` — логотипы и фирменные материалы;
 - `plans/` — планы этажей и визуализации;
+- `server/` — конфиги установки VPS (приём заявок и короткие адреса `/3dplan`, `/investor`);
 - `preview/` — превью для этого README.
 
 ## Как смотреть
