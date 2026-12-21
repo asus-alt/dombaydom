@@ -146,15 +146,31 @@ def safe_int(value, default: int = 0) -> int:
 
 
 def extract_phone(raw: str) -> tuple[str, bool, str]:
-    """Возвращает (digits, complete, normalized). Нормализуем только полный номер."""
-    digits = re.sub(r"\D", "", raw or "")
+    """Возвращает (digits, complete, normalized).
+
+    Российские номера без плюса (10 цифр или 8+10) по-прежнему приводим к +7.
+    Если ввод начинается с «+», принимаем код любой страны: для +7 нужно ровно
+    11 цифр, для остальных — от 8 до 15 цифр (E.164). Так семёрку в поле можно
+    стереть и ввести телефон с другим кодом.
+    """
+    s = str(raw or "").strip()
+    digits = re.sub(r"\D", "", s)
+    if not s.startswith("+"):
+        if len(digits) == 11 and digits[0] == "8":
+            digits = "7" + digits[1:]
+        elif len(digits) == 10:
+            digits = "7" + digits
     normalized = ""
     complete = False
-    if len(digits) == 11 and digits[0] == "8":
-        digits = "7" + digits[1:]
-    elif len(digits) == 10:
-        digits = "7" + digits
-    if len(digits) == 11 and digits[0] == "7":
+    if s.startswith("+"):
+        if digits[:1] == "7":
+            if len(digits) == 11:
+                normalized = "+" + digits
+                complete = True
+        elif 8 <= len(digits) <= 15:
+            normalized = "+" + digits
+            complete = True
+    elif len(digits) == 11 and digits[0] == "7":
         normalized = "+" + digits
         complete = True
     return digits[:20], complete, normalized
@@ -463,7 +479,7 @@ class LeadHandler(BaseHTTPRequestHandler):
                 return
             # submit
             if not card["phone_complete"] or not card["phone_normalized"]:
-                raise ApiError(400, "invalid_phone", "Введите телефон полностью: +7 и 10 цифр")
+                raise ApiError(400, "invalid_phone", "Введите телефон полностью: код страны и номер — от 8 до 15 цифр")
             if not truthy(payload.get("consent")):
                 raise ApiError(400, "consent_required", "Нужно согласие на обработку персональных данных")
             if not card["name"] and not card["phone_raw"]:

@@ -1,6 +1,6 @@
 # Приёмник формы «Оставить контакты» (site-2026)
 
-Статус на 16.12.2026: **форма и автосохранение работают, карточки копятся в SQLite на VPS. CRM и Telegram НЕ подключены** — по решению владельца ждём, пока появится CRM, куда вести заявки. Вторая точка после CRM — дубликат в Telegram. Это только записанный план, не реализованная интеграция.
+Статус на 16.12.2026: **форма и автосохранение работают, карточки копятся в SQLite на VPS. CRM и Telegram НЕ подключены.** CRM настраивают маркетологи — нужно связаться с ними и настроить связку сайта с CRM через вебхуки/API (внесено в ТЗ v3 и план продаж); вторая точка после CRM — дубликат в Telegram. Это только записанный план, не реализованная интеграция.
 
 ## Что происходит
 
@@ -8,7 +8,7 @@
 - Клик открывает форму: «Как к вам обращаться» (необязательно) и «Телефон» (обязательно), кнопка «Оставить контакты».
 - Через 800 мс после последнего ввода, при уходе с поля (`blur`) и при уходе со страницы (`visibilitychange`/`pagehide`, через `navigator.sendBeacon`) уходит снимок введённых данных.
 - У каждого визита в `sessionStorage` свой `session_id`. Все снимки обновляют одну строку `lead_cards`; количество снимков — в `snapshots`. Черновик остаётся `draft`.
-- Нажатие «Оставить контакты» проверяет телефон (нужно 10 цифр после +7/8), отправляет `POST .../submit`, карточка того же `session_id` становится `submitted`. Повторный submit идемпотентен.
+- Нажатие «Оставить контакты» проверяет телефон: по умолчанию в поле уже стоит «+7» (семёрку можно стереть и ввести другой код страны). Для +7 нужно 11 цифр, для других кодов — от 8 до 15 цифр; российские номера без плюса (10 цифр или 8+10) тоже принимаются. Затем `POST .../submit`, карточка того же `session_id` становится `submitted`. Повторный submit идемпотентен.
 - При закрытии вкладки/уходе последний ввод уходит через `sendBeacon` с типом `text/plain;charset=utf-8` (простой CORS-запрос без preflight; JSON внутри). Сервер принимает `application/json` и `text/plain` с JSON.
 - `sendBeacon` не используется для «конвертации»: статус `submitted` ставит только явное нажатие кнопки.
 
@@ -21,7 +21,7 @@
 
 ## Таблица `lead_cards` (главные поля)
 
-`id`, `session_id` (уникальный), `status` (`draft`/`submitted`), `created_at`, `updated_at`, `first_seen`, `last_seen`, `submitted_at`, `name`, `phone_raw`, `phone_digits`, `phone_normalized` (`+7XXXXXXXXXX` только для полного номера), `phone_complete`, `page`, `referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `elapsed_ms`, `snapshots`, `last_reason` (`input`/`blur`/`open`/`hidden`/`pagehide`/`submit`/`queued`), `source`, `ip`, `user_agent`, `viewport`, `notice_shown`, `consent`.
+`id`, `session_id` (уникальный), `status` (`draft`/`submitted`), `created_at`, `updated_at`, `first_seen`, `last_seen`, `submitted_at`, `name`, `phone_raw`, `phone_digits`, `phone_normalized` (`+` и цифры только для полного номера: `+7XXXXXXXXXX` или международный номер с другим кодом страны), `phone_complete`, `page`, `referrer`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `elapsed_ms`, `snapshots`, `last_reason` (`input`/`blur`/`open`/`hidden`/`pagehide`/`submit`/`queued`), `source`, `ip`, `user_agent`, `viewport`, `notice_shown`, `consent`.
 
 Срок хранения: **старые черновики (`draft`) старше 90 дней удаляются автоматически** (проверка при старте и раз в 6 часов). Отправленные заявки автоматически не удаляются. Срок задаётся `DW_LEADS_DRAFT_RETENTION_DAYS` (0 — отключить).
 

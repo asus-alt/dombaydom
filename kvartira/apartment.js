@@ -56,6 +56,52 @@
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { setView(t.dataset.view); }); });
 
+  // ---------- кнопка «Написать»: меню каналов по наведению и по нажатию ----------
+  var contactMenus = [];
+  function setContactMenu(st, on, sticky) {
+    if (on) contactMenus.forEach(function (o) { if (o !== st && o.open) setContactMenu(o, false, false); });
+    st.open = !!on;
+    st.sticky = !!(on && sticky);
+    st.root.classList.toggle('is-open', st.open);
+    st.btn.setAttribute('aria-expanded', String(st.open));
+    st.menu.setAttribute('aria-hidden', String(!st.open));
+  }
+  $$('[data-apt-contact]').forEach(function (root) {
+    var btn = $('.apt-contact__toggle', root), menu = $('.apt-contact__menu', root);
+    if (!btn || !menu) return;
+    var st = { root: root, btn: btn, menu: menu, open: false, sticky: false };
+    contactMenus.push(st);
+    root.addEventListener('pointerenter', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (!st.open) setContactMenu(st, true, false);
+    });
+    root.addEventListener('pointerleave', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (st.open && !st.sticky) setContactMenu(st, false, false);
+    });
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (st.open && st.sticky) setContactMenu(st, false, false);
+      else setContactMenu(st, true, true);
+    });
+    root.addEventListener('focusout', function (e) {
+      if (!st.open || st.sticky) return;
+      if (!e.relatedTarget || !root.contains(e.relatedTarget)) setContactMenu(st, false, false);
+    });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      e.preventDefault(); setContactMenu(st, false, false); btn.focus();
+    });
+  });
+  if (contactMenus.length) {
+    document.addEventListener('pointerdown', function (e) {
+      contactMenus.forEach(function (st) { if (st.open && !st.root.contains(e.target)) setContactMenu(st, false, false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') contactMenus.forEach(function (st) { if (st.open) setContactMenu(st, false, false); });
+    });
+  }
+
   // ---------- «до / после» визуализации ----------
   var baRoot = $('#aptBA');
   var baRange = $('#baRange');
@@ -74,7 +120,7 @@
     syncBa(baRange.value);
   }
 
-  // ---------- план этажа с мебелью: номера, подсказки и изоляция квартиры ----------
+  // ---------- план этажа БТИ без мебели: номера, подсказки и изоляция квартиры ----------
   var btiPanel = $('[data-panel="bti"]');
   var btiWrap = $('#btiWrap');
   var btiCanvas = $('#btiCanvas');
@@ -118,7 +164,7 @@
     setBtiSelected(btiSelected);
   }
   function btiAriaLabel() {
-    return 'План этажа с мебелью. Наведите на выделенную квартиру №' + btiSelected + ', чтобы увеличить её. Наведите на номер другой квартиры, чтобы увидеть цену и площадь; нажмите, чтобы выбрать её на плане.';
+    return 'План этажа БТИ без мебели. Наведите на выделенную квартиру №' + btiSelected + ', чтобы увеличить её. Наведите на номер другой квартиры, чтобы увидеть цену и площадь; нажмите, чтобы выбрать её на плане.';
   }
   function setBtiSelected(n) {
     var a = btiByN[n];
@@ -132,19 +178,19 @@
     });
     $$('#btiHotspots .apt-shape').forEach(function (s) { s.classList.toggle('is-selected', Number(s.dataset.n) === n); });
     if (btiHighlight) { var hp = btiHighlight.querySelector('path'); if (hp) hp.setAttribute('d', a.shape); }
-    if (btiImg) btiImg.alt = (body.dataset.floorLabel || 'План этажа') + ': план с мебелью, квартира №' + n + ' выделена';
-    if (btiIsoImg) { btiIsoImg.src = '../../plans/apartments/' + n + '/site.png'; btiIsoImg.alt = 'Квартира №' + n + ' крупно: план с мебелью'; }
+    if (btiImg) btiImg.alt = (body.dataset.floorLabel || 'План этажа') + ': план БТИ без мебели, квартира №' + n + ' выделена';
+    if (btiIsoImg) { btiIsoImg.src = '../../plans/apartments/' + n + '/bti.png'; btiIsoImg.alt = 'Квартира №' + n + ' крупно: план БТИ без мебели'; }
     if (btiWrap) btiWrap.setAttribute('aria-label', btiAriaLabel());
-    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + n + ' · с мебелью' : 'Весь этаж';
+    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + n + ' · план БТИ' : 'Весь этаж';
     setBtiCaption();
     if (btiPreview && !btiPreview.hidden && btiPreviewN === n) btiPreview.innerHTML = btiPreviewHTML(a);
   }
   function btiCaptionFor() {
     var fine = hoverFine.matches;
-    if (btiZoomed) return 'Квартира №' + btiSelected + ' с мебелью — на плане только она.' + btiIsoNote() + ' ' + (fine ? 'Нажмите «Вернуться на этаж» или уберите курсор с плана — вернётся весь этаж.' : 'Нажмите «Вернуться на этаж» или коснитесь плана ещё раз — вернётся весь этаж.');
+    if (btiZoomed) return 'Квартира №' + btiSelected + ' крупно — план БТИ без мебели.' + btiIsoNote() + ' ' + (fine ? 'Нажмите «Вернуться на этаж» или уберите курсор с плана — вернётся весь этаж.' : 'Нажмите «Вернуться на этаж» или коснитесь плана ещё раз — вернётся весь этаж.');
     var floor = body.dataset.floorLabel || 'План этажа';
-    if (fine) return floor + ' · план с мебелью. Наведите на выделенную квартиру №' + btiSelected + ' — она останется одна. Наведите на другой номер — покажу цену и площадь; нажмите, чтобы выбрать её на плане.';
-    return floor + ' · план с мебелью. Коснитесь выделенной квартиры №' + btiSelected + ' — она останется одна. Коснитесь номера другой квартиры, чтобы выбрать её на плане.';
+    if (fine) return floor + ' · план БТИ без мебели. Наведите на выделенную квартиру №' + btiSelected + ' — она останется одна. Наведите на другой номер — покажу цену и площадь; нажмите, чтобы выбрать её на плане.';
+    return floor + ' · план БТИ без мебели. Коснитесь выделенной квартиры №' + btiSelected + ' — она останется одна. Коснитесь другой квартиры или её номера, чтобы выбрать её на плане.';
   }
   function btiTarget(e) { return e.target && e.target.closest ? e.target.closest('.apt-shape, .pin') : null; }
   function setBtiHoverPin(n) {
@@ -201,7 +247,7 @@
     btiZoomed = !!on;
     btiWrap.classList.toggle('is-zoomed', btiZoomed);
     if (btiIso) btiIso.setAttribute('aria-hidden', btiZoomed ? 'false' : 'true');
-    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + btiSelected + ' · с мебелью' : 'Весь этаж';
+    if (btiState) btiState.textContent = btiZoomed ? 'Квартира №' + btiSelected + ' · план БТИ' : 'Весь этаж';
     if (btiReturnBtn) btiReturnBtn.hidden = !btiZoomed;
     if (btiZoomed) hideBtiPreview();
     // Клавиатурный фокус на пине после изоляции скрывается вместе с планом —
@@ -293,10 +339,8 @@
     yieldOcc.setAttribute('aria-valuetext', occ + ' процентов, примерно ' + Math.round(365 * occ / 100) + ' ночей в году');
   }
   function updateWhatsApp(checked) {
-    var wa = $('#waLink');
-    if (!wa) return;
     var text = 'Здравствуйте! Интересует квартира №' + aptN + ' в клубном доме «Домбайский вальс». Подскажите, пожалуйста, подробности.' + (checked ? ' Рассматриваю вариант с ремонтом.' : '');
-    wa.href = 'https://wa.me/79094095868?text=' + encodeURIComponent(text);
+    $$('a[data-wa-link]').forEach(function (wa) { wa.href = 'https://wa.me/79094095868?text=' + encodeURIComponent(text); });
   }
   function updatePrint(checked) {
     var specs = $('#printSpecs');

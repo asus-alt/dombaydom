@@ -78,7 +78,9 @@
     }
     .hover-menu a:hover { color: var(--teal); border-color: var(--teal); }
     .h-right { display: flex; align-items: center; gap: 16px; }
-    .h-tel { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .h-tel { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s; }
+    .h-tel:hover { color: var(--mahogany); }
+    .h-tel__icon { width: 17px; height: 17px; flex: none; color: var(--mahogany); }
     .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 24px;
       font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
       border: 1px solid transparent; cursor: pointer; transition: all .25s; }
@@ -610,7 +612,7 @@
     </div>
   </div>
   <div class="h-right">
-    <a class="h-tel" href="tel:+79094095868">8 (909) 409-58-68</a>
+    <a class="h-tel" href="tel:+79094095868" aria-label="Позвонить: +7 (909) 409-58-68"><svg class="h-tel__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.62 3.72h2.2c.65 0 1.22.44 1.38 1.07l.72 2.84c.15.6-.05 1.23-.52 1.63L8.82 10.64a12.9 12.9 0 0 0 4.54 4.54l1.38-1.58c.4-.47 1.03-.67 1.63-.52l2.84.72c.63.16 1.07.73 1.07 1.38v2.2c0 .82-.67 1.48-1.48 1.48C10.08 19.36 4.64 13.92 4.64 5.2c0-.82.66-1.48 1.48-1.48h.5Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><span>+7 (909) 409-58-68</span></a>
     <a class="btn btn-mah" href="apartments-test.html">Выбрать квартиру</a>
   </div>
 </header>
@@ -630,7 +632,7 @@
       <a href="#contacts" data-img="../photos/showcase-light/terrace.jpg" data-cap="Контакты" data-sub="Домбай, Карачаевская, 17">Контакты</a>
     </nav>
     <div class="foot">
-      <a href="tel:+79094095868">8 (909) 409-58-68</a>
+      <a href="tel:+79094095868">+7 (909) 409-58-68</a>
       <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17</span>
       <span>Дом сдан · ключи после сделки</span>
     </div>
@@ -883,7 +885,7 @@
     <div class="contact-grid">
       <a class="contact-card" href="tel:+79094095868">
         <span class="cc-label">Телефон</span>
-        <strong>8 (909) 409-58-68</strong>
+        <strong>+7 (909) 409-58-68</strong>
         <small>Отдел продаж</small>
       </a>
       <a class="contact-card" href="mailto:DombayVals@yandex.ru">
@@ -924,7 +926,7 @@
       </div>
     </div>
     <div class="f-bottom">
-      <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · 8 (909) 409-58-68</span>
+      <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · +7 (909) 409-58-68</span>
       <span>Не является публичной офертой · <a class="f-policy" href="privacy.html">Политика обработки персональных данных</a></span>
     </div>
   </div>
@@ -951,7 +953,7 @@
       </div>
       <div class="dw-lead__field">
         <label for="dwLeadPhone">Телефон</label>
-        <input id="dwLeadPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" maxlength="40" autocomplete="tel" inputmode="tel" required aria-required="true">
+        <input id="dwLeadPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" value="+7" maxlength="40" autocomplete="tel" inputmode="tel" required aria-required="true">
       </div>
       <div class="dw-lead__consent">
         <label class="dw-lead__check" for="dwLeadConsent">
@@ -1392,13 +1394,49 @@
   let queued = false;
   let submitting = false;
 
-  function trimmed() { return { name: nameInput.value.trim(), phone: phoneInput.value.trim() }; }
+  // «+7» уже напечатано; семёрку можно стереть и ввести другой код страны.
+  const PHONE_DEFAULT = "+7";
+  let phoneDirty = false;
+  if (!phoneInput.value) phoneInput.value = PHONE_DEFAULT;
+  function phoneDigits() { return String(phoneInput.value || "").replace(/\D/g, ""); }
+  function phoneIsMeaningful() {
+    const d = phoneDigits();
+    return d.length > 0 && !(d === "7" && phoneInput.value.trim() === PHONE_DEFAULT);
+  }
+  function phoneEntered() { return phoneDirty && phoneIsMeaningful(); }
+  function trimmed() { return { name: nameInput.value.trim(), phone: phoneEntered() ? phoneInput.value.trim() : "" }; }
   function hasValue() { const v = trimmed(); return !!(v.name || v.phone); }
   function consentGiven() { return !!(consentInput && consentInput.checked); }
   function valueKey() { const v = trimmed(); return v.name + "\u001f" + v.phone; }
 
+  function formatPhone(raw) {
+    let s = String(raw || "").trim();
+    let digits = s.replace(/\D/g, "");
+    if (!s.startsWith("+")) {
+      if (digits.length === 11 && digits.charAt(0) === "8") digits = "7" + digits.slice(1);
+      else if (digits.length === 10) digits = "7" + digits;
+    }
+    if (!digits) return "+";
+    if (digits.charAt(0) === "7") {
+      const d = digits.slice(1, 11);
+      let out = "+7";
+      if (!d.length) return out;
+      out += " (" + d.slice(0, 3);
+      out += d.length > 3 ? ") " + d.slice(3, 6) : ")";
+      if (d.length > 6) out += "-" + d.slice(6, 8);
+      if (d.length > 8) out += "-" + d.slice(8, 10);
+      return out;
+    }
+    return "+" + digits.slice(0, 15);
+  }
+
   function phoneNormalized(raw) {
-    let digits = String(raw || "").replace(/\D/g, "");
+    const s = String(raw || "").trim();
+    let digits = s.replace(/\D/g, "");
+    if (s.startsWith("+")) {
+      if (digits.charAt(0) === "7") return digits.length === 11 ? "+" + digits : "";
+      return (digits.length >= 8 && digits.length <= 15) ? "+" + digits : "";
+    }
     if (digits.length === 11 && digits.charAt(0) === "8") digits = "7" + digits.slice(1);
     else if (digits.length === 10) digits = "7" + digits;
     return /^7\d{10}$/.test(digits) ? "+" + digits : "";
@@ -1406,13 +1444,16 @@
 
   function saveDraft() {
     if (!hasValue() || !consentGiven()) { storeSet(KEY_DRAFT, null); return; }
-    storeSet(KEY_DRAFT, JSON.stringify({ name: nameInput.value.slice(0, 80), phone: phoneInput.value.slice(0, 40) }));
+    storeSet(KEY_DRAFT, JSON.stringify({ name: nameInput.value.slice(0, 80), phone: phoneEntered() ? phoneInput.value.slice(0, 40) : "" }));
   }
   try {
     const d = JSON.parse(storeGet(KEY_DRAFT) || "null");
     if (d && typeof d === "object") {
       if (typeof d.name === "string" && !nameInput.value) nameInput.value = d.name.slice(0, 80);
-      if (typeof d.phone === "string" && !phoneInput.value) phoneInput.value = d.phone.slice(0, 40);
+      if (typeof d.phone === "string" && d.phone.trim()) {
+        phoneInput.value = formatPhone(d.phone);
+        phoneDirty = phoneIsMeaningful();
+      }
     }
   } catch (e) {}
 
@@ -1528,7 +1569,12 @@
   [nameInput, phoneInput].forEach(function (input) {
     input.addEventListener("input", function () {
       if (!startedAt) startedAt = Date.now();
-      if (input === phoneInput) phoneInput.removeAttribute("aria-invalid");
+      if (input === phoneInput) {
+        phoneDirty = true;
+        const formatted = formatPhone(phoneInput.value);
+        if (phoneInput.value !== formatted) phoneInput.value = formatted;
+        phoneInput.removeAttribute("aria-invalid");
+      }
       setError("");
       saveDraft();
       scheduleSnapshot("input");
@@ -1537,6 +1583,14 @@
       saveDraft();
       clearTimeout(debounceTimer); debounceTimer = 0;
       if (!submitting) sendSnapshot("blur");
+    });
+  });
+  // Пока в поле только «+7», ставим курсор после семёрки: Backspace сразу стирает её.
+  ["focus", "click"].forEach(function (ev) {
+    phoneInput.addEventListener(ev, function () {
+      if (phoneInput.value === PHONE_DEFAULT) {
+        try { phoneInput.setSelectionRange(PHONE_DEFAULT.length, PHONE_DEFAULT.length); } catch (e) {}
+      }
     });
   });
 
@@ -1563,7 +1617,7 @@
     if (honey.value.trim()) { showSubmitted(); return; }
     if (!phoneNormalized(phoneInput.value)) {
       phoneInput.setAttribute("aria-invalid", "true");
-      setError("Введите телефон полностью: +7 и 10 цифр. Например, +7 909 409-58-68.");
+      setError("Введите телефон полностью: код страны и номер — от 8 до 15 цифр. Например, +7 909 409-58-68.");
       phoneInput.focus({ preventScroll: true });
       return;
     }
@@ -1591,7 +1645,7 @@
       showSubmitted();
       successEl.focus({ preventScroll: true });
     } catch (err) {
-      setError("Не удалось сохранить контакты. Проверьте соединение и попробуйте ещё раз или позвоните: 8 (909) 409-58-68.");
+      setError("Не удалось сохранить контакты. Проверьте соединение и попробуйте ещё раз или позвоните: +7 (909) 409-58-68.");
     } finally {
       submitting = false;
       submitBtn.disabled = false;

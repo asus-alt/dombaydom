@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from lead_capture import LeadHandler, LeadServer, init_db, counts
+from lead_capture import LeadHandler, LeadServer, init_db, counts, extract_phone
 
 ORIGIN = "https://rdevlp.ru"
 BASE = "/dombaydom/api/lead"
@@ -108,6 +108,19 @@ class LeadApiTest(unittest.TestCase):
             doc = json.loads(r.read().decode("utf-8"))
         self.assertTrue(doc["ok"]); self.assertEqual(doc["delivery"], "stored_only")
         self.assertEqual(doc["integrations"], {"crm": False, "telegram": False})
+
+    def test_phone_country_codes(self):
+        # Российские номера — как раньше; после «+» принимаем и другой код страны.
+        self.assertEqual(extract_phone("+7 909 409-58-68"), ("79094095868", True, "+79094095868"))
+        self.assertEqual(extract_phone("8 909 409-58-68"), ("79094095868", True, "+79094095868"))
+        self.assertEqual(extract_phone("+380 50 123 45 67"), ("380501234567", True, "+380501234567"))
+        self.assertEqual(extract_phone("+995 555 12 34 56"), ("995555123456", True, "+995555123456"))
+        self.assertEqual(extract_phone("+7 909"), ("7909", False, ""))
+        self.assertEqual(extract_phone("+1234567"), ("1234567", False, ""))
+        self.assertEqual(extract_phone("+1234567890123456"), ("1234567890123456", False, ""))
+        body = {"session_id": "test-session-0000000005", "name": "Зарубежный", "phone": "+380 50 123 45 67", "consent": True, "reason": "submit"}
+        code, res, _ = self.post("submit", body)
+        self.assertEqual(code, 200); self.assertEqual(res["status"], "submitted")
 
 
 if __name__ == "__main__":

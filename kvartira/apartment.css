@@ -69,7 +69,9 @@
     }
     .hover-menu a:hover { color: var(--teal); border-color: var(--teal); }
     .h-right { display: flex; align-items: center; gap: 16px; }
-    .h-tel { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .h-tel { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s; }
+    .h-tel:hover { color: var(--mahogany); }
+    .h-tel__icon { width: 17px; height: 17px; flex: none; color: var(--mahogany); }
     .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 24px;
       font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
       border: 1px solid transparent; cursor: pointer; transition: all .25s; }
@@ -645,7 +647,7 @@ body.modal-open { overflow: hidden; }
 .bti-canvas > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .bti-highlight { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .bti-highlight svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.bti-highlight path { fill: rgba(96,55,61,.14); stroke: var(--mahogany); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.bti-highlight path { fill: rgba(96,55,61,.14); stroke: var(--mahogany); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linejoin: miter; stroke-miterlimit: 4; }
 .bti-hotspots { position: absolute; inset: 0; z-index: 2; }
 .bti-hotspots .plan-shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .bti-hotspots .apt-shape { fill: transparent; stroke: transparent; stroke-width: 1px; vector-effect: non-scaling-stroke; pointer-events: all; cursor: pointer; transition: fill .18s, stroke .18s; }
@@ -892,7 +894,7 @@ body.modal-open { overflow: hidden; }
 .threeD-wrap .media-demo { display: block; width: 100%; height: auto; }
 .threeD-orientation { position: absolute; left: 12px; bottom: 12px; z-index: 7; padding: 5px 9px 4px; border: 1px solid rgba(30,36,56,.13); border-radius: 999px; background: rgba(251,248,240,.88); color: var(--ink-soft); font-size: 8px; font-weight: 600; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; pointer-events: none; backdrop-filter: blur(4px); }
 
-/* План этажа с мебелью: при наведении остаётся только выбранная квартира */
+/* План БТИ без мебели: при наведении остаётся только выбранная квартира */
 .bti-wrap { cursor: default; outline: none; touch-action: manipulation; }
 .bti-wrap.is-zoomed { cursor: default; }
 .bti-wrap.is-zoomed .bti-canvas { opacity: 0; visibility: hidden; }
@@ -1162,6 +1164,24 @@ body.aptdetail { background: var(--cream); }
 .apt-plan__btn:hover { border-color: rgba(245,239,228,.75); background: rgba(245,239,228,.1); }
 .apt-plan__btn--solid { border-color: var(--sand); background: var(--sand); color: var(--teal-deep); }
 .apt-plan__btn--solid:hover { border-color: #f0ddba; background: #f0ddba; color: var(--teal-deep); }
+
+/* «Написать»: по наведению или нажатию раскрываются WhatsApp, Telegram, Почта и MAX */
+.apt-contact { position: relative; display: inline-flex; }
+.apt-contact.is-open { z-index: 30; }
+.apt-contact__toggle { gap: 7px; }
+.apt-contact__chev { width: 12px; height: 12px; flex: none; margin-left: 1px; transition: transform .2s ease; }
+.apt-contact.is-open .apt-contact__chev { transform: rotate(180deg); }
+.apt-contact__menu { position: absolute; z-index: 40; right: 0; bottom: 100%; padding-bottom: 10px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s ease; }
+.apt-contact.is-open .apt-contact__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.apt-contact__panel { display: flex; flex-direction: column; gap: 2px; min-width: 226px; padding: 8px; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 50px rgba(9,13,14,.28), 0 3px 10px rgba(9,13,14,.12), inset 0 0 0 1px rgba(96,55,61,.14); }
+.apt-contact__panel a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 14px; border-radius: 11px; color: var(--ink); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap; transition: background .18s, color .18s; }
+.apt-contact__panel a:hover, .apt-contact__panel a:focus-visible { background: rgba(96,55,61,.08); color: var(--mahogany); }
+.apt-contact__panel a:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+.apt-contact__ext { width: 13px; height: 13px; flex: none; color: var(--olive); transition: color .18s, transform .18s; }
+.apt-contact__panel a:hover .apt-contact__ext, .apt-contact__panel a:focus-visible .apt-contact__ext { color: var(--mahogany); transform: translate(1px,-1px); }
+.dlg-cta .apt-contact { width: 100%; }
+.dlg-cta .apt-contact__toggle { width: 100%; justify-content: center; }
+.dlg-cta .apt-contact__menu { left: 0; right: auto; width: 100%; }
 @media (max-width: 1100px) {
   .apt-plan__card { padding: 44px 42px 40px; }
   .apt-plan__benefits { gap: 0 22px; }

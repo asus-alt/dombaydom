@@ -66,8 +66,21 @@ jobs:
             test -f /srv/dombay/plans/apartments/1/site.png
             test -f /srv/dombay/plans/apartments/14/site.png
             test -f /srv/dombay/plans/apartments/33/site.png
+            test -f /srv/dombay/plans/apartments/14/bti.png
+            test -f /srv/dombay/plans/apartments/33/bti.png
+            test -f /srv/dombay/plans/bti/floor-0.png
+            test -f /srv/dombay/plans/bti/floor-4.png
+            test -f /srv/dombay/plans/bti/floor-7.png
             grep -q "id=\"btiIso\"" /srv/dombay/kvartira/14/index.html
-            grep -q "plans/apartments/14/site.png" /srv/dombay/kvartira/14/index.html
+            grep -q "plans/apartments/14/bti.png" /srv/dombay/kvartira/14/index.html
+            grep -q "plans/bti/floor-4.png" /srv/dombay/kvartira/14/index.html
+            grep -q "h-tel__icon" /srv/dombay/concepts/main-showcase.html
+            grep -Fq "value=\"+7\"" /srv/dombay/concepts/main-showcase.html
+            grep -Fq "<h4>Полноценная 3-комнатная квартира</h4>" /srv/dombay/kvartira/14/index.html
+            grep -q "aptPlanContactMenu" /srv/dombay/kvartira/14/index.html
+            grep -q "stroke-linejoin: miter" /srv/dombay/kvartira/apartment.css
+            grep -q "function setContactMenu" /srv/dombay/kvartira/apartment.js
+            ! grep -q "Евро-3" /srv/dombay/kvartira/14/index.html
             grep -q "data-iso-note=\"Лоджии: 2,3 + 6,4 м²\"" /srv/dombay/kvartira/14/index.html
             grep -q "\.bti-isolated" /srv/dombay/kvartira/apartment.css
             grep -q "btiIso" /srv/dombay/kvartira/apartment.js
@@ -230,7 +243,8 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q "photos/apartments/visual-24.jpg" && echo LIVE_APT24_VISUAL_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q "photos/apartments/open-space-24.jpg" && echo LIVE_APT24_BEFORE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q "id=\"btiHighlight\" aria-hidden=\"true\"><svg" && echo LIVE_APT24_BTI_POLYGON_OK
-          curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -q 'id="btiIsoImg" src="../../plans/apartments/14/site.png"' && echo LIVE_APT14_BTI_ISOLATE_MARKUP_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -q 'id="btiIsoImg" src="../../plans/apartments/14/bti.png"' && echo LIVE_APT14_BTI_ISOLATE_MARKUP_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -q 'id="btiImg" src="../../plans/bti/floor-4.png"' && echo LIVE_APT14_BTI_CLEAN_FLOOR_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/31/ | grep -q 'data-iso-note="Лоджий и балконов нет"' && echo LIVE_APT31_ISO_NOTE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.bti-isolated' && echo LIVE_BTI_ISOLATE_CSS_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -q 'id="btiHotspots"' && echo LIVE_APT24_HOTSPOTS_OK
@@ -242,10 +256,17 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q 'showBtiPreview' && echo LIVE_BTI_PREVIEW_JS_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q "function setBtiSelected" && echo LIVE_BTI_SELECT_JS_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q '\.apt-shape\.is-selected' && echo LIVE_BTI_SELECT_CSS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q 'stroke-linejoin: miter' && echo LIVE_BTI_MITER_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q 'function setContactMenu' && echo LIVE_CONTACT_MENU_JS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -q 'aptPlanContactMenu' && echo LIVE_CONTACT_MENU_MARKUP_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/14/ | grep -Fq '<h4>Полноценная 3-комнатная квартира</h4>' && echo LIVE_NO_EURO_TITLE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -q 'h-tel__icon' && echo LIVE_HEADER_HANDSET_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/main-showcase.html | grep -Fq 'value="+7"' && echo LIVE_PHONE_PREFILL_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/24/ | grep -Fq "нажмите, чтобы выбрать её на плане" && echo LIVE_BTI_SELECT_LABEL_OK
           ! curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.js | grep -q "window.location.href" && echo LIVE_BTI_SELECT_NO_NAV_OK
           for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33; do
             test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/apartments/$n/site.png | wc -c)" -gt 50000 || { echo "LIVE_CUTOUT_$n_TOO_SMALL"; exit 1; }
+            test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/apartments/$n/bti.png | wc -c)" -gt 15000 || { echo "LIVE_BTI_CUTOUT_$n_TOO_SMALL"; exit 1; }
           done; echo LIVE_APT_33_CUTOUTS_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | grep -q "\.apt-plan__card" && echo LIVE_APT_PLAN_CSS_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/kvartira/apartment.css | wc -c)" -gt 50000 && echo LIVE_APT_CSS_OK
