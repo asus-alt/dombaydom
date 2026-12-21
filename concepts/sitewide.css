@@ -49,9 +49,146 @@
   transition: color .2s, text-decoration-color .2s;
 }
 .f-policy:hover, .f-policy:focus-visible { color: var(--sand, #E7D3AF); text-decoration-color: currentColor; }
+
+/* ===== Кнопка мессенджеров в шапке (21.12.2026) ===== */
+.dw-msg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.dw-msg.is-open { z-index: 8; }
+.dw-msg__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(30,36,56,.24);
+  border-radius: 50%;
+  background: rgba(251,248,240,.5);
+  color: var(--ink, #1E2438);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.dw-msg__toggle:hover,
+.dw-msg.is-open .dw-msg__toggle {
+  border-color: var(--mahogany, #60373D);
+  background: var(--mahogany, #60373D);
+  color: #FBF8F0;
+}
+.dw-msg__toggle:active { transform: scale(.95); }
+.dw-msg__toggle:focus-visible { outline: 2px solid var(--teal, #2F6364); outline-offset: 3px; }
+.dw-msg__toggle svg { display: block; width: 20px; height: 20px; }
+.dw-msg__panel {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  width: 248px;
+  padding: 14px 12px 12px;
+  border: 1px solid rgba(96,55,61,.16);
+  border-radius: 20px;
+  background: #FBF8F0;
+  color: #1E2438;
+  box-shadow: 0 22px 48px rgba(9,13,14,.22), 0 4px 12px rgba(9,13,14,.09);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(.985);
+  transform-origin: top right;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.dw-msg__panel::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: var(--dw-arrow-right, 15px);
+  width: 11px;
+  height: 11px;
+  border-top: 1px solid rgba(96,55,61,.16);
+  border-left: 1px solid rgba(96,55,61,.16);
+  border-radius: 2px 0 0 0;
+  background: #FBF8F0;
+  transform: rotate(45deg);
+}
+.dw-msg.is-open .dw-msg__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.dw-msg__cap {
+  display: block;
+  margin: 0 0 10px 4px;
+  color: var(--olive, #646049);
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.dw-msg__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.dw-msg__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 2px 5px;
+  border-radius: 12px;
+  color: #1E2438;
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, transform .18s ease;
+}
+.dw-msg__link:hover,
+.dw-msg__link:focus-visible {
+  background: rgba(96,55,61,.07);
+  transform: translateY(-1px);
+}
+.dw-msg__link:focus-visible { outline: 2px solid var(--teal, #2F6364); outline-offset: 1px; }
+.dw-msg__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.dw-msg__icon svg { display: block; width: 20px; height: 20px; }
+.dw-msg__link[data-channel="whatsapp"] .dw-msg__icon { background: #E4F5EA; color: #15854B; }
+.dw-msg__link[data-channel="telegram"] .dw-msg__icon { background: #E1F2FA; color: #1686B0; }
+.dw-msg__link[data-channel="max"] .dw-msg__icon { background: #ECE9FF; color: #5442D4; }
+.dw-msg__link[data-channel="email"] .dw-msg__icon { background: #F4E8DB; color: #60373D; }
+.dw-msg__max::before { content: "MAX"; }
+.dw-msg__max {
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.dw-msg__link:hover .dw-msg__icon { box-shadow: inset 0 0 0 1px rgba(30,36,56,.06); }
 @media (max-width: 700px) {
   .dw-top { right: 16px; bottom: var(--dw-top-bottom, 18px); width: 46px; height: 46px; }
   .dw-top svg { width: 19px; height: 19px; }
+  .dw-msg__toggle { width: 38px; height: 38px; }
+  .dw-msg__toggle svg { width: 19px; height: 19px; }
+  .dw-msg__panel { width: 244px; padding: 13px 11px 11px; }
+  .dw-msg__icon { width: 39px; height: 39px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dw-top { transform: none !important; transition: opacity .01ms linear, visibility 0s; }

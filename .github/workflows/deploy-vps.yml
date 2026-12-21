@@ -29,10 +29,15 @@ jobs:
             concepts/privacy.html \
             concepts/sitewide.css \
             concepts/sitewide.js \
+            concepts/investor.html \
             concepts/commercial.html \
             concepts/commercial-2026-12-21.pdf \
             data/commercial-2026-12-21.js \
+            data/investor-2026-12-21.js \
+            data/apt15-3d.js \
             kvartira \
+            vendor \
+            experiments \
             brand/logo-dark-horiz-trim.png \
             photos/showcase-light/hero-night-snow.jpg \
             photos/showcase-light/hero-day-snow.jpg \
@@ -66,9 +71,22 @@ jobs:
             test -f /srv/dombay/concepts/commercial.html
             test -f /srv/dombay/concepts/commercial-2026-12-21.pdf
             test -f /srv/dombay/data/commercial-2026-12-21.js
+            test -f /srv/dombay/concepts/investor.html
+            test -f /srv/dombay/data/investor-2026-12-21.js
+            test -f /srv/dombay/data/apt15-3d.js
+            test -f /srv/dombay/experiments/3dplan.html
+            test -f /srv/dombay/experiments/investor.html
+            test -f /srv/dombay/vendor/three/three.min.js
+            test -f /srv/dombay/vendor/three/OrbitControls.js
             test -f /srv/dombay/plans/bti/commercial/floor-1.png
             test -f /srv/dombay/plans/bti/commercial/floor-minus1.png
-            test ! -e /srv/dombay/concepts/investor.html
+            grep -q 'id="aptSelect"' /srv/dombay/concepts/investor.html
+            grep -q 'id="apt3d"' /srv/dombay/kvartira/15/index.html
+            grep -q 'apt3d.js' /srv/dombay/kvartira/15/index.html
+            grep -q 'dwMsgToggle' /srv/dombay/concepts/sitewide.js
+            grep -q 'dw-msg__toggle' /srv/dombay/concepts/sitewide.css
+            grep -q '<base href="/dombaydom/kvartira/15/">' /srv/dombay/experiments/3dplan.html
+            grep -q '<base href="/dombaydom/concepts/">' /srv/dombay/experiments/investor.html
             grep -q "state--free" /srv/dombay/concepts/commercial.html
             grep -q "Нажмите на название — покажем помещение на плане выше." /srv/dombay/concepts/commercial.html
             grep -q "\"status\":\"free\"" /srv/dombay/data/commercial-2026-12-21.js
@@ -259,7 +277,15 @@ jobs:
           test "$(curl -fsS https://rdevlp.ru/dombaydom/concepts/commercial-2026-12-21.pdf | wc -c)" -gt 500000 && echo LIVE_COMMERCE_PDF_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/data/commercial-2026-12-21.js | wc -c)" -gt 10000 && echo LIVE_COMMERCE_DATA_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/plans/bti/commercial/floor-minus1.png | wc -c)" -gt 100000 && echo LIVE_COMMERCE_PLAN_OK
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://rdevlp.ru/dombaydom/concepts/investor.html); test "$code" = 404 || { echo "LIVE_INVESTOR_NOT_PUBLISHED=$code"; exit 1; }; echo LIVE_INVESTOR_NOT_PUBLISHED_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/investor.html | grep -q 'id="aptSelect"' && echo LIVE_INVESTOR_SOURCE_OK
+          curl -fsS https://rdevlp.ru/investor | grep -q 'id="aptSelect"' && echo LIVE_INVESTOR_OK
+          curl -fsS https://rdevlp.ru/3dplan | grep -q 'id="apt3d"' && echo LIVE_3DPLAN_OK
+          curl -fsS https://rdevlp.ru/3dplan | grep -Fq '<base href="/dombaydom/kvartira/15/">' && echo LIVE_3DPLAN_BASE_OK
+          curl -fsS https://rdevlp.ru/investor | grep -Fq '<base href="/dombaydom/concepts/">' && echo LIVE_INVESTOR_BASE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.js | grep -q 'dwMsgToggle' && echo LIVE_HEADER_MSG_JS_OK
+          curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.css | grep -q 'dw-msg__toggle' && echo LIVE_HEADER_MSG_CSS_OK
+          test "$(curl -fsS https://rdevlp.ru/dombaydom/vendor/three/three.min.js | wc -c)" -gt 500000 && echo LIVE_THREE_OK
+          curl -fsS https://rdevlp.ru/dombaydom/kvartira/15/ | grep -q 'id="apt3d"' && echo LIVE_APT15_3D_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "renoCheck" && echo LIVE_APT17_RENO_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/17/ | grep -q "Квартира №17" && echo LIVE_APT17_PAGE_OK
           curl -fsS https://rdevlp.ru/dombaydom/kvartira/15/ | grep -q "ba-range" && echo LIVE_APT15_VISUAL_OK

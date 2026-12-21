@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инвестору — расчёт доходности квартиры в «Домбайском вальсе»</title>
+  <meta name="description" content="Калькулятор доходности квартиры в клубном доме «Домбайский вальс»: аренда, расходы, налог, рост стоимости и ссылка на ипотечный калькулятор Домклик. Прототип страницы.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sitewide.css">
+  <style>
+
+
+    :root{
+      --cream:#F5EFE4;--cream-2:#EDE5D6;--paper:#FBF8F0;--ink:#1E2438;--ink-soft:#4A4E57;
+      --teal:#2F6364;--teal-deep:#111D1E;--olive:#646049;--mahogany:#60373D;--sand:#E7D3AF;
+      --line:rgba(30,36,56,.14);--line-strong:rgba(30,36,56,.24);
+      --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',-apple-system,'Segoe UI',sans-serif;
+      --head-h:86px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.menu-open{overflow:hidden}
+    h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+    [hidden]{display:none !important}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    .skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;font-size:13px;transition:top .2s}
+    .skip:focus{top:0}
+    .container{width:min(100% - 64px,1280px);margin:0 auto}
+    .eyebrow{font-size:11px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--olive)}
+    .section{padding-top:92px}
+    .section[id]{scroll-margin-top:calc(var(--head-h) + 12px)}
+    .section-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.72fr);gap:56px;align-items:end;margin-bottom:38px}
+    .section-head h2{font-size:clamp(40px,4.5vw,64px);line-height:.98;margin-top:18px}
+    .section-head h2 em{font-style:italic;color:var(--mahogany)}
+    .section-lead{font-size:14.5px;line-height:1.68;color:var(--ink-soft);max-width:500px;justify-self:end}
+
+    /* ── шапка ── */
+    .site-head{position:fixed;inset:0 0 auto 0;z-index:70;height:var(--head-h);display:flex;align-items:center;gap:26px;padding:0 34px;background:rgba(245,239,228,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);color:var(--ink);transition:background .3s,box-shadow .3s}
+    .logo{flex:none;display:inline-flex}
+    .logo img{height:66px;width:auto}
+    .menu-toggle{display:inline-flex;align-items:center;gap:11px;background:none;border:0;cursor:pointer;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:12px 0}
+    .menu-toggle .bars{position:relative;width:22px;height:10px;display:inline-block}
+    .menu-toggle .bars i{position:absolute;left:0;height:1.5px;background:currentColor;transition:all .3s}
+    .menu-toggle .bars i:first-child{top:0;width:22px}
+    .menu-toggle .bars i:last-child{top:8px;width:14px}
+    body.menu-open .menu-toggle .bars i:first-child{top:4px;transform:rotate(45deg)}
+    body.menu-open .menu-toggle .bars i:last-child{top:4px;width:22px;transform:rotate(-45deg)}
+    body.menu-open .site-head{background:transparent;box-shadow:none;z-index:80}
+    body.menu-open .head-right{opacity:0;pointer-events:none}
+    .head-right{margin-left:auto;display:flex;align-items:center;gap:18px;transition:opacity .2s}
+    .phone{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}
+    .phone svg{width:17px;height:17px;color:var(--mahogany);flex:none}
+    .phone:hover{color:var(--mahogany)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:14px 24px;font-size:11px;font-weight:600;letter-spacing:.11em;line-height:1.2;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn--mah{background:var(--mahogany);color:#fff}
+    .btn--mah:hover{background:#4f2c32}
+    .btn--sand{background:var(--sand);color:var(--ink)}
+    .btn--sand:hover{background:#f0dfc1}
+    .btn--ghost{border-color:rgba(245,239,228,.42);color:var(--cream);background:transparent}
+    .btn--ghost:hover{background:rgba(245,239,228,.1);border-color:rgba(245,239,228,.72)}
+    .btn--line{border-color:var(--line-strong);color:var(--ink);background:transparent}
+    .btn--line:hover{border-color:var(--ink);background:#fff}
+    .head-right .btn{padding:13px 22px}
+    .hero .btn,.cta .btn{padding:15px 26px}
+
+    /* меню-панель */
+    .nav-panel{position:fixed;inset:0;z-index:65;background:var(--cream);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease;overflow-y:auto}
+    body.menu-open .nav-panel{opacity:1;visibility:visible;pointer-events:auto}
+    .nav-inner{width:min(100% - 64px,1280px);margin:0 auto;padding:calc(var(--head-h) + 54px) 0 50px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.62fr);gap:70px}
+    .nav-kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);font-weight:600;margin-bottom:22px}
+    .nav-links{display:flex;flex-direction:column}
+    .nav-links a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:13px 0 12px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(34px,4vw,56px);line-height:1.05;font-weight:500;transition:color .2s,padding .2s}
+    .nav-links a:hover{color:var(--mahogany);padding-left:8px}
+    .nav-links a span{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--olive);text-transform:uppercase}
+    .nav-links a[aria-current=page]{color:var(--mahogany)}
+    .nav-aside{padding-top:34px}
+    .nav-aside p{font-size:13px;line-height:1.7;color:var(--ink-soft);margin-bottom:20px}
+    .nav-aside a{display:block;font-family:var(--serif);font-size:32px;line-height:1.2;margin-bottom:14px}
+    .nav-aside small{display:block;font-size:11px;line-height:1.7;letter-spacing:.04em;color:var(--olive);text-transform:uppercase;margin-bottom:8px}
+
+    /* ── первый экран ── */
+    .hero{position:relative;overflow:hidden;background:var(--teal-deep);color:var(--cream);padding:calc(var(--head-h) + 76px) 0 72px}
+    .hero::before{content:'';position:absolute;right:-220px;top:-260px;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(231,211,175,.16),rgba(231,211,175,0) 66%);pointer-events:none}
+    .hero::after{content:'';position:absolute;left:-180px;bottom:-340px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(47,99,100,.42),rgba(47,99,100,0) 70%);pointer-events:none}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(340px,.78fr);gap:70px;align-items:end}
+    .hero .eyebrow{color:var(--sand)}
+    .hero h1{font-size:clamp(56px,7.3vw,108px);line-height:.93;margin:26px 0 26px;letter-spacing:-.018em}
+    .hero h1 em{font-style:italic;color:var(--sand)}
+    .hero-lead{max-width:610px;font-size:17px;line-height:1.66;color:rgba(245,239,228,.82)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .hero-note{margin-top:26px;font-size:10.5px;line-height:1.5;letter-spacing:.06em;color:rgba(245,239,228,.48);text-transform:uppercase}
+    .hero-figures{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(245,239,228,.24);border-left:1px solid rgba(245,239,228,.24)}
+    .figure{padding:22px 16px 22px 22px;border-right:1px solid rgba(245,239,228,.24);border-bottom:1px solid rgba(245,239,228,.24);min-height:152px}
+    .figure strong{display:block;font-family:var(--serif);font-size:52px;line-height:1;font-weight:500;color:var(--cream);white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .figure strong small{font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:.02em;color:rgba(245,239,228,.64);margin-left:5px}
+    .figure span{display:block;margin-top:12px;font-size:11px;line-height:1.45;letter-spacing:.06em;text-transform:uppercase;color:rgba(245,239,228,.56);max-width:180px}
+    .figure--wide{grid-column:1/-1;display:flex;align-items:baseline;gap:18px;min-height:0;padding-bottom:20px}
+    .figure--wide strong{font-size:38px}
+    .figure--wide span{margin-top:0;max-width:none}
+
+    /* ── план ── */
+    .plan-section{background:linear-gradient(180deg,var(--cream) 0%,#F7F1E6 100%);padding-bottom:6px}
+    .plan-grid{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;align-items:start}
+    .plan-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(30,36,56,.07)}
+    .plan-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-bottom:14px}
+    .floor-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(30,36,56,.06)}
+    .floor-tab{border:0;background:transparent;border-radius:999px;padding:10px 22px;font-size:13px;font-weight:500;line-height:1;color:var(--ink-soft);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+    .floor-tab:hover{background:rgba(30,36,56,.07);color:var(--ink)}
+    .floor-tab[aria-pressed=true]{background:var(--mahogany);color:#fff}
+    .plan-meta{font-size:11px;letter-spacing:.04em;color:var(--olive);white-space:nowrap}
+    .plan-open{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--olive);border-bottom:1px dashed rgba(100,96,73,.42);padding-bottom:2px;white-space:nowrap}
+    .plan-open:hover{color:var(--mahogany);border-color:var(--mahogany)}
+    .plan-viewport{background:#fff;border:1px solid rgba(30,36,56,.08);border-radius:16px;overflow:hidden}
+    .plan-stage{position:relative;width:100%;aspect-ratio:2960/2009;background:#fff}
+    .plan-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+    .plan-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .plan-svg .veil{fill:#F5EFE4;fill-opacity:.78;pointer-events:none}
+    .plan-svg .halo path{fill:rgba(96,55,61,.18);stroke:var(--mahogany);stroke-width:5;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
+    .plan-svg .hit{fill:rgba(0,0,0,0);cursor:pointer;pointer-events:all;stroke:transparent;transition:fill .18s ease}
+    .plan-svg .hit:hover{fill:rgba(96,55,61,.10)}
+    .plan-svg .hit:focus{outline:none}
+    .plan-svg .ns-chip{fill:var(--cream);stroke:rgba(96,55,61,.26);pointer-events:none}
+    .plan-svg .ns-text{font-family:var(--sans);font-weight:600;letter-spacing:.08em;fill:var(--mahogany);pointer-events:none}
+    .plan-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin-top:13px;font-size:10.5px;letter-spacing:.04em;color:var(--ink-soft)}
+    .legend-item{display:inline-flex;align-items:center;gap:7px}
+    .sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+    .sw--on{background:#EEE2C5;border:1px solid #D2BF98}
+    .sw--off{background:#F5EFE4;border:1px solid rgba(30,36,56,.18)}
+    .sw--sel{background:rgba(96,55,61,.2);border:1px solid var(--mahogany)}
+    .legend-hint{margin-left:auto;color:var(--olive)}
+    .plan-note{margin-top:13px;font-size:11px;line-height:1.55;color:var(--ink-soft)}
+    .plan-note b{font-weight:600;color:var(--ink)}
+
+    .plan-side{position:sticky;top:calc(var(--head-h) + 16px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--head-h) - 32px)}
+    .pick{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:24px 24px 22px;box-shadow:0 24px 60px rgba(30,36,56,.06)}
+    .pick-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .pick-top .eyebrow{font-size:9.5px;letter-spacing:.17em}
+    .pill{display:inline-flex;align-items:center;padding:6px 11px 5px;border:1px solid var(--line);border-radius:999px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+    .pick-title{font-size:42px;line-height:1;margin:13px 0 17px;letter-spacing:-.015em}
+    .pick-amount{font-family:var(--serif);font-size:42px;font-weight:500;line-height:1.03;letter-spacing:-.014em;white-space:nowrap}
+    .pick-sub{margin-top:7px;font-size:12px;line-height:1.5;color:var(--ink-soft)}
+    .pick-note{margin-top:13px;font-size:11px;line-height:1.55;color:var(--ink-soft)}
+    .pick-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .pick-actions .btn{padding:12px 17px;font-size:10px;letter-spacing:.08em;flex:1 1 auto}
+    .cfg{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .cfg-modes{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(30,36,56,.06)}
+    .cfg-mode{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-size:10.5px;font-weight:500;line-height:1.15;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+    .cfg-mode[aria-pressed=true]{background:var(--ink);color:#fff}
+    .cfg-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .cfg-opt{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:7px 11px;font-size:10.5px;line-height:1.2;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+    .cfg-opt:hover{border-color:var(--mahogany);color:var(--mahogany)}
+    .cfg-opt[aria-pressed=true]{background:rgba(96,55,61,.1);border-color:var(--mahogany);color:var(--mahogany);font-weight:600}
+    .cfg-hint{margin-top:8px;font-size:10px;line-height:1.5;color:var(--olive)}
+
+    .floor-list{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:17px 12px 12px;overflow:auto;min-height:0}
+    .floor-list-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 8px 10px}
+    .floor-list-head .eyebrow{font-size:9.5px;letter-spacing:.17em}
+    .floor-count{font-size:10px;letter-spacing:.04em;color:var(--olive);white-space:nowrap}
+    .lots{display:flex;flex-direction:column;gap:5px}
+    .lot{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px 10px;border:1px solid transparent;border-radius:14px;background:transparent;cursor:pointer;transition:background .16s,border-color .16s}
+    .lot:hover{background:rgba(30,36,56,.045)}
+    .lot[aria-pressed=true]{background:#fff;border-color:var(--mahogany);box-shadow:inset 0 0 0 1px var(--mahogany)}
+    .lot-main{display:flex;align-items:baseline;gap:9px;min-width:0}
+    .lot-main strong{font-family:var(--serif);font-size:25px;line-height:1;font-weight:500}
+    .lot-main em{font-style:normal;font-size:11px;color:var(--ink-soft);white-space:nowrap}
+    .lot-sub{display:block;font-size:10px;color:var(--olive);margin-top:3px}
+    .lot-side{text-align:right;flex:none}
+    .lot-side strong{display:block;font-size:11.5px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .lot-side em{font-style:normal;font-size:10px;color:var(--ink-soft);white-space:nowrap}
+
+    /* ── таблица ── */
+    .table-section{padding-bottom:4px}
+    .table-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 22px;margin-bottom:15px}
+    .table-filters{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(30,36,56,.06)}
+    .table-filter{border:0;background:transparent;border-radius:999px;padding:9px 18px 8px;font-size:11.5px;font-weight:500;line-height:1.2;color:var(--ink-soft);cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+    .table-filter span{font-size:10px;opacity:.7;margin-left:3px}
+    .table-filter[aria-pressed=true]{background:var(--ink);color:#fff}
+    .table-summary{font-size:11.5px;line-height:1.5;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+    .table-summary b{font-weight:600;color:var(--ink)}
+    .table-card{background:rgba(251,248,240,.88);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(30,36,56,.045)}
+    .table-scroll{overflow-x:auto;max-width:100%}
+    table.comm{width:100%;min-width:1080px;border-collapse:collapse}
+    table.comm caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    table.comm th{padding:16px 16px 13px;text-align:left;font-size:9px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--olive);border-bottom:1px solid var(--line-strong);white-space:nowrap;background:rgba(237,229,214,.38)}
+    table.comm th:first-child{padding-left:24px}
+    table.comm th:last-child{padding-right:24px}
+    table.comm td{padding:12px 16px 11px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.45;vertical-align:middle;white-space:nowrap}
+    table.comm td:first-child{padding-left:24px}
+    table.comm td:last-child{padding-right:24px}
+    table.comm tbody tr:last-child td{border-bottom:0}
+    table.comm td.name{font-family:var(--serif);font-size:24px;line-height:1;font-weight:500;color:var(--ink);white-space:normal}
+    table.comm td.name small{font-family:var(--sans);font-size:10.5px;font-weight:400;line-height:1.3;color:var(--ink-soft);margin-left:8px;white-space:nowrap}
+    table.comm td.num{font-variant-numeric:tabular-nums}
+    table.comm td.total{font-weight:600}
+    table.comm tr.row-sub td{background:rgba(237,229,214,.22)}
+    table.comm tr.row-sub td.name{font-family:var(--sans);font-size:11.5px;font-weight:500;line-height:1.45;color:var(--ink-soft);padding-left:34px}
+    table.comm tr.row-sub td.name::before{content:'↳';color:var(--olive);margin-right:7px}
+    table.comm tr.row-sub td.num{font-size:11.5px}
+    .table-swipe{display:none;font-size:10.5px;letter-spacing:.04em;color:var(--olive);margin:-4px 0 9px}
+    table.comm tbody tr{transition:background .16s}
+    table.comm tbody tr.is-candidate td{background:rgba(96,55,61,.055)}
+    table.comm tbody tr.is-selected td{background:rgba(96,55,61,.09)}
+    .row-link{display:inline;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;border-bottom:1px solid transparent}
+    .row-link:hover{color:var(--mahogany);border-color:rgba(96,55,61,.45)}
+    .row-link--sub{color:var(--ink-soft)}
+    .state{display:inline-flex;align-items:center;padding:5px 9px 4px;border-radius:999px;font-size:9px;line-height:1.25;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+    .state--ok{color:var(--teal);background:rgba(47,99,100,.1)}
+    .state--rate{color:var(--olive);background:rgba(100,96,73,.09)}
+    .state--muted{color:var(--olive);background:rgba(100,96,73,.06)}
+    .table-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:11px;line-height:1.55;color:var(--ink-soft)}
+    .table-foot b{font-weight:600;color:var(--ink)}
+
+    /* ── идеи ── */
+    .ideas{padding-top:92px;padding-bottom:0}
+    .idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .idea{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px 22px;min-height:255px}
+    .idea-no{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--mahogany);margin-bottom:24px}
+    .idea h3{font-size:31px;line-height:1.02;margin-bottom:12px}
+    .idea p{font-size:12.5px;line-height:1.62;color:var(--ink-soft);margin-bottom:16px}
+    .idea-lots{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+    .idea-lot{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:7px 12px;font-size:10.5px;font-weight:500;line-height:1.2;color:var(--ink);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+    .idea-lot:hover{background:var(--mahogany);border-color:var(--mahogany);color:#fff}
+    .ideas-note{margin-top:16px;font-size:10.5px;line-height:1.6;color:var(--olive);max-width:840px}
+
+    /* ── контакт ── */
+    .cta{margin-top:92px;background:var(--mahogany);color:var(--cream);padding:66px 0 62px;position:relative;overflow:hidden}
+    .cta::before{content:'';position:absolute;right:-120px;top:-200px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(231,211,175,.18);pointer-events:none}
+    .cta-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.62fr);gap:60px;align-items:end;position:relative}
+    .cta .eyebrow{color:var(--sand)}
+    .cta h2{font-size:clamp(40px,4.4vw,62px);line-height:.98;margin-top:16px}
+    .cta h2 em{font-style:italic;color:var(--sand)}
+    .cta-lead{margin-top:16px;max-width:540px;font-size:14px;line-height:1.7;color:rgba(245,239,228,.75)}
+    .cta-actions{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+    .cta-actions .btn{width:100%}
+    .cta-meta{margin-top:6px;font-size:11px;line-height:1.6;color:rgba(245,239,228,.56);text-align:center}
+
+    /* ── подвал ── */
+    .site-foot{background:#0C1718;color:rgba(245,239,228,.74);padding:44px 0 26px;font-size:11.5px}
+    .foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;padding-bottom:26px;border-bottom:1px solid rgba(245,239,228,.14)}
+    .foot-top img{height:54px;width:auto}
+    .foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,239,228,.68)}
+    .foot-nav a:hover{color:var(--sand)}
+    .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 30px;padding-top:20px;line-height:1.6}
+    .foot-bottom a{border-bottom:1px solid rgba(245,239,228,.3)}
+    .foot-bottom a:hover{color:var(--sand)}
+
+    @media(max-width:1180px){
+      .hero-inner{gap:40px}
+      .plan-grid{grid-template-columns:1fr}
+      .plan-side{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+      .pick,.floor-list{min-width:0}
+      .floor-list{max-height:520px}
+      .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .idea{min-height:0}
+      .section-head{gap:30px}
+    }
+    @media(max-width:900px){
+      .table-swipe{display:block}
+      :root{--head-h:76px}
+      .site-head{padding:0 22px;gap:16px}
+      .logo img{height:54px}
+      .phone span{display:none}
+      .phone svg{width:20px;height:20px}
+      .section{padding-top:70px}
+      .section-head{grid-template-columns:1fr;gap:18px}
+      .section-lead{justify-self:start}
+      .hero{padding-top:calc(var(--head-h) + 58px);padding-bottom:54px}
+      .hero-inner{grid-template-columns:1fr;gap:38px}
+      .hero h1{margin:20px 0 20px}
+      .hero-figures{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .figure{padding:16px 12px 17px 15px;min-height:0}
+      .figure strong{font-size:38px}
+      .figure span{font-size:9.5px;margin-top:8px}
+      .figure--wide{grid-column:auto;display:block}
+      .figure--wide strong{font-size:38px}
+      .figure--wide span{margin-top:8px}
+      .cta-in{grid-template-columns:1fr;gap:28px}
+      .cta-actions{flex-direction:row;flex-wrap:wrap}
+      .cta-actions .btn{width:auto;flex:1 1 220px}
+      .cta-meta{text-align:left;flex-basis:100%}
+      .nav-inner{grid-template-columns:1fr;gap:26px}
+      .nav-aside{padding-top:0}
+    }
+    @media(max-width:720px){
+      :root{--head-h:68px}
+      .container{width:min(100% - 36px,1280px)}
+      .site-head{padding:0 16px;gap:10px}
+      .logo img{height:44px}
+      .menu-toggle{font-size:11px;gap:8px;letter-spacing:.15em}
+      .menu-toggle .bars{width:20px}
+      .menu-toggle .bars i:first-child{width:20px}
+      .head-right{gap:9px}
+      .head-right .btn{padding:10px 13px;font-size:9px;letter-spacing:.06em}
+      .phone{display:none}
+      .section{padding-top:56px}
+      .section-head h2{font-size:40px}
+      .section-lead{font-size:13px}
+      .hero{padding-top:calc(var(--head-h) + 44px);padding-bottom:44px}
+      .hero h1{font-size:clamp(44px,12vw,62px)}
+      .hero-lead{font-size:15px}
+      .hero-actions{margin-top:26px}
+      .hero-actions .btn{padding:13px 18px;font-size:10px}
+      .hero-figures{grid-template-columns:1fr 1fr}
+      .figure{padding:15px 12px 15px 15px}
+      .figure strong{font-size:42px}
+      .plan-card{border-radius:20px;padding:12px 12px 12px}
+      .plan-top{gap:9px;margin-bottom:11px}
+      .floor-tab{padding:9px 16px;font-size:12px}
+      .plan-open{font-size:10px}
+      .plan-meta{order:3;flex-basis:100%}
+      .plan-side{grid-template-columns:1fr}
+      .pick{padding:21px 19px 19px;border-radius:22px}
+      .pick-title{font-size:37px}
+      .pick-amount{font-size:38px}
+      .floor-list{max-height:none}
+      .plan-legend{font-size:10px;gap:5px 14px}
+      .legend-hint{margin-left:0;flex-basis:100%}
+      .table-toolbar{align-items:flex-start;flex-direction:column;gap:10px}
+      .table-summary{font-size:11px}
+      .idea-grid{grid-template-columns:1fr}
+      .idea{padding:21px 19px 19px;min-height:0}
+      .idea-no{margin-bottom:14px}
+      .cta{margin-top:56px;padding:46px 0 44px}
+      .nav-inner{width:calc(100% - 36px);padding-top:calc(var(--head-h) + 32px)}
+      .foot-top{align-items:flex-start}
+      .site-foot{padding-top:36px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+    }
+  
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .lot-what{display:block;min-width:0}
+    .plan-open{margin-left:auto}
+  
+
+    /* ===== Инвестору — только тёмный калькулятор и светлые блоки ===== */
+    .inv-top{position:relative;overflow:hidden;background:var(--teal-deep);color:var(--cream);padding:calc(var(--head-h) + 68px) 0 76px}
+    .inv-top::before{content:'';position:absolute;right:-180px;top:-260px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(231,211,175,.15),rgba(231,211,175,0) 66%);pointer-events:none}
+    .inv-top::after{content:'';position:absolute;left:-240px;bottom:-360px;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(47,99,100,.42),rgba(47,99,100,0) 70%);pointer-events:none}
+    .inv-head{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(320px,.64fr);gap:52px;align-items:end;margin-bottom:42px}
+    .inv-head .eyebrow{color:var(--sand)}
+    .inv-head h1{font-size:clamp(54px,7.1vw,102px);line-height:.94;margin:22px 0 22px;letter-spacing:-.018em}
+    .inv-head h1 em{font-style:italic;color:var(--sand)}
+    .inv-lead{max-width:650px;font-size:16px;line-height:1.66;color:rgba(245,239,228,.8)}
+    .inv-side{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(245,239,228,.24);border-left:1px solid rgba(245,239,228,.24)}
+    .inv-stat{padding:18px 16px 18px 18px;border-right:1px solid rgba(245,239,228,.24);border-bottom:1px solid rgba(245,239,228,.24)}
+    .inv-stat strong{display:block;font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .inv-stat strong small{font-family:var(--sans);font-size:11px;font-weight:400;margin-left:4px;color:rgba(245,239,228,.64)}
+    .inv-stat span{display:block;margin-top:9px;font-size:9.5px;line-height:1.45;letter-spacing:.07em;text-transform:uppercase;font-weight:500;color:rgba(245,239,228,.55);max-width:150px}
+
+    .inv-calc{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:58px;align-items:start}
+    .inv-controls{padding-top:2px;min-width:0}
+    .inv-field{margin-bottom:24px}
+    .inv-label{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:10px;font-size:10.5px;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,.55)}
+    .inv-label output{font-size:12px;line-height:1.3;letter-spacing:.02em;text-transform:none;font-weight:500;color:var(--sand);white-space:nowrap}
+    .inv-hint{font-size:10.5px;line-height:1.55;color:rgba(245,239,228,.42);margin:7px 0 0}
+    .select-wrap{position:relative}
+    .select-wrap::after{content:'';position:absolute;right:19px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid var(--sand);border-bottom:1.5px solid var(--sand);transform:rotate(45deg);pointer-events:none}
+    .inv-select{width:100%;-webkit-appearance:none;appearance:none;border:1px solid rgba(245,239,228,.24);border-radius:14px;background:rgba(245,239,228,.055);color:var(--cream);padding:14px 48px 14px 16px;font-family:var(--sans);font-size:13.5px;font-weight:500;line-height:1.35;cursor:pointer;transition:border-color .2s,background .2s}
+    .inv-select:hover{border-color:rgba(245,239,228,.5);background:rgba(245,239,228,.08)}
+    .inv-select option{background:#122122;color:#F5EFE4}
+    .field-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .field-pair .inv-field{margin-bottom:0}
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+    .inv-chip{border:1px solid rgba(245,239,228,.28);background:transparent;color:rgba(245,239,228,.82);border-radius:999px;padding:10px 17px 9px;font-family:var(--sans);font-size:12px;font-weight:500;line-height:1.15;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .inv-chip:hover{border-color:rgba(245,239,228,.62);color:#fff}
+    .inv-chip[aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:#182021;font-weight:600}
+    .inv-chip small{font-size:10px;opacity:.66;margin-left:4px;white-space:nowrap}
+    .inv-range{width:100%;height:22px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;display:block}
+    .inv-range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:rgba(245,239,228,.22)}
+    .inv-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--sand);border:0;margin-top:-7.5px;box-shadow:0 0 0 4px rgba(231,211,175,.14);transition:box-shadow .2s}
+    .inv-range:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(231,211,175,.2)}
+    .inv-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(231,211,175,.38)}
+    .inv-range::-moz-range-track{height:3px;border-radius:2px;background:rgba(245,239,228,.22)}
+    .inv-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sand);border:0}
+    .range-ends{display:flex;justify-content:space-between;gap:12px;margin-top:2px;font-size:9.5px;line-height:1.3;letter-spacing:.03em;color:rgba(245,239,228,.32)}
+    .inv-hr{height:1px;background:rgba(245,239,228,.12);margin:26px 0 24px}
+
+    .inv-results{min-width:0;border:1px solid rgba(245,239,228,.16);border-radius:26px;padding:28px 28px 26px;background:linear-gradient(180deg,rgba(245,239,228,.06),rgba(245,239,228,.018))}
+    .res-price-label{font-size:10.5px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,.52)}
+    .res-price{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5vw,68px);line-height:1;letter-spacing:-.02em;margin:9px 0 8px;color:var(--cream);white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .res-sub{font-size:12px;line-height:1.55;color:rgba(245,239,228,.58)}
+    .res-break{font-size:11px;line-height:1.55;color:rgba(245,239,228,.42);margin-top:3px}
+    .res-metrics{display:grid;grid-template-columns:1fr 1fr;margin-top:23px;border-top:1px solid rgba(245,239,228,.16);border-left:1px solid rgba(245,239,228,.16)}
+    .metric{border-right:1px solid rgba(245,239,228,.16);border-bottom:1px solid rgba(245,239,228,.16);padding:19px 18px 19px 20px;min-width:0}
+    .metric strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(31px,3vw,45px);line-height:1;color:var(--sand);letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .metric-label{font-size:9.5px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,.6);margin-top:11px}
+    .metric-note{font-size:10.5px;line-height:1.45;color:rgba(245,239,228,.4);margin-top:4px}
+    .chart-block{margin-top:24px}
+    .chart-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+    .chart-title{font-size:10.5px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,.56)}
+    .chart-unit{font-size:9.5px;letter-spacing:.03em;color:rgba(245,239,228,.32);white-space:nowrap}
+    .bars{display:flex;align-items:flex-end;gap:8px;height:184px;margin-top:12px;padding-top:8px;border-bottom:1px solid rgba(245,239,228,.2)}
+    .bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 0;height:100%;min-width:0}
+    .bar{width:100%;max-width:36px;min-height:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,rgba(231,211,175,.78),rgba(231,211,175,.34));transition:height .28s ease}
+    .bar-col:last-child .bar{background:linear-gradient(180deg,var(--sand),rgba(231,211,175,.65))}
+    .bar-x{font-size:9.5px;line-height:1;letter-spacing:.01em;color:rgba(245,239,228,.4);white-space:nowrap}
+    .chart-note{font-size:10px;line-height:1.5;color:rgba(245,239,228,.35);margin-top:8px}
+    .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(245,239,228,.16)}
+    .total{min-width:0}
+    .total-label{display:block;font-size:9.5px;line-height:1.4;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,.5)}
+    .total strong{display:block;margin-top:5px;font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.1vw,28px);line-height:1.08;color:var(--cream);white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .total--accent strong{color:var(--sand)}
+    .inv-note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(245,239,228,.12);font-size:10.5px;line-height:1.65;color:rgba(245,239,228,.42);max-width:900px}
+    .inv-note b{font-weight:600;color:rgba(245,239,228,.68)}
+
+    .how{padding-top:92px;padding-bottom:0}
+    .how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .how-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px 23px;min-height:245px}
+    .how-num{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--mahogany);margin-bottom:23px}
+    .how-card h3{font-size:30px;line-height:1.02;margin-bottom:11px}
+    .how-card p{font-size:12.5px;line-height:1.62;color:var(--ink-soft)}
+    .fine-box{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:20px;padding-top:19px;border-top:1px solid var(--line-strong)}
+    .fine-box p{font-size:11px;line-height:1.68;color:var(--ink-soft)}
+    .fine-box b{font-weight:600;color:var(--ink)}
+
+    .mortgage{padding-top:92px;padding-bottom:0}
+    .mortgage-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.62fr);gap:54px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:40px 42px;box-shadow:0 24px 60px rgba(30,36,56,.05)}
+    .mortgage-copy h2{font-size:clamp(40px,4.2vw,60px);line-height:.98;margin:16px 0 16px}
+    .mortgage-copy h2 em{font-style:italic;color:var(--mahogany)}
+    .mortgage-copy p{max-width:600px;font-size:14px;line-height:1.68;color:var(--ink-soft)}
+    .mortgage-copy p + p{margin-top:10px}
+    .mortgage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .m-card{border-left:1px solid var(--line-strong);padding-left:32px}
+    .m-card .eyebrow{font-size:9.5px;letter-spacing:.17em}
+    .m-card h3{font-size:32px;line-height:1.05;margin:11px 0 10px}
+    .m-price{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;letter-spacing:-.012em;white-space:nowrap;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+    .m-note{font-size:11px;line-height:1.55;color:var(--ink-soft);margin-top:10px}
+
+    @media(max-width:1180px){
+      .inv-head{grid-template-columns:1fr;gap:26px}
+      .inv-side{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .inv-stat strong{font-size:38px}
+      .inv-calc{grid-template-columns:1fr;gap:34px}
+      .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .how-card{min-height:0}
+      .mortgage-grid{grid-template-columns:1fr;gap:24px}
+      .m-card{border-left:0;border-top:1px solid var(--line-strong);padding-left:0;padding-top:22px}
+    }
+    @media(max-width:900px){
+      .inv-top{padding-top:calc(var(--head-h) + 54px);padding-bottom:52px}
+      .inv-head{margin-bottom:32px}
+      .fine-box{grid-template-columns:1fr;gap:10px}
+    }
+    @media(max-width:720px){
+      .inv-top{padding-top:calc(var(--head-h) + 40px);padding-bottom:42px}
+      .inv-head h1{font-size:clamp(44px,12vw,62px);margin:18px 0 18px}
+      .inv-lead{font-size:14.5px}
+      .inv-side{grid-template-columns:1fr 1fr}
+      .inv-stat strong{font-size:38px}
+      .inv-calc{gap:28px}
+      .inv-results{padding:19px 16px 18px;border-radius:22px}
+      .res-price{font-size:46px}
+      .metric{padding:14px 12px 15px 14px}
+      .metric strong{font-size:30px}
+      .metric-label{font-size:9px}
+      .metric-note{font-size:9.5px}
+      .bars{gap:5px}
+      .bar-x{font-size:8.5px}
+      .chart-unit{display:none}
+      .totals{grid-template-columns:1fr;gap:13px}
+      .total strong{font-size:30px}
+      .how{padding-top:56px}
+      .how-grid{grid-template-columns:1fr}
+      .mortgage{padding-top:56px}
+      .mortgage-grid{padding:26px 20px;border-radius:22px}
+      .m-price{font-size:38px}
+      .field-pair{gap:12px}
+      .inv-chip{padding:9px 14px 8px;font-size:11px}
+      .cta{margin-top:56px}
+    }
+  
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .plan-open{margin-left:auto}
+
+  
+    .how,.mortgage{scroll-margin-top:calc(var(--head-h) + 12px)}
+    .inv-top{scroll-margin-top:var(--head-h)}
+  
+    .scenarios{padding-top:92px;padding-bottom:0;scroll-margin-top:calc(var(--head-h) + 12px)}
+    .sc-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(30,36,56,.05);overflow:hidden}
+    .sc-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+    .sc-kicker{display:block;font-size:9.5px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--olive)}
+    .sc-top strong{display:block;font-family:var(--serif);font-size:32px;line-height:1.08;font-weight:500;margin-top:5px}
+    .sc-total{text-align:right}
+    .sc-scroll{overflow-x:auto;max-width:100%;border-top:1px solid var(--line-strong);margin:0 -4px}
+    .sc-table{width:100%;min-width:920px;border-collapse:collapse}
+    .sc-table th{padding:13px 12px 11px;text-align:left;font-size:9px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--olive);border-bottom:1px solid var(--line);white-space:nowrap}
+    .sc-table td{padding:14px 12px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .sc-table tbody tr:last-child td{border-bottom:0}
+    .sc-table td:first-child,.sc-table th:first-child{padding-left:4px}
+    .sc-table td:last-child,.sc-table th:last-child{padding-right:4px;text-align:right}
+    .sc-table td strong{font-weight:600;color:var(--ink);font-size:12.5px}
+    .sc-table td.num{font-weight:600}
+    .sc-table tr.is-active td{background:rgba(96,55,61,.05)}
+    .sc-table tr.is-active td strong{color:var(--mahogany)}
+    .sc-pick{border:1px solid var(--line-strong);border-radius:999px;padding:8px 13px;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;background:transparent;cursor:pointer;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
+    .sc-pick:hover{background:var(--mahogany);border-color:var(--mahogany);color:#fff}
+    .sc-pick[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .sc-note{margin-top:12px;font-size:10.5px;line-height:1.55;color:var(--olive)}
+    .sc-sub{display:none}
+    @media(max-width:720px){
+      .sc-card{padding:19px 16px 16px}
+      .sc-top strong{font-size:25px}
+      .sc-total{text-align:left}
+      .scenarios{padding-top:56px}
+      .sc-scroll{overflow-x:visible;margin:0}
+      .sc-table{min-width:0;width:100%}
+      .sc-table th{font-size:8px;padding:10px 4px 9px;letter-spacing:.06em;white-space:normal;line-height:1.25}
+      .sc-table td{padding:11px 4px;font-size:11px;white-space:nowrap}
+      .sc-table th:nth-child(2),.sc-table th:nth-child(3),.sc-table th:nth-child(4),.sc-table th:nth-child(7),.sc-table td.sc-detail{display:none}
+      .sc-table td:first-child,.sc-table th:first-child{padding-left:2px;white-space:normal}
+      .sc-table td strong{font-size:11.5px}
+      .sc-sub{display:block;font-size:9px;line-height:1.3;color:var(--ink-soft);white-space:normal;margin-top:3px}
+      .sc-pick{padding:7px 9px;font-size:9px;letter-spacing:.04em}
+    }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site-head" id="siteHead">
+  <a class="logo" href="main-showcase.html" aria-label="Домбайский вальс — на главную"><img src="../brand/logo-dark-horiz-trim.png" alt="Домбайский вальс"></a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navPanel">
+    <span class="bars" aria-hidden="true"><i></i><i></i></span><span id="menuToggleText">Меню</span>
+  </button>
+  <div class="head-right">
+    <a class="phone" href="tel:+79094095868" aria-label="Позвонить: +7 (909) 409-58-68"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.62 3.72h2.2c.65 0 1.22.44 1.38 1.07l.72 2.84c.15.6-.05 1.23-.52 1.63L8.82 10.64a12.9 12.9 0 0 0 4.54 4.54l1.38-1.58c.4-.47 1.03-.67 1.63-.52l2.84.72c.63.16 1.07.73 1.07 1.38v2.2c0 .82-.67 1.48-1.48 1.48C10.08 19.36 4.64 13.92 4.64 5.2c0-.82.66-1.48 1.48-1.48h.5Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg><span>+7 (909) 409-58-68</span></a>
+    <a class="btn btn--mah" href="apartments-test.html">Выбрать квартиру</a>
+  </div>
+</header>
+
+<div class="nav-panel" id="navPanel" aria-hidden="true">
+  <div class="nav-inner">
+    <div>
+      <p class="nav-kicker">Клубный дом «Домбайский вальс» · Домбай</p>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="main-showcase.html">О доме</a>
+        <a href="dombay-fullscreen.html">Курорт Домбай</a>
+        <a href="apartments-test.html">Квартиры <span>33</span></a>
+        <a href="commercial.html">Коммерция <span>11</span></a>
+        <a href="investor.html" aria-current="page">Инвестору</a>
+        <a href="brokers.html">Брокерам</a>
+        <a href="media.html">СМИ о нас</a>
+        <a href="#contact" data-nav-close>Контакты</a>
+      </nav>
+    </div>
+    <aside class="nav-aside">
+      <small>Отдел продаж</small>
+      <a href="tel:+79094095868">+7 (909) 409-58-68</a>
+      <small>Почта</small>
+      <a href="mailto:DombayVals@yandex.ru" style="font-size:24px">DombayVals@yandex.ru</a>
+      <p>Карачаево-Черкесия, пос. Домбай,<br>ул. Карачаевская, 17</p>
+      <p>Прототип страницы «Инвестору». Расчёт демонстрационный, не является прогнозом доходности, инвестиционной рекомендацией или публичной офертой.</p>
+    </aside>
+  </div>
+</div>
+
+<main id="main">
+  <section class="inv-top" id="calc">
+    <div class="container">
+      <div class="inv-head">
+        <div>
+          <p class="eyebrow">Инвестору · квартиры в «Домбайском вальсе»</p>
+          <h1>Рассчитайте <em>доходность</em></h1>
+          <p class="inv-lead">Выберите квартиру и задайте допущения: цену суток, загрузку, расходы, налог и рост. Калькулятор покажет чистый доход от аренды, доходность и стоимость квартиры на выбранном горизонте. Это сценарий для проверки гипотезы, а не обещание дохода.</p>
+        </div>
+        <div class="inv-side" aria-label="Квартиры и параметры расчёта">
+          <div class="inv-stat"><strong>33</strong><span>квартиры в доме</span></div>
+          <div class="inv-stat"><strong>31</strong><span>в продаже сейчас</span></div>
+          <div class="inv-stat"><strong>от 8<small>млн ₽</small></strong><span>вход в расчёт</span></div>
+          <div class="inv-stat"><strong>3</strong><span>сценария на выбор</span></div>
+        </div>
+      </div>
+
+      <div class="inv-calc">
+        <div class="inv-controls" aria-label="Параметры расчёта">
+          <div class="inv-field">
+            <label class="inv-label" for="aptSelect">Квартира</label>
+            <div class="select-wrap"><select class="inv-select" id="aptSelect" aria-describedby="aptHint"></select></div>
+            <p class="inv-hint" id="aptHint">В списке — квартиры в продаже. Бронь и шоурум не включены.</p>
+          </div>
+
+          <div class="inv-field">
+            <div class="inv-label" id="finishLabel">Отделка</div>
+            <div class="chip-row" role="group" aria-labelledby="finishLabel">
+              <button class="inv-chip" type="button" data-repair="0" aria-pressed="true">Open Space</button>
+              <button class="inv-chip" type="button" data-repair="1" aria-pressed="false">С ремонтом <small>+75 000 ₽/м²</small></button>
+            </div>
+            <p class="inv-hint" id="repairHint">Ремонт добавляет к стоимости 75 000 ₽ за м². Смета предварительная.</p>
+          </div>
+
+          <div class="inv-field">
+            <div class="inv-label" id="scenarioLabel">Сценарий</div>
+            <div class="chip-row" role="group" aria-labelledby="scenarioLabel">
+              <button class="inv-chip" type="button" data-preset="careful" aria-pressed="false">Осторожный</button>
+              <button class="inv-chip" type="button" data-preset="base" aria-pressed="true">Базовый</button>
+              <button class="inv-chip" type="button" data-preset="optimistic" aria-pressed="false">Оптимистичный</button>
+            </div>
+            <p class="inv-hint">Сценарий меняет цену суток, загрузку и рост. Ставки — демонстрационные, не прогноз.</p>
+          </div>
+
+          <div class="inv-field">
+            <label class="inv-label" for="rateRange">Средняя цена суток <output id="rateOut" for="rateRange">6 000 ₽</output></label>
+            <input class="inv-range" type="range" id="rateRange" min="6000" max="25000" step="500" value="6000">
+            <div class="range-ends"><span>6 000 ₽</span><span>25 000 ₽</span></div>
+          </div>
+
+          <div class="inv-field">
+            <label class="inv-label" for="occRange">Среднегодовая загрузка <output id="occOut" for="occRange">60% · 18 ночей/мес</output></label>
+            <input class="inv-range" type="range" id="occRange" min="30" max="90" step="5" value="60">
+            <div class="range-ends"><span>30%</span><span>90%</span></div>
+          </div>
+
+          <div class="inv-field">
+            <label class="inv-label" for="growthRange">Рост стоимости и аренды <output id="growthOut" for="growthRange">4% в год</output></label>
+            <input class="inv-range" type="range" id="growthRange" min="0" max="10" step="0.5" value="4">
+            <div class="range-ends"><span>0%</span><span>10%</span></div>
+          </div>
+
+          <div class="field-pair">
+            <div class="inv-field">
+              <label class="inv-label" for="expRange">Расходы <output id="expOut" for="expRange">30% от аренды</output></label>
+              <input class="inv-range" type="range" id="expRange" min="20" max="45" step="5" value="30">
+            </div>
+            <div class="inv-field">
+              <label class="inv-label" for="taxSelect">Налог с аренды</label>
+              <div class="select-wrap"><select class="inv-select" id="taxSelect"></select></div>
+            </div>
+          </div>
+
+          <div class="inv-hr"></div>
+
+          <div class="inv-field" style="margin-bottom:0">
+            <div class="inv-label" id="horizonLabel">Горизонт владения</div>
+            <div class="chip-row" role="group" aria-labelledby="horizonLabel">
+              <button class="inv-chip" type="button" data-horizon="5" aria-pressed="false">5 лет</button>
+              <button class="inv-chip" type="button" data-horizon="10" aria-pressed="true">10 лет</button>
+              <button class="inv-chip" type="button" data-horizon="15" aria-pressed="false">15 лет</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inv-results">
+          <div class="res-price-label">Стоимость квартиры</div>
+          <div class="res-price" id="resPrice">8 000 000 ₽</div>
+          <p class="res-sub" id="resSub">№1 · Цоколь · 32 м² · 250 000 ₽/м²</p>
+          <p class="res-break" id="resBreak">Цена из прайса · без ремонта</p>
+
+          <div class="res-metrics">
+            <div class="metric">
+              <strong id="mNet">—</strong>
+              <div class="metric-label">Чистый доход от аренды, 1-й год</div>
+              <div class="metric-note">после расходов и налога</div>
+            </div>
+            <div class="metric">
+              <strong id="mYield">—</strong>
+              <div class="metric-label">Доходность от аренды</div>
+              <div class="metric-note">чистыми, к стоимости покупки</div>
+            </div>
+            <div class="metric">
+              <strong id="mPayback">—</strong>
+              <div class="metric-label">Окупаемость арендой</div>
+              <div class="metric-note">простая, по доходу 1-го года</div>
+            </div>
+            <div class="metric">
+              <strong id="mFuture">—</strong>
+              <div class="metric-label" id="mFutureLabel">Стоимость квартиры через 10 лет</div>
+              <div class="metric-note" id="mFutureNote">при росте 4% в год</div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-top"><div class="chart-title">Чистый доход от аренды по годам</div><div class="chart-unit">₽, в год</div></div>
+            <div class="bars" id="bars" role="img" aria-label="График чистого дохода от аренды по годам"></div>
+            <p class="chart-note">Высота столбца — чистый доход за год с учётом выбранного роста аренды. Годы условные: первый год после покупки.</p>
+          </div>
+
+          <div class="totals">
+            <div class="total"><span class="total-label" id="tRentLabel">Аренда за 10 лет, чистыми</span><strong id="tRent">—</strong></div>
+            <div class="total"><span class="total-label">Прирост стоимости</span><strong id="tCapital">—</strong></div>
+            <div class="total total--accent"><span class="total-label">Аренда + прирост</span><strong id="tTotal">—</strong></div>
+          </div>
+
+          <p class="inv-note"><b>Как читать итог.</b> Это сумма чистого дохода от аренды за горизонт и прироста стоимости квартиры. Налог при продаже, комиссии и инфляция не учтены. Расчёт сделан на ваших допущениях и не является прогнозом доходности, инвестиционной рекомендацией или публичной офертой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Методика</p>
+          <h2>Как устроен <em>расчёт</em></h2>
+        </div>
+        <p class="section-lead">Четыре шага: что берём из прайса, какие допущения задаёте вы и что в модель не входит.</p>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <div class="how-num">01</div>
+          <h3>Аренда за год</h3>
+          <p>Средняя цена суток × 365 дней × загрузка. Получаем валовую выручку от аренды до расходов и налогов.</p>
+        </article>
+        <article class="how-card">
+          <div class="how-num">02</div>
+          <h3>Расходы и налог</h3>
+          <p>Из аренды вычитаем расходы на эксплуатацию — выбранный процент от валовой выручки — и налог с арендного дохода по выбранной ставке. Состав расходов и налоговый режим зависят от вашей ситуации.</p>
+        </article>
+        <article class="how-card">
+          <div class="how-num">03</div>
+          <h3>Чистая доходность</h3>
+          <p>Чистый доход первого года делим на полную сумму покупки: цену из прайса и ремонт, если он включён. Получаем доходность от аренды «на свои».</p>
+        </article>
+        <article class="how-card">
+          <div class="how-num">04</div>
+          <h3>Горизонт и рост</h3>
+          <p>Доход от аренды и стоимость квартиры растут на выбранный процент в год. В конце срока — продажа по расчётной стоимости. Налог при продаже не учтён.</p>
+        </article>
+      </div>
+      <div class="fine-box">
+        <p><b>Что не учтено:</b> налог при продаже, комиссии, меблировка сверх ремонта, инфляция, страховка, простои сверх выбранной загрузки. Расходы заданы единой ставкой; ставка налога применяется к арендной выручке до вычета расходов.</p>
+        <p><b>Важно:</b> стартовые значения сценариев — демонстрационные, не результат исследования рынка. Рост стоимости и аренды задаёте вы. Расчёт не является инвестиционной рекомендацией, гарантией дохода или публичной офертой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scenarios" id="scenarios">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · Сценарии</p>
+          <h2>Один дом, <em>три сценария</em></h2>
+        </div>
+        <p class="section-lead">Сравните, как меняется результат выбранной квартиры при трёх наборах допущений. Расходы, налог, ремонт и горизонт — как в калькуляторе выше. Нажмите «Выбрать», чтобы подставить сценарий в расчёт.</p>
+      </div>
+      <div class="sc-card">
+        <div class="sc-top">
+          <div><span class="sc-kicker">Выбранная квартира</span><strong id="scApt">№1 · Цоколь · 32 м²</strong></div>
+          <div class="sc-total"><span class="sc-kicker">Стоимость покупки</span><strong id="scCost">8 000 000 ₽</strong></div>
+        </div>
+        <div class="sc-scroll" tabindex="0" role="region" aria-label="Сравнение сценариев — прокручивается вбок">
+          <table class="sc-table">
+            <caption class="sr-only">Сравнение трёх сценариев аренды для выбранной квартиры</caption>
+            <thead><tr><th>Сценарий</th><th>Цена суток</th><th>Загрузка</th><th>Рост в год</th><th>Доход, 1-й год</th><th>Доходность</th><th id="scYearsHead">Через 10 лет</th><th><span class="sr-only">Действие</span></th></tr></thead>
+            <tbody id="scBody"></tbody>
+          </table>
+        </div>
+        <p class="sc-note">Значения сценариев демонстрационные, не прогноз. «Рост в год» одинаково применяется к аренде и стоимости квартиры.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mortgage" id="mortgage">
+    <div class="container">
+      <div class="mortgage-grid">
+        <div class="mortgage-copy">
+          <p class="eyebrow">04 · Ипотека</p>
+          <h2>Купить <em>в ипотеку</em></h2>
+          <p>Доходность выше посчитана без учёта кредита. Если планируете ипотеку, откройте калькулятор Домклик: там можно указать стоимость квартиры, первый взнос, срок и ставку и увидеть ежемесячный платёж.</p>
+          <p>Это внешний сервис. Сайт не передаёт туда данные и не получает результаты вашего расчёта — стоимость выбранной квартиры переносите вручную.</p>
+          <div class="mortgage-actions">
+            <a class="btn btn--mah" href="https://domclick.ru/ipoteka/calculator" target="_blank" rel="noopener noreferrer">Калькулятор ипотеки на Домклик ↗</a>
+            <a class="btn btn--line" href="apartments-test.html">Все квартиры в каталоге</a>
+          </div>
+        </div>
+        <aside class="m-card" aria-label="Квартира для расчёта ипотеки">
+          <p class="eyebrow">Ваша выбранная квартира</p>
+          <h3 id="mortTitle">№1 · Цоколь · 32 м²</h3>
+          <div class="m-price" id="mortPrice">8 000 000 ₽</div>
+          <p class="m-note" id="mortNote">Стоимость по прайсу. Скопируйте её в калькулятор Домклик вручную.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container cta-in">
+      <div>
+        <p class="eyebrow">Отдел продаж · Домбай</p>
+        <h2>Подобрать квартиру <em>под ваш расчёт</em></h2>
+        <p class="cta-lead">Расчёт — повод для разговора. Подберём квартиру, сравним варианты и расскажем, что важно проверить до покупки.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--sand" href="tel:+79094095868">+7 (909) 409-58-68</a>
+        <a class="btn btn--ghost" id="ctaWa" href="https://wa.me/79094095868" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn--ghost" href="apartments-test.html">Смотреть все квартиры</a>
+        <p class="cta-meta">Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <img src="../brand/logo-white-horiz.png" alt="Домбайский вальс">
+      <nav class="foot-nav" aria-label="Разделы сайта в подвале">
+        <a href="main-showcase.html">О доме</a><a href="dombay-fullscreen.html">Курорт Домбай</a><a href="apartments-test.html">Квартиры</a><a href="commercial.html">Коммерция</a><a href="investor.html">Инвестору</a><a href="brokers.html">Брокерам</a><a href="media.html">СМИ о нас</a><a href="#contact">Контакты</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Карачаево-Черкесия, пос. Домбай, ул. Карачаевская, 17 · +7 (909) 409-58-68</span>
+      <span>Не является публичной офертой · <a href="privacy.html">Политика обработки персональных данных</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../data/investor-2026-12-21.js"></script>
+<script>
+
+(function(){
+  'use strict';
+  var D = window.DOMBAY_INVESTOR;
+  if (!D) return;
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var numberFmt = new Intl.NumberFormat('ru-RU');
+  function fmt(v){ return numberFmt.format(Math.round(v)).replace(/[\u00A0\u202F]/g, ' '); }
+  function money(v){ return fmt(v) + ' ₽'; }
+  function num(v){ return String(v).replace('.', ','); }
+  function dec(v){ return String(Math.round(v * 100) / 100).replace('.', ','); }
+  function pct1(v){ return (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + '%'; }
+  function plural(n, forms){ var a = Math.abs(n) % 100, b = a % 10; if (a > 10 && a < 20) return forms[2]; if (b > 1 && b < 5) return forms[1]; if (b === 1) return forms[0]; return forms[2]; }
+
+  var byN = {};
+  D.apartments.forEach(function(a){ byN[a.n] = a; });
+  var state = { n: D.defaults.n, repair: false, preset: D.defaults.preset, horizon: D.defaults.horizon };
+  try {
+    var q = Number(new URLSearchParams(location.search).get('apt'));
+    if (q && byN[q]) state.n = q;
+  } catch (e) {}
+
+  var aptSelect = $('#aptSelect'), rateRange = $('#rateRange'), occRange = $('#occRange'), growthRange = $('#growthRange'), expRange = $('#expRange'), taxSelect = $('#taxSelect');
+
+  aptSelect.innerHTML = D.apartments.map(function(a){
+    return '<option value="' + a.n + '">№' + a.n + ' · ' + a.floorLabel + ' · ' + num(a.area) + ' м² · ' + money(a.total) + '</option>';
+  }).join('');
+  aptSelect.value = String(state.n);
+  taxSelect.innerHTML = D.taxOptions.map(function(t){ return '<option value="' + t.pct + '">' + t.label + '</option>'; }).join('');
+  taxSelect.value = String(D.defaults.taxPct);
+  expRange.value = String(D.defaults.expensesPct);
+  $('#aptHint').textContent = 'В продаже ' + D.apartments.length + ' ' + plural(D.apartments.length, ['квартира','квартиры','квартир']) + ' из ' + D.allCount + ': бронь и шоурум не включены.';
+
+  function findPreset(id){
+    for (var i = 0; i < D.presets.length; i++) if (D.presets[i].id === id) return D.presets[i];
+    return D.presets[0];
+  }
+  function setPresetButtons(id){
+    $$('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.preset === id)); });
+  }
+  function applyPreset(id){
+    var p = findPreset(id);
+    state.preset = p.id;
+    rateRange.value = String(p.rate); occRange.value = String(p.occ); growthRange.value = String(p.growth);
+    setPresetButtons(p.id);
+    update();
+  }
+
+  function renderChart(net1, g, h){
+    var bars = $('#bars'), html = '', vals = [];
+    for (var i = 0; i < h; i++) vals.push(net1 * Math.pow(1 + g, i));
+    var maxV = Math.max.apply(null, vals);
+    for (var k = 0; k < h; k++) {
+      var yr = 2027 + k;
+      var hpx = maxV > 0 ? Math.max(3, Math.round(vals[k] / maxV * 138)) : 3;
+      html += '<div class="bar-col" title="' + yr + ': ' + money(vals[k]) + '"><div class="bar" style="height:' + hpx + 'px"></div><div class="bar-x">' + yr + '</div></div>';
+    }
+    bars.innerHTML = html;
+    bars.setAttribute('aria-label', 'Чистый доход от аренды по годам: ' + vals.map(function(v, i){ return (2027 + i) + ' — ' + money(v); }).join('; '));
+  }
+
+  function renderScenarios(a, total, expPct, taxPct, h){
+    var body = $('#scBody');
+    if (!body) return;
+    $('#scApt').textContent = '№' + a.n + ' · ' + a.floorLabel + ' · ' + num(a.area) + ' м²';
+    $('#scCost').textContent = money(total) + (state.repair ? ' · с ремонтом' : '');
+    $('#scYearsHead').textContent = 'Через ' + h + ' лет';
+    body.innerHTML = D.presets.map(function(p){
+      var gross = p.rate * 365 * p.occ / 100;
+      var net = gross * (1 - expPct / 100 - taxPct / 100);
+      var y = total > 0 ? net / total * 100 : 0;
+      var f = total * Math.pow(1 + p.growth / 100, h);
+      var active = state.preset === p.id;
+      var sub = fmt(p.rate) + ' ₽/сутки · ' + p.occ + '% · ' + dec(p.growth) + '%';
+      return '<tr class="' + (active ? 'is-active' : '') + '" data-scenario="' + p.id + '">' +
+        '<td><strong>' + p.label + '</strong><span class="sc-sub">' + sub + '</span></td>' +
+        '<td class="sc-detail">' + fmt(p.rate) + ' ₽</td>' +
+        '<td class="sc-detail">' + p.occ + '%</td>' +
+        '<td class="sc-detail">' + dec(p.growth) + '%</td>' +
+        '<td class="num">' + money(net) + '</td>' +
+        '<td class="num">' + pct1(y) + '</td>' +
+        '<td class="num sc-detail">' + money(f) + '</td>' +
+        '<td><button class="sc-pick" type="button" data-sc-preset="' + p.id + '" aria-pressed="' + active + '">' + (active ? 'Выбран' : 'Выбрать') + '</button></td></tr>';
+    }).join('');
+  }
+
+  function update(){
+    var a = byN[state.n];
+    var rate = Number(rateRange.value), occ = Number(occRange.value), growth = Number(growthRange.value), expPct = Number(expRange.value), taxPct = Number(taxSelect.value);
+
+    $('#rateOut').textContent = money(rate);
+    $('#occOut').textContent = occ + '% · ' + Math.round(30 * occ / 100) + ' ночей/мес';
+    $('#growthOut').textContent = dec(growth) + '% в год';
+    $('#expOut').textContent = expPct + '% от аренды';
+    rateRange.setAttribute('aria-valuetext', fmt(rate) + ' рублей за сутки');
+    occRange.setAttribute('aria-valuetext', occ + ' процентов загрузки');
+    growthRange.setAttribute('aria-valuetext', 'рост ' + dec(growth) + ' процентов в год');
+    expRange.setAttribute('aria-valuetext', expPct + ' процентов от аренды');
+
+    var repairCost = state.repair ? Math.round(D.repairRate * a.area) : 0;
+    var total = a.total + repairCost;
+    var gross = rate * 365 * occ / 100;
+    var net1 = gross * (1 - expPct / 100 - taxPct / 100);
+    var yieldPct = total > 0 ? net1 / total * 100 : 0;
+    var payback = net1 > 0 ? total / net1 : null;
+    var g = growth / 100, h = state.horizon;
+    var sumFactor = g === 0 ? h : (Math.pow(1 + g, h) - 1) / g;
+    var rentSum = net1 * sumFactor;
+    var fv = total * Math.pow(1 + g, h);
+    var capGain = fv - total;
+    var totalGain = rentSum + capGain;
+
+    $('#resPrice').textContent = money(total);
+    $('#resSub').textContent = '№' + a.n + ' · ' + a.floorLabel + ' · ' + num(a.area) + ' м² · ' + fmt(a.pricePerM2) + ' ₽/м²';
+    $('#resBreak').textContent = state.repair
+      ? 'Цена по прайсу ' + money(a.total) + ' + ремонт ' + money(repairCost) + ' (предварительно)'
+      : 'Цена из прайса от 14.12.2026 · без ремонта';
+
+    $('#mNet').textContent = money(net1);
+    $('#mYield').textContent = pct1(yieldPct);
+    $('#mPayback').textContent = payback === null ? '—' : payback.toFixed(1).replace('.', ',') + ' лет';
+    $('#mFuture').textContent = money(fv);
+    $('#mFutureLabel').textContent = 'Стоимость квартиры через ' + h + ' лет';
+    $('#mFutureNote').textContent = 'при росте ' + dec(growth) + '% в год';
+    $('#tRentLabel').textContent = 'Аренда за ' + h + ' лет, чистыми';
+    $('#tRent').textContent = money(rentSum);
+    $('#tCapital').textContent = money(capGain);
+    $('#tTotal').textContent = money(totalGain);
+
+    renderChart(net1, g, h);
+    renderScenarios(a, total, expPct, taxPct, h);
+
+    $('#mortTitle').textContent = '№' + a.n + ' · ' + a.floorLabel + ' · ' + num(a.area) + ' м²';
+    $('#mortPrice').textContent = money(total);
+    $('#mortNote').textContent = state.repair
+      ? 'Стоимость с ремонтом (предварительно). Скопируйте её в калькулятор Домклик вручную.'
+      : 'Стоимость по прайсу. Скопируйте её в калькулятор Домклик вручную.';
+    $('#ctaWa').href = 'https://wa.me/79094095868?text=' + encodeURIComponent('Здравствуйте! Хочу обсудить квартиру №' + a.n + ' в «Домбайском вальсе» и расчёт доходности.');
+  }
+
+  aptSelect.addEventListener('change', function(){ state.n = Number(aptSelect.value); update(); });
+  [rateRange, occRange, growthRange].forEach(function(el){
+    el.addEventListener('input', function(){ state.preset = null; setPresetButtons(null); update(); });
+  });
+  expRange.addEventListener('input', update);
+  taxSelect.addEventListener('change', update);
+  $$('[data-repair]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.repair = b.dataset.repair === '1';
+      $$('[data-repair]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      update();
+    });
+  });
+  $$('[data-preset]').forEach(function(b){ b.addEventListener('click', function(){ applyPreset(b.dataset.preset); }); });
+  $$('[data-horizon]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.horizon = Number(b.dataset.horizon);
+      $$('[data-horizon]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      update();
+    });
+  });
+
+  $('#scBody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sc-preset]');
+    if (!b) return;
+    applyPreset(b.getAttribute('data-sc-preset'));
+    var el = $('.inv-calc');
+    if (el) {
+      var hh = $('.site-head').getBoundingClientRect().height || 76;
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - hh - 12), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  });
+
+  // меню
+  var menuToggle = $('#menuToggle'), menuText = $('#menuToggleText'), navPanel = $('#navPanel');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuText.textContent = open ? 'Закрыть' : 'Меню';
+    navPanel.setAttribute('aria-hidden', String(!open));
+  }
+  menuToggle.addEventListener('click', function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); menuToggle.focus(); } });
+  $$('#navPanel a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+
+  applyPreset(state.preset);
+})();
+
+</script>
+<script src="sitewide.js" defer></script>
+</body>
+</html>
