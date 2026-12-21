@@ -280,8 +280,10 @@ jobs:
           curl -fsS https://rdevlp.ru/dombaydom/concepts/investor.html | grep -q 'id="aptSelect"' && echo LIVE_INVESTOR_SOURCE_OK
           curl -fsS https://rdevlp.ru/investor | grep -q 'id="aptSelect"' && echo LIVE_INVESTOR_OK
           curl -fsS https://rdevlp.ru/3dplan | grep -q 'id="apt3d"' && echo LIVE_3DPLAN_OK
+          curl -fsSI https://rdevlp.ru/3dplan | grep -qi '^content-type: text/html' && echo LIVE_3DPLAN_HTML_OK
           curl -fsS https://rdevlp.ru/3dplan | grep -Fq '<base href="/dombaydom/kvartira/15/">' && echo LIVE_3DPLAN_BASE_OK
           curl -fsS https://rdevlp.ru/investor | grep -Fq '<base href="/dombaydom/concepts/">' && echo LIVE_INVESTOR_BASE_OK
+          curl -fsSI https://rdevlp.ru/investor | grep -qi '^content-type: text/html' && echo LIVE_INVESTOR_HTML_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.js | grep -q 'dwMsgToggle' && echo LIVE_HEADER_MSG_JS_OK
           curl -fsS https://rdevlp.ru/dombaydom/concepts/sitewide.css | grep -q 'dw-msg__toggle' && echo LIVE_HEADER_MSG_CSS_OK
           test "$(curl -fsS https://rdevlp.ru/dombaydom/vendor/three/three.min.js | wc -c)" -gt 500000 && echo LIVE_THREE_OK
