@@ -80,13 +80,13 @@ jobs:
             test -f /srv/dombay/vendor/three/OrbitControls.js
             test -f /srv/dombay/plans/bti/commercial/floor-1.png
             test -f /srv/dombay/plans/bti/commercial/floor-minus1.png
-            grep -q 'id="aptSelect"' /srv/dombay/concepts/investor.html
-            grep -q 'id="apt3d"' /srv/dombay/kvartira/15/index.html
-            grep -q 'apt3d.js' /srv/dombay/kvartira/15/index.html
-            grep -q 'dwMsgToggle' /srv/dombay/concepts/sitewide.js
-            grep -q 'dw-msg__toggle' /srv/dombay/concepts/sitewide.css
-            grep -q '<base href="/dombaydom/kvartira/15/">' /srv/dombay/experiments/3dplan.html
-            grep -q '<base href="/dombaydom/concepts/">' /srv/dombay/experiments/investor.html
+            grep -q "id=\"aptSelect\"" /srv/dombay/concepts/investor.html
+            grep -q "id=\"apt3d\"" /srv/dombay/kvartira/15/index.html
+            grep -q "apt3d.js" /srv/dombay/kvartira/15/index.html
+            grep -q "dwMsgToggle" /srv/dombay/concepts/sitewide.js
+            grep -q "dw-msg__toggle" /srv/dombay/concepts/sitewide.css
+            grep -Fq "<base href=\"/dombaydom/kvartira/15/\">" /srv/dombay/experiments/3dplan.html
+            grep -Fq "<base href=\"/dombaydom/concepts/\">" /srv/dombay/experiments/investor.html
             grep -q "state--free" /srv/dombay/concepts/commercial.html
             grep -q "Нажмите на название — покажем помещение на плане выше." /srv/dombay/concepts/commercial.html
             grep -q "\"status\":\"free\"" /srv/dombay/data/commercial-2026-12-21.js
